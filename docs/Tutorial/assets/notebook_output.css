@@ -60,3 +60,24 @@
 }
 
 .tutorial-page .markdown .notebook-output img.notebook-figure.combined-result { width: 100%; }
+
+/* Mouse tutorial: a full-width tissue panel above two related dynamics plots. */
+.tutorial-page [data-field-step="predict"] .notebook-output-figure { display: none; }
+.tutorial-page [data-field-step="downstream_population"] .notebook-output-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.tutorial-page [data-field-step="downstream_population"] .notebook-output-figure:first-child {
+  grid-column: 1 / -1;
+}
+.tutorial-page .markdown [data-field-step="downstream_population"] img.notebook-figure {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .tutorial-page [data-field-step="downstream_population"] .notebook-output-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
