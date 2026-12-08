@@ -56,7 +56,7 @@ Use the `Python (Field ICPC)` kernel for ICPC and `Python (Field)` for encoding 
 
 ## 5. Prepare models and data
 
-Download the model resources from [Field v0.1.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0). Keep the archives and extracted bundles beside the Field checkout:
+Download the model resources from [Field v0.1.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0). Place the downloaded files beside the Field folder:
 
 ```text
 workspace/
@@ -89,7 +89,7 @@ cd docs/Tutorial
 
 Download the raw datasets separately and save them in the locations listed in the [resource guide](https://github.com/yuxiao-lab/Field/blob/main/resources/README.md).
 
-Run the notebooks from `Field/docs/Tutorial/`. Default settings are in `configs/`.
+Open the notebooks in the Field/docs/Tutorial folder. Default settings are in its configs folder.
 
 ## 6. Dependency versions
 
