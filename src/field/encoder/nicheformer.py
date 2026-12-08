@@ -48,7 +48,7 @@ def embed_source(source, output_path, *, model_dir, ortholog_table=None, species
     try:
         from transformers import AutoModelForMaskedLM
     except ImportError as error:
-        raise ImportError('Embedding requires the fields[embedding] dependencies.') from error
+        raise ImportError('Embedding requires the field[embedding] dependencies.') from error
 
     output = Path(output_path).expanduser().resolve()
     metadata_path = output.with_suffix('.metadata.json')

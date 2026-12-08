@@ -1,6 +1,6 @@
 # Dependencies
 
-Field requires Python 3.10 or newer; the tested environment uses Python 3.11. Follow the [installation guide](Tutorial/INSTALL.md) for environment creation, compatible dependency profiles, and verification. The import and CLI are `field`; distribution metadata uses `fields`.
+Field requires Python 3.10 or newer; the tested environment uses Python 3.11. Follow the [installation guide](Tutorial/INSTALL.md) for environment creation, compatible dependency profiles, and verification. The import and CLI are `field`; distribution metadata uses `field`.
 
 ## Python packages
 

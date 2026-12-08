@@ -71,11 +71,11 @@ def verify(path: Path, source: Path) -> dict:
         required |= {item.relative_to(source).as_posix() for item in (source / "requirements").glob("*.txt")}
         for name in required:
             require(files.get(name) == (source / name).read_bytes(), f"Missing or changed sdist file: {name}")
-        generated = {"PKG-INFO", "setup.cfg"} | {name for name in files if name.startswith("src/fields.egg-info/")}
+        generated = {"PKG-INFO", "setup.cfg"} | {name for name in files if name.startswith("src/field.egg-info/")}
         allowed = {"src/" + name for name in source_files} | required | generated
     require(not set(files) - allowed, f"Unexpected distribution members: {sorted(set(files) - allowed)}")
     metadata = BytesParser().parsebytes(files[metadata_path])
-    require(metadata["Name"] == "fields", "Unexpected distribution name")
+    require(metadata["Name"] == "field", "Unexpected distribution name")
     require(metadata["Version"] == version, "Distribution version differs from pyproject.toml")
     require(bool(metadata.get_all("Requires-Dist")), "Runtime dependency metadata is missing")
     return {"archive": str(path), "status": "PASS", "version": version, "files": len(files), "bytes": path.stat().st_size, "package_files": len(source_files)}

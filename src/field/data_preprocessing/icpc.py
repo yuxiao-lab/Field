@@ -17,7 +17,7 @@ def _load_backend():
     except ImportError as error:
         raise ImportError(
             "ICPC requires the Scanpy/BBKNN/scSLAT environment; install "
-            "fields[preprocessing] and scSLAT or use the existing scSLAT environment."
+            "field[preprocessing] and scSLAT or use the existing scSLAT environment."
         ) from error
     if core.run_SLAT is None:
         raise ImportError("ICPC could not import scSLAT; use the working scSLAT environment.")

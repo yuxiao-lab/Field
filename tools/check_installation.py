@@ -54,7 +54,7 @@ def main():
                 backed.file.close()
     value = torch.arange(4, dtype=torch.float32, device=args.device)
     assert float((value*value).sum().cpu()) == 14
-    packages = ['fields','numpy','scipy','pandas','torch','anndata','h5py','scikit-learn','matplotlib','POT']
+    packages = ['field','numpy','scipy','pandas','torch','anndata','h5py','scikit-learn','matplotlib','POT']
     checks = {'installed_package_location':True,'public_api_imports':True,'h5ad_qc':True,'backed_sparse_csr_csc':True,'coordinates_preserved':True,'svg_export':True,'tensor_device':args.device}
     if args.embedding:
         for module in ['transformers','accelerate','safetensors','numba']:importlib.import_module(module)

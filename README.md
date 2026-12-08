@@ -2,7 +2,7 @@
 
 Field models changes in spatial transcriptomic cell populations between stages. It combines frozen Nicheformer embeddings, transport supervision, three learned flow fields, and a gene-expression decoder to predict expression, spatial coordinates, and cell abundance from one source section.
 
-Version: **0.4.0** · Python import: `field` · CLI: `field` · Distribution metadata: `fields`
+Version: **0.4.0** · Python import: `field` · CLI: `field` · Distribution metadata: `field`
 
 ## Features
 
@@ -22,7 +22,7 @@ python -m pip install .
 field --version
 ```
 
-The distribution is `fields` and the Python import is `field`. The [installation guide](docs/Tutorial/INSTALL.md) covers fresh environments, tested dependency profiles, GPU setup, optional preprocessing/embedding packages, and installation checks. The tested Python 3.11 profiles are also included under [requirements](requirements). Install the appropriate CPU or CUDA PyTorch build before Field when following those profiles.
+The distribution and Python import are both `field`. The [installation guide](docs/Tutorial/INSTALL.md) covers fresh environments, tested dependency profiles, GPU setup, optional preprocessing/embedding packages, and installation checks. The tested Python 3.11 profiles are also included under [requirements](requirements). Install the appropriate CPU or CUDA PyTorch build before Field when following those profiles.
 
 ## Tutorial resources
 
