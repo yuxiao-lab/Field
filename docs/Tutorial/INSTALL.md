@@ -56,7 +56,7 @@ Use the `Python (Field ICPC)` kernel for ICPC and `Python (Field)` for encoding 
 
 ## 5. Prepare models and data
 
-Download the pretrained mouse models, tissue annotation model, and encoder from [Field v0.4.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.4.0). Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:
+Download the pretrained mouse models, tissue annotation model, and encoder from [Field v0.1.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0). Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:
 
 ```text
 workspace/
@@ -75,9 +75,9 @@ From the Field repository root, move to its parent directory and run:
 
 ```bash
 cd ..
-curl -fL --retry 3 -o mouse_model.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz'
-curl -fL --retry 3 -o encoder.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz'
-curl -fL --retry 3 -o SHA256SUMS 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/SHA256SUMS'
+curl -fL --retry 3 -o mouse_model.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/mouse_model.tar.gz'
+curl -fL --retry 3 -o encoder.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/encoder.tar.gz'
+curl -fL --retry 3 -o SHA256SUMS 'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/SHA256SUMS'
 sha256sum -c SHA256SUMS
 mkdir -p bundles
 tar -xzf mouse_model.tar.gz -C bundles

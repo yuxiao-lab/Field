@@ -4,7 +4,7 @@ Heavy optional modules are imported only when their public API is requested.
 """
 from importlib import import_module
 
-__version__ = '0.4.0'
+__version__ = '0.1.0'
 _API = {
     'FieldModel': ('.inference.bundle', 'FieldModel'),
     'SpatialTModel': ('.inference.bundle', 'FieldModel'),  # migration alias

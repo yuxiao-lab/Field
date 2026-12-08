@@ -300,7 +300,7 @@
     },
     "mouse_model": {
       "description": "Pretrained mouse flow, decoder, normalization, stage metadata and annotation classifier.",
-      "download_url": "https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz",
+      "download_url": "https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/mouse_model.tar.gz",
       "files": [
         {
           "path": "resources/annotation/mouse_train16/bundle.json",
@@ -404,7 +404,7 @@
     },
     "encoder": {
       "description": "Nicheformer encoder and frozen mouse/human gene mapping resources.",
-      "download_url": "https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz",
+      "download_url": "https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/encoder.tar.gz",
       "files": [
         {
           "path": "resources/encoder/human/Homo_sapiens.GRCh38.115.gtf.gz",

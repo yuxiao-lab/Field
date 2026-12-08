@@ -55,7 +55,7 @@ python<span style="color: #BBB"> </span>-m<span style="color: #BBB"> </span>ipyk
 </code></pre></div>
 <p>Use the <code>Python (Field ICPC)</code> kernel for ICPC and <code>Python (Field)</code> for encoding and training. For other installation options, see <a href="https://slat.readthedocs.io/en/latest/install.html">scSLAT</a> and <a href="https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html">PyG</a>.</p>
 <h2 id="5-prepare-models-and-data">5. Prepare models and data</h2>
-<p>Download the pretrained mouse models, tissue annotation model, and encoder from <a href="https://github.com/yuxiao-lab/Field/releases/tag/v0.4.0">Field v0.4.0</a>. Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:</p>
+<p>Download the pretrained mouse models, tissue annotation model, and encoder from <a href="https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0">Field v0.1.0</a>. Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:</p>
 <div class="code-cell is-output"><pre><code>workspace/
 ├── Field/
 │   ├── docs/Tutorial/
@@ -69,9 +69,9 @@ python<span style="color: #BBB"> </span>-m<span style="color: #BBB"> </span>ipyk
 </code></pre></div>
 <p>From the Field repository root, move to its parent directory and run:</p>
 <div class="code-cell is-command"><pre><code><span style="color: #008000">cd</span><span style="color: #BBB"> </span>..
-curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>mouse_model.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz'</span>
-curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>encoder.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz'</span>
-curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>SHA256SUMS<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/SHA256SUMS'</span>
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>mouse_model.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/mouse_model.tar.gz'</span>
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>encoder.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/encoder.tar.gz'</span>
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>SHA256SUMS<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.1.0/SHA256SUMS'</span>
 sha256sum<span style="color: #BBB"> </span>-c<span style="color: #BBB"> </span>SHA256SUMS
 mkdir<span style="color: #BBB"> </span>-p<span style="color: #BBB"> </span>bundles
 tar<span style="color: #BBB"> </span>-xzf<span style="color: #BBB"> </span>mouse_model.tar.gz<span style="color: #BBB"> </span>-C<span style="color: #BBB"> </span>bundles
