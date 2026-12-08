@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "kind": "human-recorded-cluster-decisions",
+  "table_sha256": "9cd4822c9643e5aa0f4de2cba00e29337f34a9cc580d29ec9f854ee2068d65a3",
+  "membership_hash": "SHA256 of compact UTF-8 JSON containing sorted stable cell IDs; separately for source and target",
+  "review_origin": "Model visual review used in the completed run with user authorization; not individual human confirmation",
+  "pair_records": [
+    {
+      "pair_id": "CS12-13_E2S1__CS14-15_E2S10",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "53786d4581c1a4d0095f9f8516f1b925bd4651e3ea6cc92facbfb5b5505ff947"
+    },
+    {
+      "pair_id": "CS12-13_E2S1__CS17_E1S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "4cdc26b443c9f06a48f127db433645fd2980d4f0ec00b149c21719ae82ca6fd2"
+    },
+    {
+      "pair_id": "CS12-13_E2S2__CS14-15_E2S9",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "6eef4840c8eae8fde774f3ae3b6da1a2637e39883eeac5ba2b74214b451e393b"
+    },
+    {
+      "pair_id": "CS12-13_E2S2__CS17_E1S7",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "daf279b16a56f781d70301c149c506b7a56b9dead70da2bdef94efffadd6ba06"
+    },
+    {
+      "pair_id": "CS12-13_E2S3__CS14-15_E2S8",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "96e790b786559b5247056954c9299cbe3a0935593e2f24d62dfb7b614700e479"
+    },
+    {
+      "pair_id": "CS12-13_E2S3__CS17_E1S8",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "28890cb6956753a4fa2e99653d78bb8b2ad4f37b59bebc8839b3a987b386607b"
+    },
+    {
+      "pair_id": "CS12-13_E2S4__CS14-15_E2S7",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "d316068b7d668838b3c80359d6d15b85827b06fac34c6c801a2d5da7bb9d5f99"
+    },
+    {
+      "pair_id": "CS12-13_E2S4__CS17_E1S9",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "3017cc9e16ed48a6656a8ac096294956e8e87b3e7b4e4699c3f78bc24a3ebf3b"
+    },
+    {
+      "pair_id": "CS12-13_E2S5__CS14-15_E2S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "b4132e413a72b2623d34e9507b82faf075c19ec421543637e6c1455ace181a87"
+    },
+    {
+      "pair_id": "CS12-13_E2S5__CS17_E1S10",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "ec8965da9e27b919639a3f9c40bcc9a0b5f04377bc405d2d99ffd6b5ea140233"
+    },
+    {
+      "pair_id": "CS12-13_E2S6__CS14-15_E2S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "b43028c9a13938e8409ec06756cfcfc0971f35f465e0f24478cfcb5635713c2f"
+    },
+    {
+      "pair_id": "CS12-13_E2S6__CS17_E1S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "5eb15059e9d25d680e02f9d07fd0261cd2e81e6a2e75e20ad978416175e2ebac"
+    },
+    {
+      "pair_id": "CS12-13_E2S7__CS14-15_E2S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "e7d207539a4fae327117cf2b386963103fb581ea91c265961b8ddd20540d9f5b"
+    },
+    {
+      "pair_id": "CS12-13_E2S7__CS17_E1S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "7b148a99e07d1701172432a6151305de22a7af1794b3e8e513816549cbca5e35"
+    },
+    {
+      "pair_id": "CS12-13_E2S8__CS14-15_E2S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "4aecdaf123a51b59c66b46e1967fe8d8d86a27038b97b3cd4cc1aac3dc61e6b8"
+    },
+    {
+      "pair_id": "CS12-13_E2S8__CS17_E1S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "6bdec19998807c1f5d2a45988125d1a3edfe6746374e9652323608b2d71fbf79"
+    },
+    {
+      "pair_id": "CS14-15_E2S10__CS17_E1S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "20080e612df381a6d17ab4bf2663c071be4438a0fa6d66bd59a125480ca2de08"
+    },
+    {
+      "pair_id": "CS14-15_E2S10__CS18_E1S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "19bb0f7cd5fb479aff2d5af891966677ac0d4761a09b72a9da2d8384da08981d"
+    },
+    {
+      "pair_id": "CS14-15_E2S1__CS17_E1S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "2bfeb4e93a027c6bdc29e8fc340fc2676816a1a0f2752ca9732f87e335462fb9"
+    },
+    {
+      "pair_id": "CS14-15_E2S2__CS17_E1S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "06c0a40341576d0f99f24e974a8c5709a5d3eeae98b21c243002fe89a478692d"
+    },
+    {
+      "pair_id": "CS14-15_E2S3__CS17_E1S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "745f1916fa85afa28409187e787d8578c6687dc6b1c7bd4a5be3a7cb8fb1234e"
+    },
+    {
+      "pair_id": "CS14-15_E2S4__CS17_E1S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "9c34634f1f0468db583874d5235af696c191b729beb64484df7bee47c820d21b"
+    },
+    {
+      "pair_id": "CS14-15_E2S5__CS17_E1S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "01d0fd918f2507f493021d004b13c2e2db4e47e0cfdd67edcdfea907b2d09753"
+    },
+    {
+      "pair_id": "CS14-15_E2S5__CS18_E1S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "02c6195aec59c70ea03f79963f8ac18dcfc60d2365d3aa8823106bc85d4b565e"
+    },
+    {
+      "pair_id": "CS14-15_E2S6__CS17_E1S10",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "1336ae2e9dc3d0dbc9f4fcc8ef54b8f215728f697c5cb426cddc5aefe1713261"
+    },
+    {
+      "pair_id": "CS14-15_E2S6__CS18_E1S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "dae1c855662f69ae4548aa58a1c188d68dd632d0cf977e68b187aab1ab9db1f8"
+    },
+    {
+      "pair_id": "CS14-15_E2S7__CS17_E1S9",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "9f632056e0669f5d9a9df6b044eafef65b609fb0f46f17b5669d696548fdbf97"
+    },
+    {
+      "pair_id": "CS14-15_E2S7__CS18_E1S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "8b432566b44d210235a5d0edcca0538a7143f80ac63484bf7a7c3d588e873cca"
+    },
+    {
+      "pair_id": "CS14-15_E2S8__CS17_E1S8",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "7888df7a19d7f1aed767235346acee71b289f8cc2d3fb9ffe39bcc8be10a30d0"
+    },
+    {
+      "pair_id": "CS14-15_E2S8__CS18_E1S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "3ee63a0cbcf4850dcacb1591b14183834a4cc80937209f2e8b7ed0f35247c2c6"
+    },
+    {
+      "pair_id": "CS14-15_E2S9__CS17_E1S7",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "cc06c06b7f225bf0e895074a5fe9f51e4044ca7849f75247e47e6845610bb943"
+    },
+    {
+      "pair_id": "CS14-15_E2S9__CS18_E1S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "5538a872cc4d75cdf9f6f219eee5bd0f37709214c85e5943526cb1d69d9c9ad9"
+    },
+    {
+      "pair_id": "CS17_E1S10__CS18_E1S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "366e181f3e2cb8f23f013c63d5edace1126035adb31f85f7e00ecc7e7a041bb0"
+    },
+    {
+      "pair_id": "CS17_E1S10__CS19_E2S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "7d84b1f882da59e02c0206929d3ac94578849764941109e2345eb5679a26cad5"
+    },
+    {
+      "pair_id": "CS17_E1S5__CS18_E1S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "e750908d1f909dcfe2ef07fbc6d0f2029f3ab52440fb85ff5636cbc2f7326705"
+    },
+    {
+      "pair_id": "CS17_E1S5__CS19_E1S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "c5d90cf5c70251c29d81aba7980ccfd16fa5e22c1dd0c3c4ed50e2cedc99c958"
+    },
+    {
+      "pair_id": "CS17_E1S6__CS18_E1S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "b774deadd7866b875bf11c167422b94f513462affafaa6917fcdb2ba001e2d19"
+    },
+    {
+      "pair_id": "CS17_E1S6__CS19_E2S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "42da91ed7c260b10cf043d20d2262eaadf48f7c9ddbbea51fc71c4cc1dfb7618"
+    },
+    {
+      "pair_id": "CS17_E1S7__CS18_E1S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "744eb6ec629f7be7e913c12bebee5242dcdbc4d51d37e8a6485ae4252e58b548"
+    },
+    {
+      "pair_id": "CS17_E1S7__CS19_E2S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "35b27e5140efbb0815a5457816633bda345ceb12330885989c9c40949da9e81c"
+    },
+    {
+      "pair_id": "CS17_E1S8__CS18_E1S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "f6e0bae47949ff66916bb1f80d22df06485347d402517e83d6f8e97d0ed75729"
+    },
+    {
+      "pair_id": "CS17_E1S8__CS19_E1S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "1dfc7e3feea2b67dd3d2a0564388b84dbbe05f5708f8c400fcdbd942763ab77d"
+    },
+    {
+      "pair_id": "CS17_E1S9__CS18_E1S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "02ac490e31eb27bd8f4fa20418521c71eef15d5b7f490d709a3e9a85680b6bd2"
+    },
+    {
+      "pair_id": "CS17_E1S9__CS19_E2S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "e518797126f2ad5a4dc2dff817744aa9794f3bf5eaa0e5ce7a62d82fb16f29a4"
+    },
+    {
+      "pair_id": "CS18_E1S1__CS19_E2S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "362494c5f5030e13d444fc8ea62600b9819c5fdea6dcd59a25395b935c339d46"
+    },
+    {
+      "pair_id": "CS18_E1S2__CS19_E2S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "3622d03b428a13befc6dde0c8527e4778b987cab36ee8b16a8815cfe66f42925"
+    },
+    {
+      "pair_id": "CS18_E1S3__CS19_E1S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "153f6a358a03d6aca21ffcae25fe7469be4aa27adae3a301eb63e5d1ca40ff1a"
+    },
+    {
+      "pair_id": "CS18_E1S4__CS19_E2S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "d5c21af009be1dbb6183b5b8196df7194f697e92d83b7a295153d6fd8175cf77"
+    },
+    {
+      "pair_id": "CS18_E1S5__CS19_E2S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "cfe88076b5b41b286fc5cd00b15c8f19f6d27ce18af8462076884823e276eff0"
+    },
+    {
+      "pair_id": "CS18_E1S6__CS19_E1S1",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "1493d4559ba608c641e8e977c3769c50531cc8e9a27a82494f9c2032b9a19617"
+    },
+    {
+      "pair_id": "CS19_E1S1__CS20_E2S2",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "0d1feda0ff877b0ebacace3800feae6744c28cb84c304b7dc8a297c513010380"
+    },
+    {
+      "pair_id": "CS19_E1S2__CS20_E2S3",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "57f501d07bc273981a51c95fadeeca68f4ae3bfe3a8862e71ce3cc436c815ff6"
+    },
+    {
+      "pair_id": "CS19_E1S3__CS20_E1S6",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "daf027c8c5ab6b0a7fc465c80b56e705882ea4b88ee3e271423cf350e30baddb"
+    },
+    {
+      "pair_id": "CS19_E2S1__CS20_E1S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "0cce186640d1ce5dd8db31158e402dfc512d32d28d18e5997d5c8a50ae8ecc8a"
+    },
+    {
+      "pair_id": "CS19_E2S2__CS20_E1S5",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "26f55a39e0fe39ddbafc4324d98f22c93fa646c033653ef782b5e731ed602578"
+    },
+    {
+      "pair_id": "CS19_E2S3__CS20_E2S4",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "9497efb001a7940be8ba1ec196b3d6f2f247aa4d449a917b151f328500f47b59"
+    },
+    {
+      "pair_id": "CS19_E2S4__CS20_E1S7",
+      "review_sha256": "33b8040553d5ecfda5b6d3962585e3895d9946697f2bca16924d5ccb4f38074a",
+      "application_sha256": "a7c2a7908e30ba765d16b2d84523396b0678a0af59da3d30d4690fb40256602d"
+    },
+    {
+      "pair_id": "CS18_E1S1__CS20_E1S4",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "fd769455d522dcb992485a0176182d23fb18f8e3d7ca14565c20d333cb97dfab"
+    },
+    {
+      "pair_id": "CS18_E1S2__CS20_E1S5",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "8a0878091f7b75d5bd84dbd5438b78342a1484ee4ee63b4e9ffb078caa44066a"
+    },
+    {
+      "pair_id": "CS18_E1S3__CS20_E1S6",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "a5f52bd8869c686da06b36ec92d1952623165c5a6af313d4ef21263e1ab95623"
+    },
+    {
+      "pair_id": "CS18_E1S4__CS20_E2S4",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "c7cbe873e20d0d648324fb1c7f4596a6d23743861fa86b88f7cfa79a98c5c305"
+    },
+    {
+      "pair_id": "CS18_E1S5__CS20_E1S7",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "a152daae26ce2f13d40cbc471e8cb9ffa73af310e23d54b7689d34bcc2fc4d88"
+    },
+    {
+      "pair_id": "CS18_E1S6__CS20_E2S2",
+      "review_sha256": "ec00a7e79bc0cf8a22d957d1f86d648409970f4e9c08744a067dc408a4effb34",
+      "application_sha256": "a26e640287b4a53c89e39f940a7a16a11b9f0c771d23f310a7236a929378fc44"
+    }
+  ]
+}

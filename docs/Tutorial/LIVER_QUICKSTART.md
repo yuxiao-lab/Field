@@ -50,9 +50,11 @@ display(pd.read_csv(decisions_file, keep_default_na=False))
 <!-- notebook: runtime-figure -->
 ![ROI selection and QC](examples/liver_quickstart/published_figures/roi_qc.png)
 
+Use the supplied review decisions for this example.
+
 ```python
 reviewed_pairs = workflow.apply_manual_review(
-    reviews, output / 'icpc/label_decisions.csv', output / 'reviewed',
+    reviews, resource_dir / 'liver/label_decisions.csv', output / 'reviewed',
 )
 icpc_plot = plots.plot_icpc(reviewed_pairs.iloc[0], figure_dir / 'icpc.svg')
 display(SVG(filename=str(icpc_plot)))

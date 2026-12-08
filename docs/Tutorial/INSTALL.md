@@ -56,7 +56,18 @@ Use the `Python (Field ICPC)` kernel for ICPC and `Python (Field)` for encoding 
 
 ## 5. Prepare models and data
 
-Place raw data, Nicheformer, species mappings and pretrained models in `resources/`. Default parameters are in `docs/Tutorial/configs/`. The human embryo tutorials also require the paired data and frozen resources in `reference_run`. See [dependencies and external resources](../dependencies.md) and [data requirements](../data.md) for the required formats.
+Download `mouse_model.tar.gz`, `encoder.tar.gz` and `SHA256SUMS` from the model release described in the [resource instructions](../../resources/README.md). Place them in the parent directory of the Field checkout. From that directory, run:
+
+```bash
+sha256sum -c SHA256SUMS
+mkdir -p bundles
+tar -xzf mouse_model.tar.gz -C bundles
+tar -xzf encoder.tar.gz -C bundles
+cd Field
+python tools/install_tutorial_resources.py --bundle-root ../bundles --profile all
+```
+
+Download public input sections separately into `resources/data/mouse/` or `resources/data/human_embryo/`, using the filenames listed in the resource instructions. The Human modules generate their intermediates from these sections and the supplied input tables; clusters that do not match the recorded review decisions require new review. Default parameters are in `docs/Tutorial/configs/`. Run tutorial notebooks from `docs/Tutorial`, so `../../resources` resolves to this checkout's resource directory. See [dependencies and external resources](../dependencies.md) and [data requirements](../data.md) for the required formats.
 
 ## 6. Dependency versions
 

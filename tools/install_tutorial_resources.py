@@ -40,7 +40,16 @@ def main() -> int:
     catalog = json.loads((repo / 'resources/catalog.json').read_text())
     if catalog.get('schema_version') != 1:
         raise ValueError('Unsupported resource catalog schema')
-    names = set(catalog['profiles'][args.profile])
+    selected = set(catalog['profiles'][args.profile])
+    public_names = {name for name in selected
+                    if catalog['bundles'][name].get('distribution') == 'user-supplied-public-data'}
+    names = selected - public_names
+    if args.profile in ('human', 'all'):
+        print('Human modules generate their intermediates from public sections; review unmatched ICPC clusters before training.')
+    public_files = [item for name in sorted(public_names)
+                    for item in catalog['bundles'][name]['files']]
+    for item in public_files:
+        safe_relative(item['path'])
     entries = [(name, item) for name in sorted(names) for item in catalog['bundles'][name]['files']]
     links = [item for name in sorted(names) for item in catalog['bundles'][name].get('links', [])]
     for item in links:
@@ -56,6 +65,9 @@ def main() -> int:
             raise ValueError(f'Invalid resource descriptor: {rel}')
     if args.check:
         problems = []
+        for item in public_files:
+            if not (repo / safe_relative(item['path'])).is_file():
+                problems.append(f"Download public input separately: {item['path']}")
         for name, item in entries:
             target = repo / safe_relative(item['path'])
             if not target.is_file():
@@ -131,6 +143,10 @@ def main() -> int:
             link.parent.mkdir(parents=True, exist_ok=True)
             link.symlink_to(os.path.relpath(target, link.parent), target_is_directory=True)
     print('Resource installation complete.')
+    if public_files:
+        print('Raw public data are not installed from bundles. Place your downloaded inputs at:')
+        for item in public_files:
+            print(item['path'])
     return 0
 
 

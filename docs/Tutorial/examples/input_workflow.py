@@ -106,7 +106,7 @@ def prepare_sections(pairs, orientation_json, output, *, roi=None, qc=None):
     return sections
 
 
-def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=None):
+def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=None, cluster_key='final_label'):
     """Run paired ICPC and spatial cleanup, then export review packets and an unfilled decision table."""
     import anndata as ad
     from field.data_preprocessing import run_icpc, clean_spatial_components, prepare_cluster_review
@@ -121,14 +121,14 @@ def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=N
         clean_paths = []
         for side, sample in (('source', row.source_sample), ('target', row.target_sample)):
             data = ad.read_h5ad(result['final_h5ad_paths'][sample])
-            cleaned, audit = clean_spatial_components(data, cluster_key='final_label',
+            cleaned, audit = clean_spatial_components(data, cluster_key=cluster_key,
                                                      **dict(cleanup_options or {}))
             clean_path = folder / (side + '.spatial_qc.h5ad')
             cleaned.write_h5ad(clean_path, compression='gzip')
             audit.to_csv(folder / (side + '.components.csv'), index=False)
             clean_paths.append(str(clean_path))
         manifest = prepare_cluster_review(*clean_paths, folder / 'review',
-                                          pair_id=row.pair_id, cluster_key='final_label')
+                                          pair_id=row.pair_id, cluster_key=cluster_key)
         record = row._asdict()
         record.update(T1_h5ad=clean_paths[0], T2_h5ad=clean_paths[1], review_manifest=str(manifest))
         records.append(record)
@@ -141,11 +141,27 @@ def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=N
     return reviews
 
 
-def apply_manual_review(reviews, decisions_csv, output):
+def apply_manual_review(reviews, decisions_csv, output, *, cluster_key='final_label'):
     """Apply complete explicit human label decisions to new copies without dropping label2 cells."""
     import anndata as ad
     from field.common.io import sha256
     reviews = _table(reviews)
+    # Fixed tutorial decisions carry a portable fingerprint of their ICPC inputs.
+    if isinstance(decisions_csv, (str, Path)):
+        receipt_path = Path(decisions_csv).with_suffix('.manifest.json')
+        if receipt_path.is_file():
+            receipt = json.loads(receipt_path.read_text())
+            if receipt.get('schema_version') != 1 or receipt.get('kind') != 'fixed-example-review-decisions':
+                raise ValueError('Unsupported fixed review decisions manifest')
+            if sha256(decisions_csv) != receipt['decision_csv_sha256']:
+                raise ValueError('Supplied review decision table differs from its manifest')
+            if set(reviews.pair_id) != set(receipt['pairs']):
+                raise ValueError('Supplied review decisions belong to different pairs')
+            for row in reviews.itertuples(index=False):
+                current = json.loads(Path(row.review_manifest).read_text())
+                expected = receipt['pairs'][row.pair_id]
+                if any(current.get(key) != value for key, value in expected.items()):
+                    raise ValueError('ICPC clusters differ from the fixed example; review the new cluster images')
     decisions = _table(decisions_csv)
     required = {'pair_id', 'cluster_id', 'training_label', 'reviewer'}
     if not required <= set(decisions) or decisions.duplicated(['pair_id', 'cluster_id']).any():
@@ -182,7 +198,7 @@ def apply_manual_review(reviews, decisions_csv, output):
         for field in ('T1_h5ad', 'T2_h5ad'):
             data = ad.read_h5ad(item[field])
             stable = data.obs.three_sample_filter_status.astype(str).eq('stable')
-            labels = data.obs.final_label.astype(str)
+            labels = data.obs[cluster_key].astype(str)
             eligible = stable & labels.map(choices).eq('label1')
             data.obs['manual_training_label'] = pd.Categorical(
                 np.where(eligible, 'label1', 'label2'), categories=['label1', 'label2'])

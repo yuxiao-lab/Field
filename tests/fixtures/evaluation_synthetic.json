@@ -1,0 +1,73 @@
+{
+  "pair_key": "synthetic_pair",
+  "raw": {
+    "de_score": 0.0,
+    "de_direction": 0.0,
+    "mmd_u": 1.0,
+    "variogram": 1.0,
+    "d2_shape": 0.05,
+    "occupancy_dice": 0.5,
+    "scale_log_ratio_abs": 0.0,
+    "neighborhood_mmd": 1.0
+  },
+  "floor": {
+    "de_score": 0.0,
+    "de_direction": 0.0,
+    "mmd_u": 1.0,
+    "variogram": 1.0,
+    "d2_shape": 1.0,
+    "occupancy_dice": 0.0,
+    "scale_log_ratio_abs": 1.0,
+    "neighborhood_mmd": 1.0
+  },
+  "ceiling": {
+    "de_score": 1.0,
+    "de_direction": 1.0,
+    "mmd_u": 0.0,
+    "variogram": 0.0,
+    "d2_shape": 0.0,
+    "occupancy_dice": 1.0,
+    "scale_log_ratio_abs": 0.0,
+    "neighborhood_mmd": 0.0
+  },
+  "n_prediction": 8,
+  "n_target": 10,
+  "expected": {
+    "protocol_version": "SpatialT-nine-metrics-442-SDD005-ODS2-20261026",
+    "metric_count": 9,
+    "scores": {
+      "DES": 0.5,
+      "DCS": 0.5,
+      "MMD": 0.5,
+      "CSS": 0.5,
+      "SDD": 0.5,
+      "ODS": 0.25,
+      "TSR": 1.0,
+      "NFS": 0.5
+    },
+    "cell_number_skill": 0.8,
+    "expression_group_score": 0.5,
+    "spatial_group_score": 0.5625,
+    "cell_number_group_score": 0.8,
+    "group442_total_score": 58.5,
+    "raw": {
+      "de_score": 0.0,
+      "de_direction": 0.0,
+      "mmd_u": 1.0,
+      "variogram": 1.0,
+      "d2_shape": 0.05,
+      "occupancy_dice": 0.5,
+      "scale_log_ratio_abs": 0.0,
+      "neighborhood_mmd": 1.0
+    },
+    "n_prediction_total": 8,
+    "n_target_total": 10,
+    "S_spatial_included": false
+  },
+  "provenance": {
+    "kind": "synthetic",
+    "construction": "Hand-selected scalar values, independent of biological data or trained checkpoints.",
+    "expected": "The five calibrated metrics equal their floor (score 0.5); SDDS is 2**(-0.05/0.05)=0.5; ODS is 0.5**2=0.25; TSRS is exp(0)=1; cell count is 8/10. The 0.4/0.4/0.2 weighted total is 58.5.",
+    "compatibility": "Expected score aliases exercise both supported serialized label forms."
+  }
+}

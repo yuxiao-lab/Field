@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "fixed-example-review-decisions",
+  "decision_csv_sha256": "fa841f7b2fd4344f059ee8abaebdfe77fb8fc41aa0b08f6781aee0db2c7d8cb4",
+  "pairs": {
+    "CS14-15_E2S9__CS17_E1S7": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter00_c3",
+        "iter01_c0",
+        "iter01_c1",
+        "iter01_c2",
+        "iter02_c0",
+        "iter02_c1",
+        "iter03_c0"
+      ],
+      "source_review_data_sha256": "12addc9d1dad558046c13b681333403ef61ce473fb681252553c64e9a5ba477e",
+      "target_review_data_sha256": "4b5bf23447f66f84a3c8891991a370b3c2b0744d2a774b2923c538ba1a30f80a"
+    },
+    "CS14-15_E2S8__CS17_E1S8": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter01_c0",
+        "iter01_c1",
+        "iter02_c0"
+      ],
+      "source_review_data_sha256": "839a87ffe74ad63192f8e1fac3cd0e6b2dfef448c760d908e38147f3d8a3e9fb",
+      "target_review_data_sha256": "2c63e1628f3b287d2dff646ec694c2df967ac2479423f1ab1924338289512a3a"
+    },
+    "CS14-15_E2S7__CS17_E1S9": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter00_c3",
+        "iter01_c0",
+        "iter01_c1",
+        "iter01_c2",
+        "iter02_c0"
+      ],
+      "source_review_data_sha256": "33f7e98fe8f476c71bc5a393faad1d6b837eddff843006eeb7ea26e3ce630e43",
+      "target_review_data_sha256": "d539dc90a648a47bab2514fe0b2ee995a2d4444c960286d9028978b481582ff4"
+    },
+    "CS14-15_E2S6__CS17_E1S10": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter00_c3",
+        "iter01_c1",
+        "iter02_c0",
+        "iter02_c1",
+        "iter03_c0"
+      ],
+      "source_review_data_sha256": "dd9036aab4580038d77679ff8bce7d16917f40c9ab56c0e29415d75657aea484",
+      "target_review_data_sha256": "6ea40e25c3b5e62754b38bd1fb58335c5b92712e44ff78f21875add878830349"
+    },
+    "CS14-15_E2S1__CS17_E1S1": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter01_c0",
+        "iter01_c1",
+        "iter02_c0"
+      ],
+      "source_review_data_sha256": "c23d6cf5e444e7aeabdec36be9e8f2ae8a6a12d7125eb32c5a216f8ffb1cb37e",
+      "target_review_data_sha256": "9ae02eb4b8d47b6d6160afe86d3625868fa1259961cd0e469d5f6980478fcec3"
+    },
+    "CS14-15_E2S2__CS17_E1S2": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter01_c0",
+        "iter01_c1",
+        "iter02_c0"
+      ],
+      "source_review_data_sha256": "90d956b21c6fa6b10a0bbc38f49a234bdf24f58fbe0172c46b8c17d128017007",
+      "target_review_data_sha256": "5ca4bdd306ee6ddd61d7d237273be8ae812902b68fcc06b0e0bdaf4466628dc7"
+    },
+    "CS14-15_E2S4__CS17_E1S4": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter01_c0",
+        "iter01_c1",
+        "iter02_c1",
+        "iter03_c0"
+      ],
+      "source_review_data_sha256": "7c3c588b73ed3044243a6e853cff560caf86823634c41f88f0a3f5acd322775f",
+      "target_review_data_sha256": "f2503bbda7a2127639fa9363a9c62ea51a63710e0eb40e8da70f39564c98bfd3"
+    },
+    "CS14-15_E2S5__CS17_E1S5": {
+      "labels": [
+        "iter00_c0",
+        "iter00_c1",
+        "iter00_c2",
+        "iter01_c0",
+        "iter01_c1",
+        "iter02_c0"
+      ],
+      "source_review_data_sha256": "0b6b27889b8adc7c0307ace3e06c750eb71e7742296d790faebdd43fab2f4bf7",
+      "target_review_data_sha256": "c8629b1f8f2c13f52bb0245dda27f735174e74e813ec6bfcac47161a8d91e6b2"
+    }
+  },
+  "review_origin": "Approved decisions used in the completed liver tutorial run."
+}

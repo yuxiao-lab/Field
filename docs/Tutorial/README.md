@@ -13,7 +13,7 @@ Choose a tutorial and run the code in order.
 | [Independent prediction](HUMAN_EMBRYO_PREDICTION.md) | Single-section input, integration and cell resampling. |
 | [Evaluation](HUMAN_EMBRYO_EVALUATION.md) | Nine metrics and the overall score. |
 
-The repository includes rendered pages, notebooks and compact source data for the visual walkthroughs. Runtime inputs and trained models are distributed separately under `resources/`; new runs write to the ignored `outputs/` and `visual_outputs/` directories.
+The repository includes rendered pages, notebooks and compact source data for the visual walkthroughs. Users download public raw data separately, and pretrained models and encoder resources are installed under `resources/`. Human intermediate outputs are not distributed. The six Human modules generate their intermediates from public sections and the versioned input tables. Recorded cluster decisions are matched by stable cell membership, with new review required for unmatched clusters. Saved figures show the completed reference experiment, not an execution of the revised workflow. New runs write to the ignored `outputs/` and `visual_outputs/` directories.
 
 The mouse and liver notebooks display recorded results from completed runs. Their `examples/*/publication/` receipts identify the original executed notebooks by SHA-256 and preserve execution counts, phases, code hashes and the exact existing display outputs. Publication snapshots contain compact display views, not the full original execution logs. The original raw execution archives are retained separately. Rebuilding the documentation does not run models.
 

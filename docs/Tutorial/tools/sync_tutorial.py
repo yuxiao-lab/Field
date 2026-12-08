@@ -79,9 +79,9 @@ def restore_liver_execution(root, cells):
     phase_counts = {}
     for source, executed, step in zip(current, recorded, LIVER_STEPS):
         code = ''.join(source['source'])
-        if ''.join(executed['source']) != code:
+        if publication_code(''.join(executed['source'])) != code:
             raise ValueError(f'Liver execution code is stale: {step}')
-        code_hashes[step] = hashlib.sha256(code.encode()).hexdigest()
+        code_hashes[step] = hashlib.sha256(''.join(executed['source']).encode()).hexdigest()
         phase = LIVER_PHASES[step]
         recorded_phase = executed.get('metadata', {}).get('field_execution_phase', phase)
         if recorded_phase != phase:

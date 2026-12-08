@@ -1,38 +1,48 @@
 # 3. U-FGW transport
 
-
-Load the supplied OT caches, normalization parameters and whole-section coordinate frames, then match the cells in each training unit.
-
 ## 1. Prepare inputs
 
 ```python
 from pathlib import Path
 import pandas as pd
 from IPython.display import SVG, display
-from examples.human_embryo import workflow
+from field.data_preprocessing import prepare_flow_manifest
+from field.transport import TransportConfig
+from examples import input_workflow as workflow
 from examples import workflow_plots as plots
+from examples.human_embryo import from_raw as human
 
-reference_run = Path('../../resources/human_reference').resolve()
-output_dir = Path('outputs/human_embryo').resolve()
+resource_dir = Path('../../resources').resolve()
 model = 'scratch'
-paths = workflow.execution_paths(reference_run, output_dir, model=model)
-pairs = workflow.read_pairs(reference_run)
-units = pd.read_csv(output_dir / model / 'units/active_units.csv', keep_default_na=False)
-encoded = workflow.encoder_sections(reference_run, model=model)
+output = Path('outputs/human_embryo').resolve() / model
+config = human.settings()
+sections = pd.read_csv(output / 'canonical/sections.csv', keep_default_na=False)
+reviewed_pairs = pd.read_csv(output / 'reviewed/reviewed_pairs.csv', keep_default_na=False)
+units = pd.read_csv(output / 'units/active_units.csv', keep_default_na=False)
+encoded = pd.read_csv(output / 'encoded/sections_encoded.csv', keep_default_na=False)
+prepared = output / 'prepared'
+training_sections = pd.read_csv(prepared / 'sections_encoded.csv', keep_default_na=False)
 ```
 
-## 2. Prepare transport inputs for training
+## 2. Compute transport for training
 
 ```python
-flow_dir = workflow.prepare_transport_for_run(
-    reference_run, output_dir, units, model=model,
+normalization, metadata = workflow.prepare_normalization(
+    encoded, sections, output / 'normalization',
+    pretrained=human.normalization_input(resource_dir, model),
 )
-transport = pd.read_csv(flow_dir / 'fm_input_manifest.csv', keep_default_na=False)
-print(transport.groupby('split').size())
-pair = pairs.loc[pairs['split'].eq('train')].iloc[0]
-ot_plot = plots.plot_transport(
-    paths['flow_dir'], pair['pair_id'], output_dir / model / 'figures/transport.svg',
+transport = prepare_flow_manifest(
+    units, reviewed_pairs, training_sections, output / 'flow',
+    normalization_path=normalization, normalization_metadata=metadata,
+    frame_policy='human_fixed_frames', frames_dir=output / 'preprocessing/frames',
+    transport_config=TransportConfig(**config['transport']),
 )
+assert transport['training_ready']
+workflow.bind_transport(prepared, output / 'flow', endpoint_root=output / 'endpoint_prepared')
+scale_path = workflow.fit_stage_scales(reviewed_pairs, sections, output / 'stage_scale.json')
+print(transport['counts_by_split'])
+pair = reviewed_pairs.loc[reviewed_pairs['split'].eq('train')].iloc[0]
+ot_plot = plots.plot_transport(output / 'flow', pair['pair_id'], output / 'figures/transport.svg')
 display(SVG(filename=str(ot_plot)))
 ```
 
