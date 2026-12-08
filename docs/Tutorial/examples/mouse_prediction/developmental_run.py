@@ -500,7 +500,7 @@ def generate_development(config, output_dir, *, annotation_model_dir, palette,
                         if not all(checks.values()):raise ValueError('Continuous endpoint differs from the tutorial prediction')
                     finally:endpoint.file.close()
             finally:data.file.close()
-            print(f'E{age:.1f}: {len(parent):,} predicted cells; expression and frozen annotations saved',flush=True)
+            print(f'E{age:.1f}: {len(parent):,} predicted cells; expression and predicted tissue annotations saved',flush=True)
     del decoder,dp;gc.collect()
     if observed_target is not None:
         frames.append(_read_frame(observed_target,target_age,'observed_target',annotation_key,count_layer,genes))

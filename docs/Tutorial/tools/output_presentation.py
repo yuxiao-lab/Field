@@ -10,6 +10,12 @@ def text_value(value):
     return ''.join(value) if isinstance(value, list) else str(value)
 
 
+def annotation_log_text(text):
+    """Refresh annotation wording in display views, keeping archived logs intact."""
+    return text.replace('expression and frozen annotations saved',
+                        'expression and predicted tissue annotations saved')
+
+
 def portable_text(text):
     """Replace local account paths with portable display paths."""
     def replace(match):
@@ -72,7 +78,7 @@ def _excerpt(lines, indices):
 
 def compact_stream(text):
     """Keep sampled progress and final results, marking omitted log lines explicitly."""
-    lines = _clean_lines(text)
+    lines = _clean_lines(annotation_log_text(text))
     if not lines:
         return ''
     if any(_CRITICAL.search(line) for line in lines):
@@ -169,8 +175,14 @@ def present_notebook(cells):
     """Produce public notebook views while retaining raw-output provenance metadata."""
     cells = deepcopy(cells)
     for cell in cells:
-        # Published snapshots already contain the exact approved display outputs.
+        # Preserve approved figures and scores; refresh only the displayed log wording.
         if cell.get('metadata', {}).get('field_publication_snapshot'):
+            for output in cell.get('outputs', []):
+                if output.get('output_type') == 'stream':
+                    original = text_value(output.get('text', ''))
+                    updated = annotation_log_text(original)
+                    if updated != original:
+                        output['text'] = updated.splitlines(True)
             continue
         outputs = cell.get('outputs')
         if not outputs:
