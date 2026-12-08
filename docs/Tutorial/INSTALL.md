@@ -56,7 +56,7 @@ Use the `Python (Field ICPC)` kernel for ICPC and `Python (Field)` for encoding 
 
 ## 5. Prepare models and data
 
-Download the pretrained mouse models, tissue annotation model, and encoder from [Field v0.1.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0). Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:
+Download the model resources from [Field v0.1.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.1.0). Keep the archives and extracted bundles beside the Field checkout:
 
 ```text
 workspace/
@@ -87,11 +87,9 @@ python tools/install_tutorial_resources.py --bundle-root ../bundles --profile al
 cd docs/Tutorial
 ```
 
-Both archives include their named top-level directory; do not add another `mouse_model/` or `encoder/` layer. The installer verifies the model files and copies them into this checkout's `resources/` directory. It reads local bundles and does not automatically download models or public input sections.
+Download the raw datasets separately and save them in the locations listed in the [resource guide](https://github.com/yuxiao-lab/Field/blob/main/resources/README.md).
 
-Download public input sections separately into `resources/data/mouse/` or `resources/data/human_embryo/`, using the filenames in the [resource guide](https://github.com/yuxiao-lab/Field/blob/main/resources/README.md). The Human modules generate intermediates from these sections and the supplied input tables. Clusters that do not match the recorded decisions require new review. Full GPU execution of the revised Human workflow remains pending; saved figures show the completed reference experiment.
-
-Run tutorial notebooks from `docs/Tutorial`, so `Path('../../resources').resolve()` points to this checkout's `Field/resources/`. Default parameters are in `configs/`. See [data requirements](../data.md) for the input formats.
+Run the notebooks from `Field/docs/Tutorial/`. Default settings are in `configs/`.
 
 ## 6. Dependency versions
 
