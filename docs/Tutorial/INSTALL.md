@@ -56,18 +56,42 @@ Use the `Python (Field ICPC)` kernel for ICPC and `Python (Field)` for encoding 
 
 ## 5. Prepare models and data
 
-Download `mouse_model.tar.gz`, `encoder.tar.gz` and `SHA256SUMS` from the model release described in the [resource instructions](../../resources/README.md). Place them in the parent directory of the Field checkout. From that directory, run:
+Download the pretrained mouse models, tissue annotation model, and encoder from [Field v0.4.0](https://github.com/yuxiao-lab/Field/releases/tag/v0.4.0). Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:
+
+```text
+workspace/
+├── Field/
+│   ├── docs/Tutorial/
+│   └── resources/
+├── bundles/
+│   ├── mouse_model/resources/...
+│   └── encoder/resources/...
+├── mouse_model.tar.gz
+├── encoder.tar.gz
+└── SHA256SUMS
+```
+
+From the Field repository root, move to its parent directory and run:
 
 ```bash
+cd ..
+curl -fL --retry 3 -o mouse_model.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz'
+curl -fL --retry 3 -o encoder.tar.gz 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz'
+curl -fL --retry 3 -o SHA256SUMS 'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/SHA256SUMS'
 sha256sum -c SHA256SUMS
 mkdir -p bundles
 tar -xzf mouse_model.tar.gz -C bundles
 tar -xzf encoder.tar.gz -C bundles
 cd Field
 python tools/install_tutorial_resources.py --bundle-root ../bundles --profile all
+cd docs/Tutorial
 ```
 
-Download public input sections separately into `resources/data/mouse/` or `resources/data/human_embryo/`, using the filenames listed in the resource instructions. The Human modules generate their intermediates from these sections and the supplied input tables; clusters that do not match the recorded review decisions require new review. Default parameters are in `docs/Tutorial/configs/`. Run tutorial notebooks from `docs/Tutorial`, so `../../resources` resolves to this checkout's resource directory. See [dependencies and external resources](../dependencies.md) and [data requirements](../data.md) for the required formats.
+Both archives include their named top-level directory; do not add another `mouse_model/` or `encoder/` layer. The installer verifies the model files and copies them into this checkout's `resources/` directory. It reads local bundles and does not automatically download models or public input sections.
+
+Download public input sections separately into `resources/data/mouse/` or `resources/data/human_embryo/`, using the filenames in the [resource guide](https://github.com/yuxiao-lab/Field/blob/main/resources/README.md). The Human modules generate intermediates from these sections and the supplied input tables. Clusters that do not match the recorded decisions require new review. Full GPU execution of the revised Human workflow remains pending; saved figures show the completed reference experiment.
+
+Run tutorial notebooks from `docs/Tutorial`, so `Path('../../resources').resolve()` points to this checkout's `Field/resources/`. Default parameters are in `configs/`. See [data requirements](../data.md) for the input formats.
 
 ## 6. Dependency versions
 

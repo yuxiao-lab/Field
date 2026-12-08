@@ -55,15 +55,34 @@ python<span style="color: #BBB"> </span>-m<span style="color: #BBB"> </span>ipyk
 </code></pre></div>
 <p>Use the <code>Python (Field ICPC)</code> kernel for ICPC and <code>Python (Field)</code> for encoding and training. For other installation options, see <a href="https://slat.readthedocs.io/en/latest/install.html">scSLAT</a> and <a href="https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html">PyG</a>.</p>
 <h2 id="5-prepare-models-and-data">5. Prepare models and data</h2>
-<p>Download <code>mouse_model.tar.gz</code>, <code>encoder.tar.gz</code> and <code>SHA256SUMS</code> from the model release described in the <a href="../../resources/README.md">resource instructions</a>. Place them in the parent directory of the Field checkout. From that directory, run:</p>
-<div class="code-cell is-command"><pre><code>sha256sum<span style="color: #BBB"> </span>-c<span style="color: #BBB"> </span>SHA256SUMS
+<p>Download the pretrained mouse models, tissue annotation model, and encoder from <a href="https://github.com/yuxiao-lab/Field/releases/tag/v0.4.0">Field v0.4.0</a>. Use the environment created above. The downloads and extracted bundles belong beside the Field checkout:</p>
+<div class="code-cell is-output"><pre><code>workspace/
+├── Field/
+│   ├── docs/Tutorial/
+│   └── resources/
+├── bundles/
+│   ├── mouse_model/resources/...
+│   └── encoder/resources/...
+├── mouse_model.tar.gz
+├── encoder.tar.gz
+└── SHA256SUMS
+</code></pre></div>
+<p>From the Field repository root, move to its parent directory and run:</p>
+<div class="code-cell is-command"><pre><code><span style="color: #008000">cd</span><span style="color: #BBB"> </span>..
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>mouse_model.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz'</span>
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>encoder.tar.gz<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz'</span>
+curl<span style="color: #BBB"> </span>-fL<span style="color: #BBB"> </span>--retry<span style="color: #BBB"> </span><span style="color: #666">3</span><span style="color: #BBB"> </span>-o<span style="color: #BBB"> </span>SHA256SUMS<span style="color: #BBB"> </span><span style="color: #BA2121">'https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/SHA256SUMS'</span>
+sha256sum<span style="color: #BBB"> </span>-c<span style="color: #BBB"> </span>SHA256SUMS
 mkdir<span style="color: #BBB"> </span>-p<span style="color: #BBB"> </span>bundles
 tar<span style="color: #BBB"> </span>-xzf<span style="color: #BBB"> </span>mouse_model.tar.gz<span style="color: #BBB"> </span>-C<span style="color: #BBB"> </span>bundles
 tar<span style="color: #BBB"> </span>-xzf<span style="color: #BBB"> </span>encoder.tar.gz<span style="color: #BBB"> </span>-C<span style="color: #BBB"> </span>bundles
 <span style="color: #008000">cd</span><span style="color: #BBB"> </span>Field
 python<span style="color: #BBB"> </span>tools/install_tutorial_resources.py<span style="color: #BBB"> </span>--bundle-root<span style="color: #BBB"> </span>../bundles<span style="color: #BBB"> </span>--profile<span style="color: #BBB"> </span>all
+<span style="color: #008000">cd</span><span style="color: #BBB"> </span>docs/Tutorial
 </code></pre></div>
-<p>Download public input sections separately into <code>resources/data/mouse/</code> or <code>resources/data/human_embryo/</code>, using the filenames listed in the resource instructions. The Human modules generate their intermediates from these sections and the supplied input tables; clusters that do not match the recorded review decisions require new review. Default parameters are in <code>docs/Tutorial/configs/</code>. Run tutorial notebooks from <code>docs/Tutorial</code>, so <code>../../resources</code> resolves to this checkout's resource directory. See <a href="../dependencies.md">dependencies and external resources</a> and <a href="../data.md">data requirements</a> for the required formats.</p>
+<p>Both archives include their named top-level directory; do not add another <code>mouse_model/</code> or <code>encoder/</code> layer. The installer verifies the model files and copies them into this checkout's <code>resources/</code> directory. It reads local bundles and does not automatically download models or public input sections.</p>
+<p>Download public input sections separately into <code>resources/data/mouse/</code> or <code>resources/data/human_embryo/</code>, using the filenames in the <a href="https://github.com/yuxiao-lab/Field/blob/main/resources/README.md">resource guide</a>. The Human modules generate intermediates from these sections and the supplied input tables. Clusters that do not match the recorded decisions require new review. Full GPU execution of the revised Human workflow remains pending; saved figures show the completed reference experiment.</p>
+<p>Run tutorial notebooks from <code>docs/Tutorial</code>, so <code>Path('../../resources').resolve()</code> points to this checkout's <code>Field/resources/</code>. Default parameters are in <code>configs/</code>. See <a href="../data.md">data requirements</a> for the input formats.</p>
 <h2 id="6-dependency-versions">6. Dependency versions</h2>
 <table>
 <thead>

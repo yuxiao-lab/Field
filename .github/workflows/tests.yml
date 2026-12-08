@@ -45,5 +45,7 @@ jobs:
           python -m pip install "${wheel[0]}[test,preprocessing,embedding]"
       - name: Check installed package
         run: python tools/check_installation.py --embedding --device cpu
+      - name: Check tutorial synchronization
+        run: python docs/Tutorial/tools/check_tutorial.py
       - name: Run synthetic CPU tests
         run: python -m pytest tests -q

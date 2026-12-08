@@ -50,7 +50,9 @@ output = predict(config)
 
 ## Data and models
 
-Re-running the tutorials requires input data and pretrained models in addition to this repository. See the [resource guide](resources/README.md) for the required bundles and local installation instructions.
+Download the pretrained [model resources](https://github.com/yuxiao-lab/Field/releases/tag/v0.4.0): [mouse models](https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/mouse_model.tar.gz), [encoder](https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/encoder.tar.gz), and [checksums](https://github.com/yuxiao-lab/Field/releases/download/v0.4.0/SHA256SUMS). See the [resource guide](resources/README.md) for extraction and installation instructions.
+
+Download the original public input sections separately. Their required paths and formats are described in the resource guide.
 
 ## Documentation
 
