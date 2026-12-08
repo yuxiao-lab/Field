@@ -84,6 +84,7 @@ with np.load(embedding_cache, allow_pickle=False) as cache:
     assert cache['embedding'].shape == (source.n_obs, 512)
     assert np.array_equal(cache['cell_id'].astype(str), source.obs_names.astype(str))
     print('Embedding:', cache['embedding'].shape)
+
 source.file.close()
 
 embedding_plot = plot_embedding(embedding_cache, annotation_colors, figure_dir / 'embedding_annotation')

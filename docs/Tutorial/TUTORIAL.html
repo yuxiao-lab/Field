@@ -104,6 +104,7 @@ validate_source_embedding(source, embedding_cache)
     <span style="color: #008000; font-weight: bold">assert</span> cache[<span style="color: #BA2121">'embedding'</span>]<span style="color: #666">.</span>shape <span style="color: #666">==</span> (source<span style="color: #666">.</span>n_obs, <span style="color: #666">512</span>)
     <span style="color: #008000; font-weight: bold">assert</span> np<span style="color: #666">.</span>array_equal(cache[<span style="color: #BA2121">'cell_id'</span>]<span style="color: #666">.</span>astype(<span style="color: #008000">str</span>), source<span style="color: #666">.</span>obs_names<span style="color: #666">.</span>astype(<span style="color: #008000">str</span>))
     <span style="color: #008000">print</span>(<span style="color: #BA2121">'Embedding:'</span>, cache[<span style="color: #BA2121">'embedding'</span>]<span style="color: #666">.</span>shape)
+
 source<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
 
 embedding_plot <span style="color: #666">=</span> plot_embedding(embedding_cache, annotation_colors, figure_dir <span style="color: #666">/</span> <span style="color: #BA2121">'embedding_annotation'</span>)

@@ -1,4 +1,4 @@
-"""Explicit path-only substitutions for displaying historical tutorial outputs.
+"""Explicit display-only substitutions for historical tutorial outputs.
 
 Raw execution records, output values and their checksums remain unchanged.
 These substitutions do not represent a new model run.
@@ -10,7 +10,7 @@ PATH_ALIASES = {
 
 
 def publication_code(code):
-    """Replace only the exact quoted output-directory literal."""
+    """Apply exact path substitutions and spacing without changing recorded outputs."""
     for old, new in PATH_ALIASES.items():
         for quote in ("'", '"'):
             code = code.replace(quote + old + quote, quote + new + quote)
@@ -27,4 +27,10 @@ def publication_code(code):
         if digest != receipt['decision_csv_sha256']:
             raise ValueError('Fixed review input differs from its provenance manifest')
         code = code.replace(old, new)
+    # Separate resource cleanup from the embedding summary in the published view.
+    # Keep the executed snapshot and its checksums unchanged.
+    code = code.replace(
+        "    print('Embedding:', cache['embedding'].shape)\nsource.file.close()",
+        "    print('Embedding:', cache['embedding'].shape)\n\nsource.file.close()",
+    )
     return code
