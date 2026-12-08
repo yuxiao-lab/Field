@@ -11,16 +11,18 @@
 <body{{PAGE_CLASS}}>
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="sidebar-top">
-      <a class="brand" href="index.html"><span aria-hidden="true">⌂</span> Field</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="documentation-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <a class="brand" href="index.html"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 12h3v9h6v-6h4v6h6v-9h3L12 3z"/></svg> Field</a>
       <label class="visually-hidden" for="sidebar-search">Search documentation pages</label>
       <input id="sidebar-search" class="sidebar-search" type="search" placeholder="Search docs" autocomplete="off">
     </div>
-    <nav class="sidebar-links" aria-label="Documentation pages">{{NAV}}</nav>
+    <nav id="documentation-navigation" class="sidebar-links" aria-label="Documentation pages">{{NAV}}</nav>
   </aside>
   <main id="main-content">
     <div class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html" aria-label="Home">⌂</a><span class="separator">/</span>
+      <a href="index.html" aria-label="Home"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 12h3v9h6v-6h4v6h6v-9h3L12 3z"/></svg></a><span class="separator">/</span>
       <span class="current-page">{{TITLE}}</span>
+      <a class="view-source" href="{{SOURCE}}">View page source</a>
     </div>
     <article class="markdown">{{ARTICLE}}</article>
   </main>
@@ -31,6 +33,21 @@
     const search = document.getElementById('sidebar-search');
     const savedExpansion = new Map();
     let searching = false;
+    const sidebar = document.querySelector('.sidebar');
+    const mobileMenu = document.querySelector('.mobile-menu-toggle');
+    function setMobileNavigation(open) {
+      sidebar.classList.toggle('is-nav-open', open);
+      mobileMenu.setAttribute('aria-expanded', String(open));
+      mobileMenu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
+    mobileMenu.addEventListener('click', () => {
+      setMobileNavigation(mobileMenu.getAttribute('aria-expanded') !== 'true');
+    });
+    document.querySelector('.sidebar-links').addEventListener('click', event => {
+      if (event.target.closest('a') && !event.defaultPrevented && window.matchMedia('(max-width: 850px)').matches) {
+        setMobileNavigation(false);
+      }
+    });
 
     function toggleButton(node) {
       return node.querySelector(':scope > .nav-page-row > .nav-toggle');
@@ -64,6 +81,7 @@
     });
     search.addEventListener('input', () => {
       const query = search.value.trim().toLocaleLowerCase();
+      if (query && window.matchMedia('(max-width: 850px)').matches) setMobileNavigation(true);
       if (query && !searching) {
         nodes.forEach(node => savedExpansion.set(node, node.classList.contains('is-open')));
       }

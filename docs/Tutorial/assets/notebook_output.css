@@ -1,10 +1,10 @@
 /* Notebook inputs and outputs retain the execution counts of their stored cells. */
-.tutorial-page .notebook-cell { margin: 1rem 0 1.45rem; }
+.tutorial-page .notebook-cell { margin: 12px 0; }
 .tutorial-page .code-cell.notebook-input {
   counter-increment: none;
   margin: 0;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  column-gap: .3rem;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 4px;
 }
 .tutorial-page .code-cell.notebook-input::before { display: none; content: none; }
 .notebook-input-prompt,
@@ -13,12 +13,12 @@
   text-align: right;
   white-space: nowrap;
 }
-.notebook-input-prompt { color: #245ca6; padding-top: .95rem; }
+.notebook-input-prompt { color: #4f83c4; padding-top: 9px; }
 .tutorial-page .notebook-input pre { background: #f7f7f7; }
 .notebook-output {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  column-gap: .3rem;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 4px;
   align-items: start;
   margin-top: .3rem;
 }
@@ -54,7 +54,7 @@
 }
 @media (max-width: 850px) {
   .tutorial-page .code-cell.notebook-input,
-  .notebook-output { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .notebook-output { grid-template-columns: 32px minmax(0, 1fr); }
   .notebook-output-text { padding-left: .75rem; padding-right: .75rem; }
   .tutorial-page .markdown .notebook-output img.notebook-figure { width: 100%; }
 }
