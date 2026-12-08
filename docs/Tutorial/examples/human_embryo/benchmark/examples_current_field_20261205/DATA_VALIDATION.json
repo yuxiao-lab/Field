@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "arrays_verified": [
+    {
+      "kind": "geometry",
+      "method": "Observed T2",
+      "full_points_verified": 108689,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "geometry",
+      "method": "stVCR",
+      "full_points_verified": 85198,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "geometry",
+      "method": "STODE",
+      "full_points_verified": 147857,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "geometry",
+      "method": "Moscot",
+      "full_points_verified": 147857,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "geometry",
+      "method": "Spateo",
+      "full_points_verified": 21127,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "geometry",
+      "method": "Field",
+      "full_points_verified": 109992,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "Observed T2",
+      "full_points_verified": 62655,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "stVCR",
+      "full_points_verified": 61636,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "STODE",
+      "full_points_verified": 108689,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "Moscot",
+      "full_points_verified": 108689,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "Spateo",
+      "full_points_verified": 14843,
+      "coordinates_match_h5ad": true
+    },
+    {
+      "kind": "expression",
+      "method": "Field",
+      "full_points_verified": 81789,
+      "coordinates_match_h5ad": true
+    }
+  ],
+  "comparators_unchanged": true,
+  "Field_marker_spot_check": true,
+  "coordinate_transform": "Source-only frame recovery plus centroid translation, no target-fitted scale or rotation."
+}

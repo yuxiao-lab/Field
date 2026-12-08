@@ -1,0 +1,19 @@
+{
+  "manifest_dir": "../../runs/example/flow_manifest",
+  "output_dir": "../../runs/example/endpoint_finetuning",
+  "fm_checkpoint": "../../runs/example/fm/checkpoints/last.pt",
+  "decoder_checkpoint": "../../runs/example/decoder/decoder_epoch_100.pt",
+  "prepared_root": "../../resources/prepared_decoder",
+  "config": {
+    "epochs": 50,
+    "device": "cuda"
+  },
+  "stage_order": [
+    "REPLACE_EARLIER_STAGE",
+    "REPLACE_LATER_STAGE"
+  ],
+  "stage_time_map": {
+    "REPLACE_EARLIER_STAGE": 0.0,
+    "REPLACE_LATER_STAGE": 1.0
+  }
+}

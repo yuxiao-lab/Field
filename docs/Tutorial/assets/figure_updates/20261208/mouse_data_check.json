@@ -1,0 +1,2458 @@
+{
+  "status": "PASS",
+  "mode": "presentation-only replot from saved current-run data",
+  "model_executed": false,
+  "original_functions_modified": false,
+  "original_sources_unchanged": true,
+  "run_dir": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full",
+  "plot_input_receipts": [
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/counts.csv",
+      "sha256": "be470cd4f08cb1dfe2d07e7e2a2ebf0eb478299f961b4b7827129e316473d7e2",
+      "bytes": 18385
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/edges.csv",
+      "sha256": "deb3af8b751fe3b286cb75464d14249ff584acab9d0990e3c8fc6beb49e59448",
+      "bytes": 1627
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/edges_full.csv",
+      "sha256": "f2386229d4df25657f99435d2faf4ff99cd4870e65a0588f14d3b678f008ae83",
+      "bytes": 8943
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/expression.csv",
+      "sha256": "602f5c5c37e2b9b0dabedb4c66c1bb9ff029bea389bdc7c49ecb29b38da53169",
+      "bytes": 7873
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/expression_normalization.json",
+      "sha256": "0cafc07392a28de968f422cfd5657f36e4da423b0eb61ea46e0d9f1be4ef83b8",
+      "bytes": 320
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_00.npz",
+      "sha256": "d475a536ef266db30cb4362c4870a7bbb2ecb5f676516fdda31f7919f4dbe268",
+      "bytes": 667568
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_01.npz",
+      "sha256": "1b42c38ab4fe2ddbca1e842cfae2a6ad691bea7e9cd880c723a0ae6e211e9240",
+      "bytes": 1084186
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_02.npz",
+      "sha256": "712f7a484128565be360ac0bb0ef4403f70c067a24347d30e40532e2e6db68c0",
+      "bytes": 1147762
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_03.npz",
+      "sha256": "2eaaba34cf90fd9a6912f2658e87b27066f884c0ca991e4881054ed210061283",
+      "bytes": 1215518
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_04.npz",
+      "sha256": "8542cf26d19ac5b603637cfa39cf6f7435ebb12ed63f7c6a58b2cd99c5a41a9d",
+      "bytes": 1285657
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_05.npz",
+      "sha256": "0b00ff56f518da4671a61bced0b016242b607b11ad648825810639f6dce34e6c",
+      "bytes": 1353481
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_06.npz",
+      "sha256": "d10977e446342e815b0de8e5e244c444340450f1b54f83c7a6154fe3b87c6c0b",
+      "bytes": 1425609
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_07.npz",
+      "sha256": "9737a356aea80630b64bf7efca8731fd4f33ec29b1f2157c81404de1b45631b7",
+      "bytes": 1500999
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_08.npz",
+      "sha256": "4e738b1e10508adf68da3e7f57a9f20a60c6beb1ae69b3ee09ee04e404898f94",
+      "bytes": 1576946
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_09.npz",
+      "sha256": "6353e22ef1ae78851cd9a0c5d76ca94f12b5909b3b21274def7c28374e91711f",
+      "bytes": 1655471
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_10.npz",
+      "sha256": "446a6fdd3239f7d720d8f53cd527876b55a5c141b3ec48c963b68e6616ad4916",
+      "bytes": 1736595
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frame_11.npz",
+      "sha256": "30815b7e4a20eccb6090d505edf1034af51f44d652f2bb6b690b8cac5cf0dfc0",
+      "bytes": 354480
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/frames.json",
+      "sha256": "5192e15419b1fdaae4e836e70ece7270bb6ce8349f1ed9f53893cf1e70b29c68",
+      "bytes": 951
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/nodes.csv",
+      "sha256": "3bf0ce88a3b611a20c84832dab3172e3f70c273c28413685e60e70ac775d89a0",
+      "bytes": 716
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/nodes_full.csv",
+      "sha256": "cfcb9bff70857da51f32c9af1c39216b54cda5be7f23ed172ff8110e50640ef2",
+      "bytes": 4123
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/palette.json",
+      "sha256": "cad8888bd00c65a37985abc1515313931139ab3e06bb08ffd0a9a717936760cf",
+      "bytes": 1290
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/small_velocity.csv",
+      "sha256": "7e3de138fb1ff92673106a090b8039853ddb9b67b4da49feaf076a1567898af1",
+      "bytes": 80792
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/small_velocity_layout.json",
+      "sha256": "ad190663c0ae4dad13fc3e7c3ba64737d28def41e27ac4767a9d0d510f440ac3",
+      "bytes": 596
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/state_palette.json",
+      "sha256": "f800a2aa6e611e034bdb66c011d93d84d47d2eb60897d8aabe423345c602bfab",
+      "bytes": 1290
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/trajectory.npz",
+      "sha256": "bea69d570488fc01b5f8b9e18e4720ebb90ad61afd151ec645ce4dbdd3a4ee28",
+      "bytes": 1249803
+    },
+    {
+      "path": "docs/Tutorial/outputs/mouse_E11p5_to_E12p5_20261207_full/developmental_data/plot_data/velocity.csv",
+      "sha256": "7e3de138fb1ff92673106a090b8039853ddb9b67b4da49feaf076a1567898af1",
+      "bytes": 80792
+    }
+  ],
+  "plotting_code_receipts": [
+    {
+      "path": "replot_mouse.py",
+      "sha256": "7859d683675b8c9f3e594fc799846412808af9badf88a8f6d15817c98d1ac9dc",
+      "bytes": 13747
+    },
+    {
+      "path": "docs/Tutorial/examples/mouse_prediction/replay_current.py",
+      "sha256": "1d4e2142150f8e149b525d19fd13afa365e1b1e187971724a2be94d085827291",
+      "bytes": 6772
+    },
+    {
+      "path": "docs/Tutorial/examples/mouse_prediction/tutorial_plots.py",
+      "sha256": "5b2ea1c76f3abd63fda54ac9386093ee2bc63fd7f850ab959992842c14bad5d8",
+      "bytes": 7030
+    },
+    {
+      "path": "docs/Tutorial/examples/mouse_prediction/developmental_run.py",
+      "sha256": "85cdf5d4b1d3dae4b99e505a0216a9d530586fed8f7f55f93a935cbf92568b85",
+      "bytes": 32257
+    },
+    {
+      "path": "src/field/visualization/development.py",
+      "sha256": "5308e2fa95c328af03bd6a6e1414449d41e5d0d7cd81effe812e30755f1e21df",
+      "bytes": 35669
+    },
+    {
+      "path": "src/field/visualization/_common.py",
+      "sha256": "daeec12ed538ac171081860fd7d96352ca49bac23777086d191b497db4ec547f",
+      "bytes": 1485
+    }
+  ],
+  "figures": [
+    {
+      "step": "02_qc",
+      "original_files": {
+        "svg": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/02_qc.svg",
+          "sha256": "135b4e300a919ebb6fdf2323f6736367232296e3ffbc59f97bd0ae8357022a5f",
+          "bytes": 1882118
+        },
+        "png": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/02_qc.png",
+          "sha256": "4ab23db5535ad19f688cc74660c03fe0857f3f5f7272c7b0f7602bfc9369e70a",
+          "bytes": 2333092
+        }
+      },
+      "original_recorded_image": {
+        "notebook": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/executed.ipynb",
+        "notebook_sha256": "cab9539d6fc5d57434d210f0b26b9e8a3f9176a22bead72c8efa1fd95550af5d",
+        "cell_step": "prepare",
+        "rich_output_index": 0,
+        "mime": "image/png",
+        "sha256": "4ab23db5535ad19f688cc74660c03fe0857f3f5f7272c7b0f7602bfc9369e70a",
+        "bytes": 2333092
+      },
+      "new_svg": {
+        "path": "figures_v1/02_qc.svg",
+        "sha256": "8acd2ff90cf75e03859b2f7841ec0694ac7d226d66357ad4d8c216ca920e3683",
+        "bytes": 2859218
+      },
+      "new_png": {
+        "path": "figures_v1/02_qc.png",
+        "sha256": "f6d8db188fa9fec5e74eab401172abcbe71cf9d16beb29f8bde2b639fe70d86b",
+        "bytes": 3272106
+      },
+      "baseline_preview": {
+        "path": "figures_v1/02_qc_baseline.png",
+        "sha256": "8d4fcc475d80a7c1081c415318444753951b8bce779585d5f46b6e264a433428",
+        "bytes": 2146304
+      },
+      "editable_svg_text": true,
+      "artist_invariants": [
+        {
+          "step": "02_qc",
+          "changes": [
+            {
+              "marker_area_before": [
+                0.8
+              ],
+              "marker_area_after": 2.0,
+              "alpha_before": 0.9,
+              "alpha_after": 1.0
+            },
+            {
+              "marker_area_before": [
+                0.8
+              ],
+              "marker_area_after": 2.0,
+              "alpha_before": 0.9,
+              "alpha_after": 1.0
+            }
+          ],
+          "scientific_data_before_sha256": "c6f928a7fa8140fb1b91ce7e871a58d00279ed1e781a0da1ecb39d8229cc0392",
+          "scientific_data_after_sha256": "c6f928a7fa8140fb1b91ce7e871a58d00279ed1e781a0da1ecb39d8229cc0392",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "50",
+              "fontsize": 10.0,
+              "bbox_px": [
+                26.147288568744948,
+                540.1633250377613,
+                44.14728856874495,
+                554.0522139266502
+              ]
+            },
+            {
+              "text": "100",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                442.7100100783205,
+                44.14728856874495,
+                456.5988989672094
+              ]
+            },
+            {
+              "text": "150",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                345.2566951188798,
+                44.14728856874495,
+                359.14558400776866
+              ]
+            },
+            {
+              "text": "200",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                247.80338015943903,
+                44.14728856874495,
+                261.6922690483279
+              ]
+            },
+            {
+              "text": "250",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                150.35006519999826,
+                44.14728856874495,
+                164.23895408888714
+              ]
+            },
+            {
+              "text": "300",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                52.89675024055753,
+                44.14728856874495,
+                66.78563912944642
+              ]
+            },
+            {
+              "text": "350",
+              "fontsize": 10.0,
+              "bbox_px": [
+                17.147288568744948,
+                -44.5565647188833,
+                44.14728856874495,
+                -30.667675829994412
+              ]
+            },
+            {
+              "text": "Before QC (n=30,775)",
+              "fontsize": 12.0,
+              "bbox_px": [
+                154.84628749999985,
+                528.82909375,
+                343.48691249999985,
+                545.833
+              ]
+            },
+            {
+              "text": "50",
+              "fontsize": 10.0,
+              "bbox_px": [
+                524.5025316911441,
+                540.3441779976835,
+                542.5025316911441,
+                554.2330668865724
+              ]
+            },
+            {
+              "text": "100",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                442.85774757067617,
+                542.5025316911441,
+                456.746636459565
+              ]
+            },
+            {
+              "text": "150",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                345.37131714366876,
+                542.5025316911441,
+                359.2602060325576
+              ]
+            },
+            {
+              "text": "200",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                247.8848867166614,
+                542.5025316911441,
+                261.77377560555027
+              ]
+            },
+            {
+              "text": "250",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                150.39845628965406,
+                542.5025316911441,
+                164.28734517854295
+              ]
+            },
+            {
+              "text": "300",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                52.91202586264665,
+                542.5025316911441,
+                66.80091475153554
+              ]
+            },
+            {
+              "text": "350",
+              "fontsize": 10.0,
+              "bbox_px": [
+                515.5025316911441,
+                -44.5744045643607,
+                542.5025316911441,
+                -30.68551567547181
+              ]
+            },
+            {
+              "text": "After QC (n=30,662)",
+              "fontsize": 12.0,
+              "bbox_px": [
+                659.9451124999996,
+                528.82909375,
+                835.0544874999996,
+                545.833
+              ]
+            },
+            {
+              "text": "Annotation",
+              "fontsize": 10.0,
+              "bbox_px": [
+                1059.9740249999998,
+                449.56787109375006,
+                1137.9740249999998,
+                463.90445963541674
+              ]
+            },
+            {
+              "text": "Brain",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                429.31494140625006,
+                1081.0833999999998,
+                442.31787109375006
+              ]
+            },
+            {
+              "text": "Branchial arch",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                409.06201171875006,
+                1139.8021499999998,
+                423.06494140625006
+              ]
+            },
+            {
+              "text": "Cartilage primordium",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                388.80908203125006,
+                1185.8646499999998,
+                402.81201171875006
+              ]
+            },
+            {
+              "text": "Cavity",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                368.55615234375006,
+                1089.0833999999998,
+                381.55908203125006
+              ]
+            },
+            {
+              "text": "Connective tissue",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                348.30322265625006,
+                1163.0833999999998,
+                361.30615234375006
+              ]
+            },
+            {
+              "text": "Dermomyotome",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                328.05029296875006,
+                1153.8646499999998,
+                340.55029296875006
+              ]
+            },
+            {
+              "text": "Facial nerve",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                307.79736328125006,
+                1124.9427749999998,
+                321.80029296875006
+              ]
+            },
+            {
+              "text": "GI tract",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                287.54443359375006,
+                1095.0833999999998,
+                300.04443359375006
+              ]
+            },
+            {
+              "text": "Head mesenchyme",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                267.29150390625006,
+                1173.0833999999998,
+                281.29443359375006
+              ]
+            },
+            {
+              "text": "Heart",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                247.03857421875006,
+                1083.0833999999998,
+                259.53857421875006
+              ]
+            },
+            {
+              "text": "Inner ear",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                226.78564453125006,
+                1105.0833999999998,
+                239.28564453125006
+              ]
+            },
+            {
+              "text": "Jaw and tooth",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                206.53271484375006,
+                1136.0833999999998,
+                220.53564453125006
+              ]
+            },
+            {
+              "text": "Liver",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                186.27978515625006,
+                1079.0833999999998,
+                199.28271484375006
+              ]
+            },
+            {
+              "text": "Meninges",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                166.02685546875006,
+                1109.0833999999998,
+                179.02978515625006
+              ]
+            },
+            {
+              "text": "Mesenchyme",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                145.77392578125006,
+                1133.0833999999998,
+                159.77685546875006
+              ]
+            },
+            {
+              "text": "Sclerotome",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                125.52099609375006,
+                1120.8021499999998,
+                139.52392578125006
+              ]
+            },
+            {
+              "text": "Surface ectoderm",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                105.26806640625006,
+                1161.8646499999998,
+                119.27099609375006
+              ]
+            },
+            {
+              "text": "Sympathetic nerve",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                85.01513671875006,
+                1170.0833999999998,
+                99.01806640625006
+              ]
+            },
+            {
+              "text": "Urogenital ridge",
+              "fontsize": 9.0,
+              "bbox_px": [
+                1047.0833999999998,
+                64.76220703125006,
+                1151.8021499999998,
+                78.76513671875006
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "10_trajectories",
+      "original_files": {
+        "svg": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/10_trajectories.svg",
+          "sha256": "684fd2709b9be62f80a8dfa01e8cb2f91df10e576df1a89a892f10ea708ef0d2",
+          "bytes": 515275
+        },
+        "png": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/10_trajectories.svg",
+          "sha256": "684fd2709b9be62f80a8dfa01e8cb2f91df10e576df1a89a892f10ea708ef0d2",
+          "bytes": 515275
+        }
+      },
+      "original_recorded_image": {
+        "notebook": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/executed.ipynb",
+        "notebook_sha256": "cab9539d6fc5d57434d210f0b26b9e8a3f9176a22bead72c8efa1fd95550af5d",
+        "cell_step": "downstream_spatial",
+        "rich_output_index": 1,
+        "mime": "image/svg+xml",
+        "sha256": "684fd2709b9be62f80a8dfa01e8cb2f91df10e576df1a89a892f10ea708ef0d2",
+        "bytes": 515275
+      },
+      "new_svg": {
+        "path": "figures_v1/10_trajectories.svg",
+        "sha256": "236d1196bfd6688bfdd9f87e6cfd01b127221814b82f25f68415b855db4373c8",
+        "bytes": 695726
+      },
+      "new_png": {
+        "path": "figures_v1/10_trajectories.png",
+        "sha256": "b42ad561315a43cbe05bb59a35f491d254a897aaf9ff9a1f0f24c2e4386485c8",
+        "bytes": 613236
+      },
+      "baseline_preview": {
+        "path": "figures_v1/10_trajectories_baseline.png",
+        "sha256": "4f53570c41952a809cb62b1433c19d0fd97839c7b7755e465e8acc5e07d50fe9",
+        "bytes": 381658
+      },
+      "editable_svg_text": true,
+      "artist_invariants": [
+        {
+          "step": "10_trajectories",
+          "changes": [
+            {
+              "font_scale": 1.4,
+              "legend_columns": 4,
+              "legend_items": 33
+            }
+          ],
+          "scientific_data_before_sha256": "b512d873467957346fe9af43e9f1826d41910b4aab7d111b9bab5c5c3178888b",
+          "scientific_data_after_sha256": "b512d873467957346fe9af43e9f1826d41910b4aab7d111b9bab5c5c3178888b",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "E11.5",
+              "fontsize": 11.2,
+              "bbox_px": [
+                170.65893569975938,
+                668.539518886362,
+                215.65893569975938,
+                684.2764980530286
+              ]
+            },
+            {
+              "text": "E11.8",
+              "fontsize": 11.2,
+              "bbox_px": [
+                302.3031496062996,
+                681.0770630679373,
+                347.3031496062996,
+                696.8140422346039
+              ]
+            },
+            {
+              "text": "E12.1",
+              "fontsize": 11.2,
+              "bbox_px": [
+                433.947363512839,
+                693.6146072495125,
+                478.947363512839,
+                709.3515864161791
+              ]
+            },
+            {
+              "text": "E11.5",
+              "fontsize": 11.2,
+              "bbox_px": [
+                120.76625372649289,
+                391.7605779068196,
+                165.7662537264929,
+                407.4975570734863
+              ]
+            },
+            {
+              "text": "E11.8",
+              "fontsize": 11.2,
+              "bbox_px": [
+                297.95191990131144,
+                413.0601876311221,
+                342.95191990131144,
+                428.7971667977888
+              ]
+            },
+            {
+              "text": "E12.1",
+              "fontsize": 11.2,
+              "bbox_px": [
+                475.13758607612897,
+                436.66722785034466,
+                520.137586076129,
+                452.40420701701134
+              ]
+            },
+            {
+              "text": "120 / 0",
+              "fontsize": 9.1,
+              "bbox_px": [
+                121.26625372649289,
+                292.76962942163607,
+                165.2662537264929,
+                305.408518310525
+              ]
+            },
+            {
+              "text": "41 / 51",
+              "fontsize": 9.1,
+              "bbox_px": [
+                298.45191990131144,
+                305.21967039729907,
+                342.45191990131144,
+                317.858559286188
+              ]
+            },
+            {
+              "text": "12 / 77",
+              "fontsize": 9.1,
+              "bbox_px": [
+                475.63758607612897,
+                315.36228087804176,
+                519.637586076129,
+                328.0011697669307
+              ]
+            },
+            {
+              "text": "Cell trajectories",
+              "fontsize": 15.399999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                767.9418197725283,
+                190.73622047244095,
+                789.3307086614172
+              ]
+            },
+            {
+              "text": "All cell types",
+              "fontsize": 11.899999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                730.4488188976378,
+                130.73622047244095,
+                747.4488188976378
+              ]
+            },
+            {
+              "text": "Detail",
+              "fontsize": 11.899999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                473.0176486117946,
+                72.73622047244095,
+                489.9881889763779
+              ]
+            },
+            {
+              "text": "Adrenal gland",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                224.2117423310367,
+                113.65686515748031,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Blood vessel",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                224.2117423310367,
+                262.98425196850394,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Brain",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                224.5752405949256,
+                376.8897637795276,
+                235.4641294838145
+              ]
+            },
+            {
+              "text": "Branchial arch",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                224.2117423310367,
+                584.5609005905512,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Cartilage primordium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                203.22749036253276,
+                155.8912401574803,
+                214.84337577919945
+              ]
+            },
+            {
+              "text": "Cavity",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                203.59098862642165,
+                226.9842519685039,
+                214.47987751531056
+              ]
+            },
+            {
+              "text": "Choroid plexus",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                203.22749036253276,
+                431.4678887795276,
+                214.84337577919945
+              ]
+            },
+            {
+              "text": "Connective tissue",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                203.59098862642165,
+                602.7952755905512,
+                214.47987751531056
+              ]
+            },
+            {
+              "text": "Dermomyotome",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                182.60673665791774,
+                126.89124015748031,
+                193.49562554680665
+              ]
+            },
+            {
+              "text": "Dorsal root ganglion",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                182.24323839402885,
+                305.74987696850394,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "Epidermis",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                182.24323839402885,
+                402.7022637795276,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "Facial nerve",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                182.24323839402885,
+                570.7952755905512,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "GI tract",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                161.62248468941377,
+                77.07874015748031,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Head mesenchyme",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                161.25898642552488,
+                299.98425196850394,
+                172.87487184219157
+              ]
+            },
+            {
+              "text": "Heart",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                161.62248468941377,
+                377.8897637795276,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Inner ear",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                161.62248468941377,
+                554.7952755905512,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Jaw and tooth",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                140.27473445702097,
+                112.07874015748031,
+                151.89061987368765
+              ]
+            },
+            {
+              "text": "Kidney",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                140.27473445702097,
+                228.9842519685039,
+                151.89061987368765
+              ]
+            },
+            {
+              "text": "Liver",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                140.63823272090985,
+                374.8897637795276,
+                151.52712160979877
+              ]
+            },
+            {
+              "text": "Lung",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                140.63823272090985,
+                529.6077755905512,
+                151.52712160979877
+              ]
+            },
+            {
+              "text": "Meninges",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                119.65398075240593,
+                88.07874015748031,
+                130.54286964129483
+              ]
+            },
+            {
+              "text": "Mesenchyme",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                119.29048248851704,
+                264.98425196850394,
+                130.9063679051837
+              ]
+            },
+            {
+              "text": "Mesentery",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                119.65398075240593,
+                405.8897637795276,
+                130.54286964129483
+              ]
+            },
+            {
+              "text": "Mesothelium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                119.29048248851704,
+                573.7952755905512,
+                130.9063679051837
+              ]
+            },
+            {
+              "text": "Mucosal epithelium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                98.3062305200131,
+                143.0787401574803,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                98.3062305200131,
+                228.9842519685039,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Ovary",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                98.66972878390199,
+                381.8897637795276,
+                109.55861767279087
+              ]
+            },
+            {
+              "text": "Pancreas primordium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                98.3062305200131,
+                623.8890255905512,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Sclerotome",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                77.32197855150918,
+                98.84436515748031,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Spinal cord",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                77.32197855150918,
+                253.7967519685039,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Surface ectoderm",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                77.32197855150918,
+                447.7022637795276,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Sympathetic nerve",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                77.32197855150918,
+                609.7952755905512,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Urogenital ridge",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                56.337726583005235,
+                125.84436515748031,
+                67.9536119996719
+              ]
+            }
+          ]
+        },
+        {
+          "step": "10_trajectories",
+          "changes": [
+            {
+              "font_scale": 1.4,
+              "legend_columns": 4,
+              "legend_items": 33
+            }
+          ],
+          "scientific_data_before_sha256": "b512d873467957346fe9af43e9f1826d41910b4aab7d111b9bab5c5c3178888b",
+          "scientific_data_after_sha256": "b512d873467957346fe9af43e9f1826d41910b4aab7d111b9bab5c5c3178888b",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "E11.5",
+              "fontsize": 11.2,
+              "bbox_px": [
+                170.65893569975938,
+                668.539518886362,
+                215.65893569975938,
+                684.2764980530286
+              ]
+            },
+            {
+              "text": "E11.8",
+              "fontsize": 11.2,
+              "bbox_px": [
+                302.3031496062996,
+                681.0770630679373,
+                347.3031496062996,
+                696.8140422346039
+              ]
+            },
+            {
+              "text": "E12.1",
+              "fontsize": 11.2,
+              "bbox_px": [
+                433.947363512839,
+                693.6146072495125,
+                478.947363512839,
+                709.3515864161791
+              ]
+            },
+            {
+              "text": "E11.5",
+              "fontsize": 11.2,
+              "bbox_px": [
+                120.76625372649289,
+                391.7605779068196,
+                165.7662537264929,
+                407.4975570734863
+              ]
+            },
+            {
+              "text": "E11.8",
+              "fontsize": 11.2,
+              "bbox_px": [
+                297.95191990131144,
+                413.0601876311221,
+                342.95191990131144,
+                428.7971667977888
+              ]
+            },
+            {
+              "text": "E12.1",
+              "fontsize": 11.2,
+              "bbox_px": [
+                475.13758607612897,
+                436.66722785034466,
+                520.137586076129,
+                452.40420701701134
+              ]
+            },
+            {
+              "text": "120 / 0",
+              "fontsize": 9.1,
+              "bbox_px": [
+                121.26625372649289,
+                292.76962942163607,
+                165.2662537264929,
+                305.408518310525
+              ]
+            },
+            {
+              "text": "41 / 51",
+              "fontsize": 9.1,
+              "bbox_px": [
+                298.45191990131144,
+                305.21967039729907,
+                342.45191990131144,
+                317.858559286188
+              ]
+            },
+            {
+              "text": "12 / 77",
+              "fontsize": 9.1,
+              "bbox_px": [
+                475.63758607612897,
+                315.36228087804176,
+                519.637586076129,
+                328.0011697669307
+              ]
+            },
+            {
+              "text": "Cell trajectories",
+              "fontsize": 15.399999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                767.9418197725283,
+                190.73622047244095,
+                789.3307086614172
+              ]
+            },
+            {
+              "text": "All cell types",
+              "fontsize": 11.899999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                730.4488188976378,
+                130.73622047244095,
+                747.4488188976378
+              ]
+            },
+            {
+              "text": "Detail",
+              "fontsize": 11.899999999999999,
+              "bbox_px": [
+                22.736220472440944,
+                473.0176486117946,
+                72.73622047244095,
+                489.9881889763779
+              ]
+            },
+            {
+              "text": "Adrenal gland",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                224.2117423310367,
+                113.65686515748031,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Blood vessel",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                224.2117423310367,
+                262.98425196850394,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Brain",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                224.5752405949256,
+                376.8897637795276,
+                235.4641294838145
+              ]
+            },
+            {
+              "text": "Branchial arch",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                224.2117423310367,
+                584.5609005905512,
+                235.8276277477034
+              ]
+            },
+            {
+              "text": "Cartilage primordium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                203.22749036253276,
+                155.8912401574803,
+                214.84337577919945
+              ]
+            },
+            {
+              "text": "Cavity",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                203.59098862642165,
+                226.9842519685039,
+                214.47987751531056
+              ]
+            },
+            {
+              "text": "Choroid plexus",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                203.22749036253276,
+                431.4678887795276,
+                214.84337577919945
+              ]
+            },
+            {
+              "text": "Connective tissue",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                203.59098862642165,
+                602.7952755905512,
+                214.47987751531056
+              ]
+            },
+            {
+              "text": "Dermomyotome",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                182.60673665791774,
+                126.89124015748031,
+                193.49562554680665
+              ]
+            },
+            {
+              "text": "Dorsal root ganglion",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                182.24323839402885,
+                305.74987696850394,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "Epidermis",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                182.24323839402885,
+                402.7022637795276,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "Facial nerve",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                182.24323839402885,
+                570.7952755905512,
+                193.85912381069554
+              ]
+            },
+            {
+              "text": "GI tract",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                161.62248468941377,
+                77.07874015748031,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Head mesenchyme",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                161.25898642552488,
+                299.98425196850394,
+                172.87487184219157
+              ]
+            },
+            {
+              "text": "Heart",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                161.62248468941377,
+                377.8897637795276,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Inner ear",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                161.62248468941377,
+                554.7952755905512,
+                172.51137357830268
+              ]
+            },
+            {
+              "text": "Jaw and tooth",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                140.27473445702097,
+                112.07874015748031,
+                151.89061987368765
+              ]
+            },
+            {
+              "text": "Kidney",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                140.27473445702097,
+                228.9842519685039,
+                151.89061987368765
+              ]
+            },
+            {
+              "text": "Liver",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                140.63823272090985,
+                374.8897637795276,
+                151.52712160979877
+              ]
+            },
+            {
+              "text": "Lung",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                140.63823272090985,
+                529.6077755905512,
+                151.52712160979877
+              ]
+            },
+            {
+              "text": "Meninges",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                119.65398075240593,
+                88.07874015748031,
+                130.54286964129483
+              ]
+            },
+            {
+              "text": "Mesenchyme",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                119.29048248851704,
+                264.98425196850394,
+                130.9063679051837
+              ]
+            },
+            {
+              "text": "Mesentery",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                119.65398075240593,
+                405.8897637795276,
+                130.54286964129483
+              ]
+            },
+            {
+              "text": "Mesothelium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                119.29048248851704,
+                573.7952755905512,
+                130.9063679051837
+              ]
+            },
+            {
+              "text": "Mucosal epithelium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                98.3062305200131,
+                143.0787401574803,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                98.3062305200131,
+                228.9842519685039,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Ovary",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                98.66972878390199,
+                381.8897637795276,
+                109.55861767279087
+              ]
+            },
+            {
+              "text": "Pancreas primordium",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                98.3062305200131,
+                623.8890255905512,
+                109.92211593667976
+              ]
+            },
+            {
+              "text": "Sclerotome",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                77.32197855150918,
+                98.84436515748031,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Spinal cord",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                190.9842519685039,
+                77.32197855150918,
+                253.7967519685039,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Surface ectoderm",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                346.8897637795276,
+                77.32197855150918,
+                447.7022637795276,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Sympathetic nerve",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                502.79527559055117,
+                77.32197855150918,
+                609.7952755905512,
+                88.93786396817583
+              ]
+            },
+            {
+              "text": "Urogenital ridge",
+              "fontsize": 7.839999999999999,
+              "bbox_px": [
+                35.07874015748031,
+                56.337726583005235,
+                125.84436515748031,
+                67.9536119996719
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "11_tissue_dynamics",
+      "original_files": {
+        "svg": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/11_tissue_dynamics.svg",
+          "sha256": "2c090219b6a7194f52a4ea56670e4d5b70d5f91a20626a257bcce300939be008",
+          "bytes": 1169927
+        },
+        "png": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/11_tissue_dynamics.svg",
+          "sha256": "2c090219b6a7194f52a4ea56670e4d5b70d5f91a20626a257bcce300939be008",
+          "bytes": 1169927
+        }
+      },
+      "original_recorded_image": {
+        "notebook": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/executed.ipynb",
+        "notebook_sha256": "cab9539d6fc5d57434d210f0b26b9e8a3f9176a22bead72c8efa1fd95550af5d",
+        "cell_step": "downstream_population",
+        "rich_output_index": 0,
+        "mime": "image/svg+xml",
+        "sha256": "2c090219b6a7194f52a4ea56670e4d5b70d5f91a20626a257bcce300939be008",
+        "bytes": 1169927
+      },
+      "new_svg": {
+        "path": "figures_v1/11_tissue_dynamics.svg",
+        "sha256": "074c80bfd25b71029e37b12dfc91db3a241f5f76dbb279aae1464cd5dc57f7f5",
+        "bytes": 2066529
+      },
+      "new_png": {
+        "path": "figures_v1/11_tissue_dynamics.png",
+        "sha256": "bd6916fea44af00c9c77b21df61f32ad87966c0cb060c717ab4484cd701a0fba",
+        "bytes": 1264308
+      },
+      "baseline_preview": {
+        "path": "figures_v1/11_tissue_dynamics_baseline.png",
+        "sha256": "1d1f884ebc218e57578fdc163102837d01c9acac26672cc303d7706a441b7c8f",
+        "bytes": 969333
+      },
+      "editable_svg_text": true,
+      "artist_invariants": [
+        {
+          "step": "11_tissue_dynamics",
+          "changes": [
+            {
+              "font_scale": 1.4,
+              "subplot_layout": "tight, with larger row spacing"
+            }
+          ],
+          "scientific_data_before_sha256": "dce8593cb36589bf992ac7ef05bca688a489d0e8c6be1d9d60bf4c35387c9fa7",
+          "scientific_data_after_sha256": "dce8593cb36589bf992ac7ef05bca688a489d0e8c6be1d9d60bf4c35387c9fa7",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "Dermomyotome",
+              "fontsize": 14.0,
+              "bbox_px": [
+                11.11111111111111,
+                332.3673941949062,
+                30.555555555555564,
+                490.0236441949062
+              ]
+            },
+            {
+              "text": "Observed\nE11.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                74.65046296296296,
+                540.6758987413326,
+                185.65046296296296,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE11.7",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                269.0512152777778,
+                540.6758987413328,
+                377.1293402777778,
+                596.6850133246661
+              ]
+            },
+            {
+              "text": "Predicted\nE12.0",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                461.9910300925926,
+                540.6758987413326,
+                570.0691550925926,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE12.3",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                654.9308449074074,
+                540.6758987413326,
+                763.0089699074074,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE12.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                847.8706597222222,
+                540.6758987413326,
+                955.9487847222222,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Observed\nE12.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                1039.349537037037,
+                540.6758987413328,
+                1150.349537037037,
+                596.6850133246661
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 14.0,
+              "bbox_px": [
+                11.11111111111111,
+                115.2781808486074,
+                30.555555555555557,
+                180.2781808486074
+              ]
+            }
+          ]
+        },
+        {
+          "step": "11_tissue_dynamics",
+          "changes": [
+            {
+              "font_scale": 1.4,
+              "subplot_layout": "tight, with larger row spacing"
+            }
+          ],
+          "scientific_data_before_sha256": "dce8593cb36589bf992ac7ef05bca688a489d0e8c6be1d9d60bf4c35387c9fa7",
+          "scientific_data_after_sha256": "dce8593cb36589bf992ac7ef05bca688a489d0e8c6be1d9d60bf4c35387c9fa7",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "Dermomyotome",
+              "fontsize": 14.0,
+              "bbox_px": [
+                11.11111111111111,
+                332.3673941949062,
+                30.555555555555564,
+                490.0236441949062
+              ]
+            },
+            {
+              "text": "Observed\nE11.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                74.65046296296296,
+                540.6758987413326,
+                185.65046296296296,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE11.7",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                269.0512152777778,
+                540.6758987413328,
+                377.1293402777778,
+                596.6850133246661
+              ]
+            },
+            {
+              "text": "Predicted\nE12.0",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                461.9910300925926,
+                540.6758987413326,
+                570.0691550925926,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE12.3",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                654.9308449074074,
+                540.6758987413326,
+                763.0089699074074,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Predicted\nE12.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                847.8706597222222,
+                540.6758987413326,
+                955.9487847222222,
+                596.6850133246659
+              ]
+            },
+            {
+              "text": "Observed\nE12.5",
+              "fontsize": 16.799999999999997,
+              "bbox_px": [
+                1039.349537037037,
+                540.6758987413328,
+                1150.349537037037,
+                596.6850133246661
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 14.0,
+              "bbox_px": [
+                11.11111111111111,
+                115.2781808486074,
+                30.555555555555557,
+                180.2781808486074
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "12_cell_numbers",
+      "original_files": {
+        "svg": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/12_cell_numbers.svg",
+          "sha256": "ced1c634336cb3b41fa58065d7ec3f252a66417c0f07dba17cc40849b04ef3ed",
+          "bytes": 13391
+        },
+        "png": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/12_cell_numbers.svg",
+          "sha256": "ced1c634336cb3b41fa58065d7ec3f252a66417c0f07dba17cc40849b04ef3ed",
+          "bytes": 13391
+        }
+      },
+      "original_recorded_image": {
+        "notebook": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/executed.ipynb",
+        "notebook_sha256": "cab9539d6fc5d57434d210f0b26b9e8a3f9176a22bead72c8efa1fd95550af5d",
+        "cell_step": "downstream_population",
+        "rich_output_index": 1,
+        "mime": "image/svg+xml",
+        "sha256": "ced1c634336cb3b41fa58065d7ec3f252a66417c0f07dba17cc40849b04ef3ed",
+        "bytes": 13391
+      },
+      "new_svg": {
+        "path": "figures_v1/12_cell_numbers.svg",
+        "sha256": "bf991765733664ce888910dbb8c43195f23828e3b974d6c765b1b5271641f9b5",
+        "bytes": 13435
+      },
+      "new_png": {
+        "path": "figures_v1/12_cell_numbers.png",
+        "sha256": "43a012eea5162356a2b27ec25b78a9ed882ddf6573606942ffa80bbf1e33fb32",
+        "bytes": 64220
+      },
+      "baseline_preview": {
+        "path": "figures_v1/12_cell_numbers_baseline.png",
+        "sha256": "28328b63da43f1879f19adacb035b1d2afba0a67897471f4d479b958216b5496",
+        "bytes": 40070
+      },
+      "editable_svg_text": true,
+      "artist_invariants": [
+        {
+          "step": "12_cell_numbers",
+          "changes": [
+            {
+              "font_scale": 1.35,
+              "main_band_title_xlabel_center": 0.39,
+              "main_band_left": 0.135,
+              "main_band_width": 0.51
+            }
+          ],
+          "scientific_data_before_sha256": "23c58a457fccf22c964f733910a0b98ad2c58ce7c39738167b488e486dd7db19",
+          "scientific_data_after_sha256": "23c58a457fccf22c964f733910a0b98ad2c58ce7c39738167b488e486dd7db19",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "Cells",
+              "fontsize": 9.450000000000001,
+              "bbox_px": [
+                -2.1979143171068465,
+                154.43307086614175,
+                11.955161854768155,
+                186.43307086614175
+              ]
+            },
+            {
+              "text": "0",
+              "fontsize": 8.100000000000001,
+              "bbox_px": [
+                39.8996062992126,
+                88.47532005481887,
+                46.8996062992126,
+                99.72532005481887
+              ]
+            },
+            {
+              "text": "2000",
+              "fontsize": 8.100000000000001,
+              "bbox_px": [
+                18.8996062992126,
+                156.38974702257,
+                46.8996062992126,
+                167.63974702257
+              ]
+            },
+            {
+              "text": "4000",
+              "fontsize": 8.100000000000001,
+              "bbox_px": [
+                18.8996062992126,
+                224.30417399032112,
+                46.8996062992126,
+                235.55417399032112
+              ]
+            },
+            {
+              "text": "Observed\nDermomyotome",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                202.09876097030843,
+                358.7849409448819,
+                227.32532347030843
+              ]
+            },
+            {
+              "text": "Observed\nMuscle",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                172.57195975503066,
+                323.9724409448819,
+                197.82098319253066
+              ]
+            },
+            {
+              "text": "Predicted\nDermomyotome",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                143.0676194772529,
+                358.7849409448819,
+                168.2941819772529
+              ]
+            },
+            {
+              "text": "Predicted\nMuscle",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                113.54081826197509,
+                323.5505659448819,
+                138.7898416994751
+              ]
+            },
+            {
+              "text": "11.5",
+              "fontsize": 7.56,
+              "bbox_px": [
+                52.59853160246871,
+                68.60433070866142,
+                73.59853160246871,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "11.75",
+              "fontsize": 7.56,
+              "bbox_px": [
+                94.82091934454161,
+                68.60433070866142,
+                121.82091934454161,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.0",
+              "fontsize": 7.56,
+              "bbox_px": [
+                143.0433070866145,
+                68.60433070866142,
+                164.0433070866145,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.25",
+              "fontsize": 7.56,
+              "bbox_px": [
+                185.2656948286874,
+                68.60433070866142,
+                212.2656948286874,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.5",
+              "fontsize": 7.56,
+              "bbox_px": [
+                233.4880825707603,
+                68.60433070866142,
+                254.4880825707603,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "Cell-number trajectories",
+              "fontsize": 10.8,
+              "bbox_px": [
+                63.04330708661419,
+                271.94881889763786,
+                244.0433070866142,
+                286.94881889763786
+              ]
+            },
+            {
+              "text": "Embryonic stage (E)",
+              "fontsize": 9.450000000000001,
+              "bbox_px": [
+                88.04330708661419,
+                41.98865611158957,
+                219.0433070866142,
+                56.14173228346457
+              ]
+            }
+          ],
+          "four_centers_aligned": [
+            0.39,
+            0.39,
+            0.39,
+            0.39
+          ]
+        },
+        {
+          "step": "12_cell_numbers",
+          "changes": [
+            {
+              "font_scale": 1.35,
+              "main_band_title_xlabel_center": 0.39,
+              "main_band_left": 0.135,
+              "main_band_width": 0.51
+            }
+          ],
+          "scientific_data_before_sha256": "23c58a457fccf22c964f733910a0b98ad2c58ce7c39738167b488e486dd7db19",
+          "scientific_data_after_sha256": "23c58a457fccf22c964f733910a0b98ad2c58ce7c39738167b488e486dd7db19",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "Cells",
+              "fontsize": 9.450000000000001,
+              "bbox_px": [
+                5.802085682893155,
+                154.43307086614175,
+                19.955161854768157,
+                186.43307086614175
+              ]
+            },
+            {
+              "text": "0",
+              "fontsize": 6.0,
+              "bbox_px": [
+                41.8996062992126,
+                90.2839951850272,
+                46.8996062992126,
+                98.61732851836054
+              ]
+            },
+            {
+              "text": "2000",
+              "fontsize": 6.0,
+              "bbox_px": [
+                26.8996062992126,
+                158.19842215277833,
+                46.8996062992126,
+                166.53175548611165
+              ]
+            },
+            {
+              "text": "4000",
+              "fontsize": 6.0,
+              "bbox_px": [
+                26.8996062992126,
+                226.11284912052946,
+                46.8996062992126,
+                234.44618245386278
+              ]
+            },
+            {
+              "text": "Observed\nDermomyotome",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                202.09876097030843,
+                358.7849409448819,
+                227.32532347030843
+              ]
+            },
+            {
+              "text": "Observed\nMuscle",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                172.57195975503066,
+                323.9724409448819,
+                197.82098319253066
+              ]
+            },
+            {
+              "text": "Predicted\nDermomyotome",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                143.0676194772529,
+                358.7849409448819,
+                168.2941819772529
+              ]
+            },
+            {
+              "text": "Predicted\nMuscle",
+              "fontsize": 7.56,
+              "bbox_px": [
+                276.9724409448819,
+                113.54081826197509,
+                323.5505659448819,
+                138.7898416994751
+              ]
+            },
+            {
+              "text": "11.5",
+              "fontsize": 7.56,
+              "bbox_px": [
+                52.59853160246871,
+                68.60433070866142,
+                73.59853160246871,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "11.75",
+              "fontsize": 7.56,
+              "bbox_px": [
+                94.82091934454161,
+                68.60433070866142,
+                121.82091934454161,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.0",
+              "fontsize": 7.56,
+              "bbox_px": [
+                143.0433070866145,
+                68.60433070866142,
+                164.0433070866145,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.25",
+              "fontsize": 7.56,
+              "bbox_px": [
+                185.2656948286874,
+                68.60433070866142,
+                212.2656948286874,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "12.5",
+              "fontsize": 7.56,
+              "bbox_px": [
+                233.4880825707603,
+                68.60433070866142,
+                254.4880825707603,
+                79.10433070866142
+              ]
+            },
+            {
+              "text": "Cell-number trajectories",
+              "fontsize": 10.8,
+              "bbox_px": [
+                63.04330708661419,
+                271.94881889763786,
+                244.0433070866142,
+                286.94881889763786
+              ]
+            },
+            {
+              "text": "Embryonic stage (E)",
+              "fontsize": 9.450000000000001,
+              "bbox_px": [
+                88.04330708661419,
+                41.98865611158957,
+                219.0433070866142,
+                56.14173228346457
+              ]
+            }
+          ],
+          "four_centers_aligned": [
+            0.39,
+            0.39,
+            0.39,
+            0.39
+          ]
+        }
+      ]
+    },
+    {
+      "step": "13_state_transitions",
+      "original_files": {
+        "svg": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/13_state_transitions.svg",
+          "sha256": "35eef30b35be672bacbe6bbfb37caff0d30d2297418d00e079770bfd190f9f01",
+          "bytes": 20722
+        },
+        "png": {
+          "path": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/figures/13_state_transitions.svg",
+          "sha256": "35eef30b35be672bacbe6bbfb37caff0d30d2297418d00e079770bfd190f9f01",
+          "bytes": 20722
+        }
+      },
+      "original_recorded_image": {
+        "notebook": "docs/Tutorial/examples/mouse_prediction/execution/run_20261207/executed.ipynb",
+        "notebook_sha256": "cab9539d6fc5d57434d210f0b26b9e8a3f9176a22bead72c8efa1fd95550af5d",
+        "cell_step": "downstream_population",
+        "rich_output_index": 2,
+        "mime": "image/svg+xml",
+        "sha256": "35eef30b35be672bacbe6bbfb37caff0d30d2297418d00e079770bfd190f9f01",
+        "bytes": 20722
+      },
+      "new_svg": {
+        "path": "figures_v1/13_state_transitions.svg",
+        "sha256": "51183455004d57d1fa1cdfc702127b7bbea3fea5fe49ace6ec6c033883aa9368",
+        "bytes": 20475
+      },
+      "new_png": {
+        "path": "figures_v1/13_state_transitions.png",
+        "sha256": "342c28336005f07204f9635d186474421d81bb87822c1fd35cd5fb805c67fbbb",
+        "bytes": 64722
+      },
+      "baseline_preview": {
+        "path": "figures_v1/13_state_transitions_baseline.png",
+        "sha256": "47a8c4c1ba920cc9f59faee2af9d0ef80a26b23f42292a6a4658415ba4f33165",
+        "bytes": 52277
+      },
+      "editable_svg_text": true,
+      "artist_invariants": [
+        {
+          "step": "13_state_transitions",
+          "changes": [
+            {
+              "removed_exact_text": "Dermomyotome source cohort"
+            }
+          ],
+          "scientific_data_before_sha256": "069d5909133aff4f20fc3d932c34321f5435ed84b4551e55de8831ba2ec068e0",
+          "scientific_data_after_sha256": "069d5909133aff4f20fc3d932c34321f5435ed84b4551e55de8831ba2ec068e0",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "E11.5",
+              "fontsize": 6.2,
+              "bbox_px": [
+                16.377515310586176,
+                48.93131510416667,
+                43.377515310586176,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E11.7",
+              "fontsize": 6.2,
+              "bbox_px": [
+                81.46937882764632,
+                48.93131510416667,
+                108.46937882764632,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.0",
+              "fontsize": 6.2,
+              "bbox_px": [
+                179.1071741032371,
+                48.93131510416667,
+                206.1071741032371,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.3",
+              "fontsize": 6.2,
+              "bbox_px": [
+                276.7449693788279,
+                48.93131510416667,
+                303.7449693788279,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.5",
+              "fontsize": 6.2,
+              "bbox_px": [
+                341.83683289588805,
+                48.93131510416667,
+                368.83683289588805,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "Inferred tissue-state transitions",
+              "fontsize": 8.5,
+              "bbox_px": [
+                25.590551181102363,
+                213.93628057845308,
+                213.12180118110237,
+                226.77238083886976
+              ]
+            },
+            {
+              "text": "Dermomyotome",
+              "fontsize": 6.1,
+              "bbox_px": [
+                37.750765529308836,
+                163.40256375423775,
+                103.59451552930884,
+                171.87478597645995
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 6.1,
+              "bbox_px": [
+                129.0111821959755,
+                163.40256375423775,
+                156.0111821959755,
+                172.4378827646544
+              ]
+            },
+            {
+              "text": "Mesenchyme",
+              "fontsize": 6.1,
+              "bbox_px": [
+                181.42784886264215,
+                163.40256375423775,
+                234.42784886264215,
+                172.4378827646544
+              ]
+            },
+            {
+              "text": "Other",
+              "fontsize": 6.1,
+              "bbox_px": [
+                259.8445155293088,
+                163.40256375423775,
+                281.8445155293088,
+                172.4378827646544
+              ]
+            }
+          ]
+        },
+        {
+          "step": "13_state_transitions",
+          "changes": [
+            {
+              "removed_exact_text": "Dermomyotome source cohort"
+            }
+          ],
+          "scientific_data_before_sha256": "069d5909133aff4f20fc3d932c34321f5435ed84b4551e55de8831ba2ec068e0",
+          "scientific_data_after_sha256": "069d5909133aff4f20fc3d932c34321f5435ed84b4551e55de8831ba2ec068e0",
+          "scientific_artists_identical": true,
+          "text_geometry": [
+            {
+              "text": "E11.5",
+              "fontsize": 6.2,
+              "bbox_px": [
+                16.377515310586176,
+                48.93131510416667,
+                43.377515310586176,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E11.7",
+              "fontsize": 6.2,
+              "bbox_px": [
+                81.46937882764632,
+                48.93131510416667,
+                108.46937882764632,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.0",
+              "fontsize": 6.2,
+              "bbox_px": [
+                179.1071741032371,
+                48.93131510416667,
+                206.1071741032371,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.3",
+              "fontsize": 6.2,
+              "bbox_px": [
+                276.7449693788279,
+                48.93131510416667,
+                303.7449693788279,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "E12.5",
+              "fontsize": 6.2,
+              "bbox_px": [
+                341.83683289588805,
+                48.93131510416667,
+                368.83683289588805,
+                58.00000000000001
+              ]
+            },
+            {
+              "text": "Inferred tissue-state transitions",
+              "fontsize": 8.5,
+              "bbox_px": [
+                25.590551181102363,
+                213.93628057845308,
+                213.12180118110237,
+                226.77238083886976
+              ]
+            },
+            {
+              "text": "Dermomyotome",
+              "fontsize": 6.1,
+              "bbox_px": [
+                37.750765529308836,
+                163.40256375423775,
+                103.59451552930884,
+                171.87478597645995
+              ]
+            },
+            {
+              "text": "Muscle",
+              "fontsize": 6.1,
+              "bbox_px": [
+                129.0111821959755,
+                163.40256375423775,
+                156.0111821959755,
+                172.4378827646544
+              ]
+            },
+            {
+              "text": "Mesenchyme",
+              "fontsize": 6.1,
+              "bbox_px": [
+                181.42784886264215,
+                163.40256375423775,
+                234.42784886264215,
+                172.4378827646544
+              ]
+            },
+            {
+              "text": "Other",
+              "fontsize": 6.1,
+              "bbox_px": [
+                259.8445155293088,
+                163.40256375423775,
+                281.8445155293088,
+                172.4378827646544
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

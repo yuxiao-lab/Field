@@ -1,0 +1,5 @@
+{
+  "manifest_path": "../../runs/example/review_packets/manifest.json",
+  "review_dir": "../../runs/example/review",
+  "output_dir": "../../runs/example/labeled"
+}

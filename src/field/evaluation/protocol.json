@@ -1,0 +1,31 @@
+{
+  "version": "SpatialT-nine-metrics-442-SDD005-ODS2-20261026",
+  "status": "user_selected_exploratory_protocol",
+  "metric_count": 9,
+  "included_metrics": ["DES", "DCS", "MMDS", "CSS", "SDDS", "ODS", "TSRS", "NFS", "CellNumber"],
+  "excluded_metrics": ["S_spatial"],
+  "expression_group": ["DES", "DCS", "MMDS", "CSS"],
+  "spatial_group": ["SDDS", "ODS", "TSRS", "NFS"],
+  "group_weights": {"expression": 0.4, "spatial": 0.4, "cell_number": 0.2},
+  "individual_weights": {"DES": 0.1, "DCS": 0.1, "MMDS": 0.1, "CSS": 0.1, "SDDS": 0.1, "ODS": 0.1, "TSRS": 0.1, "NFS": 0.1, "CellNumber": 0.2},
+  "calibrated_metrics": ["DES", "DCS", "MMDS", "CSS", "NFS"],
+  "DES": {"absolute_mean_change_threshold": 0.75, "FDR": 0.05},
+  "SDDS": {"formula": "2**(-W1/tau)", "tau": 0.05, "distance_pairs": 200000},
+  "ODS": {
+    "formula": "Dice**power", "grid_size": 64, "power": 2,
+    "canonicalization": "right-handed PCA basis; proper rotations only, no reflections",
+    "orientation_version": "ODS-proper-basis-v2-20261117",
+    "orientation_source_sha256": "9ccc4538efc79071304fd5d38aba4ebd6a194aba205ead9e7dcff8aa32cf6a03"
+  },
+  "TSRS": {"formula": "exp(-abs(log(R_prediction/R_real_T2)))", "radius": "RMS radius"},
+  "CellNumber": {"formula": "min(N_prediction,N_real_T2)/max(N_prediction,N_real_T2)", "population": "complete H5AD n_obs, before QC or sampling"},
+  "cell_cap": 15000,
+  "MMD_internal_cells": 2000,
+  "NFS": {"PCA_dimensions": 30, "neighbors": 15, "maximum_centers": 2000, "kernel": "retained single-RBF bandwidth"},
+  "missing_prediction_genes": "frozen sampled real-T1 gene mean, unchanged from selected benchmark",
+  "pair_aggregation": "compute each pair total first, then equally average pairs",
+  "references": "reuse original MOSTA T1/T2 frozen truth panels, samples and anchors; no model-specific refitting",
+  "SDDS_ODS_TSRS_floor_ceiling_used": false,
+  "default_SpatialT_input": "original-T1 predictions exported on 2026-10-26",
+  "parameter_selection": "SDDS tau and ODS power selected after inspecting test-set sensitivity; not independently validation-calibrated"
+}

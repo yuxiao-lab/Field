@@ -1,0 +1,422 @@
+{
+  "CS14-15_E2S10": {
+    "origin": [
+      12560.26212673963,
+      13551.290366166735
+    ],
+    "row_transform": [
+      [
+        -0.9975431412954724,
+        -0.07005484461735101
+      ],
+      [
+        -0.07005484461735101,
+        0.9975431412954724
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S6": {
+    "origin": [
+      16574.938254055687,
+      13889.25354039695
+    ],
+    "row_transform": [
+      [
+        -0.3073906906157704,
+        0.9515833979860934
+      ],
+      [
+        -0.9515833979860934,
+        -0.3073906906157704
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S9": {
+    "origin": [
+      18268.99505240198,
+      9778.914188434324
+    ],
+    "row_transform": [
+      [
+        0.9205310662888412,
+        0.3906693691564889
+      ],
+      [
+        -0.3906693691564889,
+        0.9205310662888412
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S7": {
+    "origin": [
+      16684.021973320294,
+      16370.924315816817
+    ],
+    "row_transform": [
+      [
+        -0.6192062050107333,
+        0.7852284226110295
+      ],
+      [
+        -0.7852284226110295,
+        -0.6192062050107333
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S8": {
+    "origin": [
+      11989.842448113923,
+      10740.466090996313
+    ],
+    "row_transform": [
+      [
+        0.6273080821891039,
+        -0.7787711923410036
+      ],
+      [
+        0.7787711923410036,
+        0.6273080821891039
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S8": {
+    "origin": [
+      17524.864085543508,
+      18066.93298891659
+    ],
+    "row_transform": [
+      [
+        0.9990941705755787,
+        0.042553946020274146
+      ],
+      [
+        -0.042553946020274146,
+        0.9990941705755787
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S7": {
+    "origin": [
+      15896.55098081483,
+      13643.440396637207
+    ],
+    "row_transform": [
+      [
+        0.7436118551923678,
+        0.6686115530091931
+      ],
+      [
+        -0.6686115530091931,
+        0.7436118551923678
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S9": {
+    "origin": [
+      15965.041077933756,
+      17638.181901321506
+    ],
+    "row_transform": [
+      [
+        -0.9841807516606851,
+        -0.17716728834807227
+      ],
+      [
+        0.17716728834807227,
+        -0.9841807516606851
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S6": {
+    "origin": [
+      12777.560777133556,
+      10620.498931949955
+    ],
+    "row_transform": [
+      [
+        -0.7657377314716283,
+        -0.6431529573909184
+      ],
+      [
+        0.6431529573909184,
+        -0.7657377314716283
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S10": {
+    "origin": [
+      15762.179003262747,
+      14940.058217644424
+    ],
+    "row_transform": [
+      [
+        -0.07706638312724982,
+        -0.9970259638503322
+      ],
+      [
+        0.9970259638503322,
+        -0.07706638312724982
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S1": {
+    "origin": [
+      10737.449908925319,
+      16315.564663023679
+    ],
+    "row_transform": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": true
+  },
+  "CS17_E1S1": {
+    "origin": [
+      10562.64961487503,
+      16288.75277896297
+    ],
+    "row_transform": [
+      [
+        -0.6252121791607446,
+        0.7804548231826575
+      ],
+      [
+        -0.7804548231826575,
+        -0.6252121791607446
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S2": {
+    "origin": [
+      9154.920706332246,
+      15822.598695309864
+    ],
+    "row_transform": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": true
+  },
+  "CS17_E1S2": {
+    "origin": [
+      14504.103209565765,
+      17272.97776379274
+    ],
+    "row_transform": [
+      [
+        0.07951907668990729,
+        -0.9968333443672441
+      ],
+      [
+        0.9968333443672441,
+        0.07951907668990729
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S3": {
+    "origin": [
+      13794.994949494949,
+      13545.401515151516
+    ],
+    "row_transform": [
+      [
+        -0.9757641694851819,
+        -0.21882478275756018
+      ],
+      [
+        0.21882478275756018,
+        -0.9757641694851819
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S3": {
+    "origin": [
+      14173.801703395333,
+      16925.999694458234
+    ],
+    "row_transform": [
+      [
+        -0.4960962386013352,
+        0.8682675405919578
+      ],
+      [
+        -0.8682675405919578,
+        -0.4960962386013352
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S4": {
+    "origin": [
+      9308.997155049787,
+      13339.547771455665
+    ],
+    "row_transform": [
+      [
+        -0.6993674088277347,
+        0.7147623573395427
+      ],
+      [
+        -0.7147623573395427,
+        -0.6993674088277347
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S4": {
+    "origin": [
+      13668.217693485687,
+      15017.779311041179
+    ],
+    "row_transform": [
+      [
+        0.8048863364175938,
+        -0.5934290062410702
+      ],
+      [
+        0.5934290062410702,
+        0.8048863364175938
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S5": {
+    "origin": [
+      12725.069809266884,
+      10981.847224194235
+    ],
+    "row_transform": [
+      [
+        -0.8299074682036709,
+        -0.5579010613180199
+      ],
+      [
+        -0.5579010613180199,
+        0.8299074682036709
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  },
+  "CS17_E1S5": {
+    "origin": [
+      15771.19304125768,
+      13868.287447131115
+    ],
+    "row_transform": [
+      [
+        -0.9970335525136118,
+        -0.07696814381344326
+      ],
+      [
+        0.07696814381344326,
+        -0.9970335525136118
+      ]
+    ],
+    "formula": "(native_xy - origin) @ row_transform",
+    "native_spatial_key": "spatial",
+    "output_spatial_key": "spatial",
+    "coordinate_version": "visual-reference-v2-user-vertical-flips-20261118",
+    "user_vertical_flip": false
+  }
+}

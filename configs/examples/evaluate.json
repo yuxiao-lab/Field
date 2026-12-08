@@ -1,0 +1,6 @@
+{
+  "prediction": "../../runs/example/prediction.h5ad",
+  "reference": "../../resources/REPLACE_FROZEN_REFERENCE.json",
+  "output_json": "../../runs/example/scores.json",
+  "model_label": "Field"
+}

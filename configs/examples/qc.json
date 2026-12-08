@@ -1,0 +1,6 @@
+{
+  "source_path": "../../data/REPLACE_SOURCE.h5ad",
+  "output_path": "../../runs/example/source_qc.h5ad",
+  "min_genes": 60,
+  "min_cells": 60
+}

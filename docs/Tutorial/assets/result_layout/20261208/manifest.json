@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "kind": "presentation-only",
+  "model_rerun": false,
+  "rules": [
+    {
+      "source_sha256": "8b47224822db19cbbac5f74042db10429676ef4b7ff5f31ffab97fdceca86b48",
+      "operation": "hide",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 6,
+      "output": 7
+    },
+    {
+      "source_sha256": "647d344b7c42222b39fd60d30980094014c48dacd488cc64ad2ea0e32bddf2b4",
+      "operation": "hide",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 6,
+      "output": 15
+    },
+    {
+      "source_sha256": "5e26483a7e8e063252e3997fcb9d56a0d79d723b77384bb5f14c8943632377a4",
+      "operation": "replace",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 7,
+      "output": 0,
+      "view": "assets/result_layout/20261208/test_scores_combined.svg",
+      "view_sha256": "a47ce5dedc8d84b1c6c362733f11785ae0da973799604e83e47aca96de68e3c7"
+    },
+    {
+      "source_sha256": "a4902b9cbe28a5c5dc27e898766b7e3778393ddf3c23e57466a7921945f5f97b",
+      "operation": "replace",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 7,
+      "output": 1,
+      "view": "assets/result_layout/20261208/test_markers_combined.svg",
+      "view_sha256": "03acf7c71552699f3b74f126827f08aac0f409f97e045e5818d85eb5926b5623"
+    },
+    {
+      "source_sha256": "75d41c24a462999d868d9709565ebe55c061abf80ba2035889aecfee79375630",
+      "operation": "hide",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 7,
+      "output": 2
+    },
+    {
+      "source_sha256": "0e37c1f0c309f0b528945ddc8d545ef97d4c774209bd1e3ee4eb25e772f6bcaa",
+      "operation": "hide",
+      "source_notebook": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/executed.ipynb",
+      "cell": 7,
+      "output": 3
+    }
+  ]
+}

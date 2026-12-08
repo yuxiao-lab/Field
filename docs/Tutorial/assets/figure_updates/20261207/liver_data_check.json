@@ -1,0 +1,649 @@
+{
+  "status": "PASS",
+  "field_source_unchanged": true,
+  "input_h5ad_unchanged": true,
+  "original_svg_unchanged": true,
+  "raw_execution_snapshot_sha256": "0cc6ccfbabaaa44305c83852ac66824db8edb844e8b1351e09e60c1fdd11b0a5",
+  "cell_counts_coordinates_expression_limits_and_order_unchanged": true,
+  "styles": {
+    "point_area_multiplier": 3,
+    "alpha": 1,
+    "font_multiplier": 1.16,
+    "spatial_colour": "#264b63",
+    "marker_palette_rgb_multiplier": 0.94
+  },
+  "source_data_sha256": {
+    "docs/Tutorial/outputs/liver/preprocessing/CS14-15_E2S10.qc.h5ad": "67c7037929e4bf08d37e7611ca365c34befe75a5bdc99a88b1ccc11104d1e2dd",
+    "docs/Tutorial/outputs/liver/prediction/CS14-15_E2S10__CS17_E1S6/evaluation/target_cp10k.h5ad": "13ff8b98b01fa58d1930be389407914a2f4e1c674300f7da82354990766bf059",
+    "docs/Tutorial/outputs/liver/prediction/CS14-15_E2S10__CS17_E1S6/prediction.h5ad": "9d66cca5cc4db91581dbc0034d949dabeb39160546558d53e753337cca2c3265",
+    "docs/Tutorial/outputs/liver/preprocessing/CS14-15_E2S3.qc.h5ad": "744f02faa884efc0bc5c97822fc4ec0786415b29747f0d798eaea6bf5d23a366",
+    "docs/Tutorial/outputs/liver/prediction/CS14-15_E2S3__CS17_E1S3/evaluation/target_cp10k.h5ad": "d53cdf64b741477ef440693d74318b5ce983c6cb4b6628075285b3743cea83ed",
+    "docs/Tutorial/outputs/liver/prediction/CS14-15_E2S3__CS17_E1S3/prediction.h5ad": "59aa2660c292a6d18c55662b2c2563a1f6fa282ba8af7114f3dbd1ef34d25caa"
+  },
+  "artifacts": [
+    {
+      "pair_id": "CS14-15_E2S10__CS17_E1S6",
+      "figure": "spatial",
+      "source_svg": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/figures/test/CS14-15_E2S10__CS17_E1S6/spatial.svg",
+      "source_svg_sha256": "a47e33aac0432ea74580b4e79bd21cae8374fb462fd388e2aa29695aefe4d4ce",
+      "current_svg": "outputs/liver/prediction/CS14-15_E2S10__CS17_E1S6/figures/spatial.svg",
+      "current_svg_sha256": "a47e33aac0432ea74580b4e79bd21cae8374fb462fd388e2aa29695aefe4d4ce",
+      "svg": "CS14-15_E2S10__CS17_E1S6/spatial.svg",
+      "png": "CS14-15_E2S10__CS17_E1S6/spatial.png",
+      "svg_metadata_kind": "presentation-only",
+      "executed_model": false,
+      "panels": [
+        {
+          "before": {
+            "offsets_sha256": "304850553f703c806dcd89610c7245557a14d26ea0ea5b736643465601d2be39",
+            "values_sha256": null,
+            "cell_count": 1483,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -1348.100153809847,
+              1022.4263307460903
+            ],
+            "ylim": [
+              -378.0017377319216,
+              -2643.786192451833
+            ],
+            "label": "Input CS14\u201315",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": 0.7
+          },
+          "after": {
+            "offsets_sha256": "304850553f703c806dcd89610c7245557a14d26ea0ea5b736643465601d2be39",
+            "values_sha256": null,
+            "cell_count": 1483,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -1348.100153809847,
+              1022.4263307460903
+            ],
+            "ylim": [
+              -378.0017377319216,
+              -2643.786192451833
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "ed9b2ebcad7f3d1dd167300a9fb58a3ef8bf3703d252938288c5d3e44df1b388",
+            "values_sha256": null,
+            "cell_count": 6829,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "label": "Predicted CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": 0.7
+          },
+          "after": {
+            "offsets_sha256": "ed9b2ebcad7f3d1dd167300a9fb58a3ef8bf3703d252938288c5d3e44df1b388",
+            "values_sha256": null,
+            "cell_count": 6829,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        }
+      ],
+      "plotted_values_coordinates_order_and_limits_identical": true,
+      "figure_size_inches": [
+        10.0,
+        5.5
+      ],
+      "svg_sha256": "a33c98a407f724226cbdfded540635d4ef711aae5174c8345022539a609f6813",
+      "png_sha256": "06c484ffd27ccabb7489badc87c86bf7adead7f99e3dcba5daf3753b5669875a"
+    },
+    {
+      "pair_id": "CS14-15_E2S10__CS17_E1S6",
+      "figure": "markers",
+      "source_svg": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/figures/test/CS14-15_E2S10__CS17_E1S6/markers.svg",
+      "source_svg_sha256": "e4060c0b79c65cf8e1223b89133605d0918d3847d17383d4f9b41d9927155461",
+      "current_svg": "outputs/liver/prediction/CS14-15_E2S10__CS17_E1S6/figures/markers.svg",
+      "current_svg_sha256": "e4060c0b79c65cf8e1223b89133605d0918d3847d17383d4f9b41d9927155461",
+      "svg": "CS14-15_E2S10__CS17_E1S6/markers.svg",
+      "png": "CS14-15_E2S10__CS17_E1S6/markers.png",
+      "svg_metadata_kind": "presentation-only",
+      "executed_model": false,
+      "panels": [
+        {
+          "before": {
+            "offsets_sha256": "501c2074184bc580ffd5ed4552b1c08a8ad840543b84f1a5503afca0673653d1",
+            "values_sha256": "5737b70d33f29a87fd8373feefca022f8a8f0db50af4c7f05357e5bb9170721c",
+            "cell_count": 4903,
+            "clim": [
+              0.0,
+              5.0799872398376476
+            ],
+            "xlim": [
+              -1461.9475881038709,
+              3104.1653613110557
+            ],
+            "ylim": [
+              -1859.0433606251518,
+              -6262.232102844514
+            ],
+            "label": "ALB | Observed CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "501c2074184bc580ffd5ed4552b1c08a8ad840543b84f1a5503afca0673653d1",
+            "values_sha256": "5737b70d33f29a87fd8373feefca022f8a8f0db50af4c7f05357e5bb9170721c",
+            "cell_count": 4903,
+            "clim": [
+              0.0,
+              5.0799872398376476
+            ],
+            "xlim": [
+              -1461.9475881038709,
+              3104.1653613110557
+            ],
+            "ylim": [
+              -1859.0433606251518,
+              -6262.232102844514
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "df2b25cbab9922c94cdfb987663128abe40f111d7bb52a284165206fa666ed45",
+            "values_sha256": "ec4588861959d016312c2420c689aaf84075763b35a1f4a52ce22a394fdd6beb",
+            "cell_count": 6829,
+            "clim": [
+              0.0,
+              5.0799872398376476
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "label": "ALB | Field CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "df2b25cbab9922c94cdfb987663128abe40f111d7bb52a284165206fa666ed45",
+            "values_sha256": "ec4588861959d016312c2420c689aaf84075763b35a1f4a52ce22a394fdd6beb",
+            "cell_count": 6829,
+            "clim": [
+              0.0,
+              5.0799872398376476
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "52a5780cf5d5bbfc0de64b945f07e5929a68c7e9da21ff1ce2e6773e79e010b3",
+            "values_sha256": "826e7742ed9e81655bbbacf292a2e69f8bd2c8390c5b754193474ceba2f09338",
+            "cell_count": 4903,
+            "clim": [
+              0.0,
+              6.6775140333175695
+            ],
+            "xlim": [
+              -1461.9475881038709,
+              3104.1653613110557
+            ],
+            "ylim": [
+              -1859.0433606251518,
+              -6262.232102844514
+            ],
+            "label": "AFP | Observed CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "52a5780cf5d5bbfc0de64b945f07e5929a68c7e9da21ff1ce2e6773e79e010b3",
+            "values_sha256": "826e7742ed9e81655bbbacf292a2e69f8bd2c8390c5b754193474ceba2f09338",
+            "cell_count": 4903,
+            "clim": [
+              0.0,
+              6.6775140333175695
+            ],
+            "xlim": [
+              -1461.9475881038709,
+              3104.1653613110557
+            ],
+            "ylim": [
+              -1859.0433606251518,
+              -6262.232102844514
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "deb70786e9cb2e4eefb23c85f04a604b47953a42900658ed1bb8f79b09874cda",
+            "values_sha256": "598446d97bd2a84f5e95d1b69d2fdcc68f0101f53fb546d13328e0433a8c8276",
+            "cell_count": 6829,
+            "clim": [
+              0.0,
+              6.6775140333175695
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "label": "AFP | Field CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "deb70786e9cb2e4eefb23c85f04a604b47953a42900658ed1bb8f79b09874cda",
+            "values_sha256": "598446d97bd2a84f5e95d1b69d2fdcc68f0101f53fb546d13328e0433a8c8276",
+            "cell_count": 6829,
+            "clim": [
+              0.0,
+              6.6775140333175695
+            ],
+            "xlim": [
+              -3061.6639038085937,
+              1446.2747436523437
+            ],
+            "ylim": [
+              -2019.6003356933593,
+              -6558.553717041015
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        }
+      ],
+      "plotted_values_coordinates_order_and_limits_identical": true,
+      "figure_size_inches": [
+        9.8,
+        9.0
+      ],
+      "svg_sha256": "acfab68998bab0bd08f6be627df52f92cbbedd7a14b24c81cda139a8bd30c97b",
+      "png_sha256": "0cd19fca490d34281a6e93dac2aea728d6fbb8a6a6b7705c5dbc46a326759bd0"
+    },
+    {
+      "pair_id": "CS14-15_E2S3__CS17_E1S3",
+      "figure": "spatial",
+      "source_svg": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/figures/test/CS14-15_E2S3__CS17_E1S3/spatial.svg",
+      "source_svg_sha256": "11b451043bb7d74977d4fe19bee6ae780056c70facd0955062d94fe6c21d77ae",
+      "current_svg": "outputs/liver/prediction/CS14-15_E2S3__CS17_E1S3/figures/spatial.svg",
+      "current_svg_sha256": "11b451043bb7d74977d4fe19bee6ae780056c70facd0955062d94fe6c21d77ae",
+      "svg": "CS14-15_E2S3__CS17_E1S3/spatial.svg",
+      "png": "CS14-15_E2S3__CS17_E1S3/spatial.png",
+      "svg_metadata_kind": "presentation-only",
+      "executed_model": false,
+      "panels": [
+        {
+          "before": {
+            "offsets_sha256": "efcd514c4646860626e60a10b0b9b61543bcc4c59994af904ddf61ce784d32ec",
+            "values_sha256": null,
+            "cell_count": 1497,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -297.8814001048021,
+              2053.3146546830276
+            ],
+            "ylim": [
+              1136.5596973280906,
+              -1143.2505525432305
+            ],
+            "label": "Input CS14\u201315",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": 0.7
+          },
+          "after": {
+            "offsets_sha256": "efcd514c4646860626e60a10b0b9b61543bcc4c59994af904ddf61ce784d32ec",
+            "values_sha256": null,
+            "cell_count": 1497,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -297.8814001048021,
+              2053.3146546830276
+            ],
+            "ylim": [
+              1136.5596973280906,
+              -1143.2505525432305
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "68e52be91d76ef803a8864d244c3d12d7c9712b5b772a184c1df7d82b85b98c4",
+            "values_sha256": null,
+            "cell_count": 5483,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "label": "Predicted CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": 0.7
+          },
+          "after": {
+            "offsets_sha256": "68e52be91d76ef803a8864d244c3d12d7c9712b5b772a184c1df7d82b85b98c4",
+            "values_sha256": null,
+            "cell_count": 5483,
+            "clim": [
+              null,
+              null
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        }
+      ],
+      "plotted_values_coordinates_order_and_limits_identical": true,
+      "figure_size_inches": [
+        10.0,
+        5.5
+      ],
+      "svg_sha256": "77210241d6f570eee28f42e54472eccebd5855e2d5e1cd356b80191163c79363",
+      "png_sha256": "75e4531b25af695ef67032d7e6fc88274e2b4dc14cb4d808b87c2ee105481f97"
+    },
+    {
+      "pair_id": "CS14-15_E2S3__CS17_E1S3",
+      "figure": "markers",
+      "source_svg": "examples/liver_quickstart/execution/run_08_2d4753f11575e34e_centered_1e4152f596f25b26/figures/test/CS14-15_E2S3__CS17_E1S3/markers.svg",
+      "source_svg_sha256": "622ee5b8dd01a1a62da5e199d51a63a0899881262d93232b7556025dba76beaa",
+      "current_svg": "outputs/liver/prediction/CS14-15_E2S3__CS17_E1S3/figures/markers.svg",
+      "current_svg_sha256": "622ee5b8dd01a1a62da5e199d51a63a0899881262d93232b7556025dba76beaa",
+      "svg": "CS14-15_E2S3__CS17_E1S3/markers.svg",
+      "png": "CS14-15_E2S3__CS17_E1S3/markers.png",
+      "svg_metadata_kind": "presentation-only",
+      "executed_model": false,
+      "panels": [
+        {
+          "before": {
+            "offsets_sha256": "9a934827724c28cc5963789ac8997f9e4555733abd8acccad8f869c7a72abcd7",
+            "values_sha256": "8a6cf1011ca7d8d0dc0bf0e212e5852a98e040b3deb096a74d42c0791ea9eead",
+            "cell_count": 6493,
+            "clim": [
+              0.0,
+              5.202781319618225
+            ],
+            "xlim": [
+              -3189.7600368874705,
+              1980.6512459989065
+            ],
+            "ylim": [
+              -674.5823551618423,
+              -6007.70756486474
+            ],
+            "label": "ALB | Observed CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "9a934827724c28cc5963789ac8997f9e4555733abd8acccad8f869c7a72abcd7",
+            "values_sha256": "8a6cf1011ca7d8d0dc0bf0e212e5852a98e040b3deb096a74d42c0791ea9eead",
+            "cell_count": 6493,
+            "clim": [
+              0.0,
+              5.202781319618225
+            ],
+            "xlim": [
+              -3189.7600368874705,
+              1980.6512459989065
+            ],
+            "ylim": [
+              -674.5823551618423,
+              -6007.70756486474
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "80d4a8b44eefdd9584536cefafa0a33334eb210333bdc28a040c5c781fcbdb3e",
+            "values_sha256": "58e3eb70a30b79faf50f6708b5b010083485847316a95b7b336c08239650a43a",
+            "cell_count": 5483,
+            "clim": [
+              0.0,
+              5.202781319618225
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "label": "ALB | Field CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "80d4a8b44eefdd9584536cefafa0a33334eb210333bdc28a040c5c781fcbdb3e",
+            "values_sha256": "58e3eb70a30b79faf50f6708b5b010083485847316a95b7b336c08239650a43a",
+            "cell_count": 5483,
+            "clim": [
+              0.0,
+              5.202781319618225
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "76bc3ae1f0822f30be355c0dafaaf93fa7d77146b7f3369ffc84679c74ea7c3f",
+            "values_sha256": "e303e880df675420232a767d8a74d2b028e457a1862ef60c996d3d8d2bc207be",
+            "cell_count": 6493,
+            "clim": [
+              0.0,
+              6.4916011095047
+            ],
+            "xlim": [
+              -3189.7600368874705,
+              1980.6512459989065
+            ],
+            "ylim": [
+              -674.5823551618423,
+              -6007.70756486474
+            ],
+            "label": "AFP | Observed CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "76bc3ae1f0822f30be355c0dafaaf93fa7d77146b7f3369ffc84679c74ea7c3f",
+            "values_sha256": "e303e880df675420232a767d8a74d2b028e457a1862ef60c996d3d8d2bc207be",
+            "cell_count": 6493,
+            "clim": [
+              0.0,
+              6.4916011095047
+            ],
+            "xlim": [
+              -3189.7600368874705,
+              1980.6512459989065
+            ],
+            "ylim": [
+              -674.5823551618423,
+              -6007.70756486474
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        },
+        {
+          "before": {
+            "offsets_sha256": "f605d6cf7e92810de52859c5ad0c118024da912c0229e1692f18d65a736686cc",
+            "values_sha256": "40bf78fb3ebbe6b6e590bb511f7c55acc4a83804a149b0af97ce360a32d9b98f",
+            "cell_count": 5483,
+            "clim": [
+              0.0,
+              6.4916011095047
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "label": "AFP | Field CS17",
+            "point_sizes": [
+              0.8
+            ],
+            "alpha": null
+          },
+          "after": {
+            "offsets_sha256": "f605d6cf7e92810de52859c5ad0c118024da912c0229e1692f18d65a736686cc",
+            "values_sha256": "40bf78fb3ebbe6b6e590bb511f7c55acc4a83804a149b0af97ce360a32d9b98f",
+            "cell_count": 5483,
+            "clim": [
+              0.0,
+              6.4916011095047
+            ],
+            "xlim": [
+              -1589.6760955810546,
+              2437.471627807617
+            ],
+            "ylim": [
+              493.37968521118165,
+              -4268.970841217041
+            ],
+            "point_sizes": [
+              2.4000000000000004
+            ],
+            "alpha": 1.0
+          }
+        }
+      ],
+      "plotted_values_coordinates_order_and_limits_identical": true,
+      "figure_size_inches": [
+        9.8,
+        9.0
+      ],
+      "svg_sha256": "872acbb1a109d5a98c91585c23bcd5f86a3b4ae2044a9a8fc8ce61012336616c",
+      "png_sha256": "f60c972d09a2b2bf99937659a23a67bdc90cd97796b4a259ce11d56f9b2e139f"
+    }
+  ]
+}

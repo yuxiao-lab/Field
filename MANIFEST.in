@@ -1,0 +1,16 @@
+include LICENSE README.md pyproject.toml
+recursive-include src/field *.py *.json
+recursive-include requirements *.txt
+
+# Tutorials and external resources belong to the source release, not pip packages.
+prune docs
+prune resources
+prune tests
+prune configs
+prune tools
+prune .github
+prune data
+prune runs
+prune outputs
+prune logs
+global-exclude *.py[cod] .DS_Store

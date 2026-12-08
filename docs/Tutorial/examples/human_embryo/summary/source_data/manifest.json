@@ -1,0 +1,59 @@
+{
+  "source_root": "archived-input://field-runs/human63_field_units_v2_20261204",
+  "arm": "original_scratch_inner42",
+  "contract": {
+    "claim": "Show the documented split, training history, and all independent test scores for the original scratch model.",
+    "archetype": "quantitative grid",
+    "backend": "Python/matplotlib",
+    "formats": [
+      "SVG editable text",
+      "PDF",
+      "PNG"
+    ],
+    "integrity": "No model filtering beyond the requested arm; all 12 independent test pairs; no score recomputation."
+  },
+  "split": [
+    {
+      "split": "train",
+      "pair_count": 42
+    },
+    {
+      "split": "val",
+      "pair_count": 9
+    },
+    {
+      "split": "test",
+      "pair_count": 12
+    }
+  ],
+  "units": [
+    {
+      "split": "train",
+      "candidate_units": 2967,
+      "retained_units": 2964,
+      "numerical_exclusions": 3
+    },
+    {
+      "split": "val",
+      "candidate_units": 505,
+      "retained_units": 504,
+      "numerical_exclusions": 1
+    }
+  ],
+  "selected_epochs": {
+    "fm": 50,
+    "decoder": 97,
+    "endpoint": 50
+  },
+  "training_rows": {
+    "fm": 50,
+    "decoder": 100,
+    "endpoint": 100
+  },
+  "evaluation": {
+    "arm": "original_scratch_inner42",
+    "pairs": 12,
+    "overall_mean": 70.97677737788398,
+    "overall_sample_sd": 3.1940709540554906
+  }
+}

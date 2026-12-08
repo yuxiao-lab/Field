@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fields"
+version = "0.4.0"
+description = "Continuous spatial transcriptomic dynamics with unbalanced transport and flow matching"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+keywords = ["spatial-transcriptomics", "flow-matching", "optimal-transport", "development"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: BSD License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "numpy", "scipy<1.17", "pandas", "torch>=2.3", "anndata>=0.11", "h5py", "scikit-learn",
+  "matplotlib", "POT", "pynndescent", "tqdm",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+preprocessing = ["scanpy", "bbknn", "leidenalg", "igraph", "scikit-misc"]
+embedding = ["transformers", "accelerate", "safetensors", "numba"]
+dev = ["pytest", "build"]
+docs = ["markdown-it-py", "pygments", "ipython"]
+
+[project.scripts]
+field = "field.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"field.evaluation" = ["protocol.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

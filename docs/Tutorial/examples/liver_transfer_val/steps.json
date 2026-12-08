@@ -1,0 +1,76 @@
+{
+  "title": "Modelling liver development with transfer learning",
+  "description": "Train and apply a model to the liver and surrounding tissue.",
+  "steps": [
+    {
+      "id": "01_split",
+      "title": "Data split",
+      "caption": "6 training / 2 validation / 2 test pairs; 59 training / 16 validation units.",
+      "png": "figures/01_split.png",
+      "svg": "figures/01_split.svg"
+    },
+    {
+      "id": "02_roi_qc",
+      "title": "Liver region and quality control",
+      "caption": "Largest connected liver region with a 350-unit margin; original section coordinates retained.",
+      "png": "figures/02_roi_qc.png",
+      "svg": "figures/02_roi_qc.svg"
+    },
+    {
+      "id": "03_icpc_labels",
+      "title": "ICPC and labels",
+      "caption": "Matched clusters share colours; label1 and label2 are shown on the right.",
+      "png": "figures/03_icpc_labels.png",
+      "svg": "figures/03_icpc_labels.svg"
+    },
+    {
+      "id": "04_training_units",
+      "title": "Training units",
+      "caption": "Single, 4×4 grid and whole units from the saved manifest.",
+      "png": "figures/04_training_units.png",
+      "svg": "figures/04_training_units.svg"
+    },
+    {
+      "id": "05_encoder",
+      "title": "Molecular encoding",
+      "caption": "PCA of 512-dimensional molecular embeddings.",
+      "png": "figures/05_encoder.png",
+      "svg": "figures/05_encoder.svg"
+    },
+    {
+      "id": "06_transport",
+      "title": "U-FGW correspondences",
+      "caption": "The 40 most frequent distinct correspondences in the transport samples.",
+      "png": "figures/06_transport.png",
+      "svg": "figures/06_transport.svg"
+    },
+    {
+      "id": "07_training",
+      "title": "Training and checkpoint selection",
+      "caption": "Training curves and selected checkpoints.",
+      "png": "figures/07_training.png",
+      "svg": "figures/07_training.svg"
+    },
+    {
+      "id": "08_prediction",
+      "title": "Spatial prediction",
+      "caption": "Predictions from two independent source slices and their observed targets.",
+      "png": "figures/08_prediction.png",
+      "svg": "figures/08_prediction.svg"
+    },
+    {
+      "id": "09_markers",
+      "title": "Liver marker expression",
+      "caption": "Observed and predicted liver marker expression.",
+      "png": "figures/09_markers.png",
+      "svg": "figures/09_markers.svg"
+    },
+    {
+      "id": "10_scores",
+      "title": "Evaluation metrics",
+      "caption": "Scores for two test pairs before and after endpoint fine-tuning.",
+      "png": "figures/10_scores.png",
+      "svg": "figures/10_scores.svg"
+    }
+  ]
+}

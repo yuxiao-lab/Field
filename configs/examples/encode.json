@@ -1,0 +1,10 @@
+{
+  "source": "../../runs/example/source_qc.h5ad",
+  "output_path": "../../runs/example/source_encoded.npz",
+  "model_dir": "../../resources/nicheformer",
+  "ortholog_table": "../../resources/mouse_human_orthologs.tsv",
+  "species": "mouse",
+  "count_layer": "count",
+  "device": "cuda",
+  "precision": "bfloat16"
+}

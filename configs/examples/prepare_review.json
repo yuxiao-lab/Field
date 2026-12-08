@@ -1,0 +1,7 @@
+{
+  "source": "../../runs/example/source_cleaned.h5ad",
+  "target": "../../runs/example/target_cleaned.h5ad",
+  "output_dir": "../../runs/example/review_packets",
+  "pair_id": "REPLACE_SOURCE__REPLACE_TARGET",
+  "cluster_key": "final_label"
+}

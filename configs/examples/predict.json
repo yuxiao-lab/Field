@@ -1,0 +1,17 @@
+{
+  "source_h5ad": "../../runs/example/test_source/source.h5ad",
+  "source_cache": "../../runs/example/test_source/source_encoded.npz",
+  "flow_checkpoint": "../../resources/REPLACE_FLOW_CHECKPOINT.pt",
+  "decoder_checkpoint": "../../resources/REPLACE_DECODER_CHECKPOINT.pt",
+  "normalization": "../../resources/normalization.npz",
+  "output_path": "../../runs/example/prediction.h5ad",
+  "pair_id": "REPLACE_TEST_PAIR_ID",
+  "conditioning_t1": 0.0,
+  "conditioning_t2": 1.0,
+  "source_stage_id": 0,
+  "target_stage_id": 1,
+  "scale_ratio": 1.0,
+  "scale_provenance": "../../resources/REPLACE_TRAIN_FITTED_SCALE_RECORD.json",
+  "device": "cuda",
+  "steps": 200
+}

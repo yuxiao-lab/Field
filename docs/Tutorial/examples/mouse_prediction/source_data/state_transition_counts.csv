@@ -1,0 +1,108 @@
+origin,age_from,age_to,type_from,type_to,n
+Dermomyotome,11.5,11.7,Dermomyotome,Dermomyotome,297
+Dermomyotome,11.5,11.7,Dermomyotome,Muscle,156
+Dermomyotome,11.5,11.7,Dermomyotome,Mesenchyme,43
+Dermomyotome,11.5,11.7,Dermomyotome,Other,85
+Dermomyotome,11.7,12.0,Dermomyotome,Dermomyotome,77
+Dermomyotome,11.7,12.0,Dermomyotome,Muscle,216
+Dermomyotome,11.7,12.0,Dermomyotome,Mesenchyme,2
+Dermomyotome,11.7,12.0,Dermomyotome,Other,2
+Dermomyotome,11.7,12.0,Muscle,Muscle,151
+Dermomyotome,11.7,12.0,Muscle,Other,5
+Dermomyotome,11.7,12.0,Mesenchyme,Dermomyotome,1
+Dermomyotome,11.7,12.0,Mesenchyme,Muscle,14
+Dermomyotome,11.7,12.0,Mesenchyme,Mesenchyme,12
+Dermomyotome,11.7,12.0,Mesenchyme,Other,16
+Dermomyotome,11.7,12.0,Other,Muscle,6
+Dermomyotome,11.7,12.0,Other,Mesenchyme,4
+Dermomyotome,11.7,12.0,Other,Other,75
+Dermomyotome,12.0,12.3,Dermomyotome,Dermomyotome,9
+Dermomyotome,12.0,12.3,Dermomyotome,Muscle,64
+Dermomyotome,12.0,12.3,Dermomyotome,Other,5
+Dermomyotome,12.0,12.3,Muscle,Muscle,370
+Dermomyotome,12.0,12.3,Muscle,Other,17
+Dermomyotome,12.0,12.3,Mesenchyme,Muscle,4
+Dermomyotome,12.0,12.3,Mesenchyme,Other,14
+Dermomyotome,12.0,12.3,Other,Muscle,5
+Dermomyotome,12.0,12.3,Other,Mesenchyme,1
+Dermomyotome,12.0,12.3,Other,Other,92
+Dermomyotome,12.3,12.5,Dermomyotome,Dermomyotome,2
+Dermomyotome,12.3,12.5,Dermomyotome,Muscle,7
+Dermomyotome,12.3,12.5,Muscle,Muscle,418
+Dermomyotome,12.3,12.5,Muscle,Other,25
+Dermomyotome,12.3,12.5,Mesenchyme,Other,1
+Dermomyotome,12.3,12.5,Other,Muscle,2
+Dermomyotome,12.3,12.5,Other,Mesenchyme,1
+Dermomyotome,12.3,12.5,Other,Other,125
+Surface ectoderm,11.5,11.7,Surface ectoderm,Surface ectoderm,336
+Surface ectoderm,11.5,11.7,Surface ectoderm,Epidermis,66
+Surface ectoderm,11.5,11.7,Surface ectoderm,Cartilage primordium,3
+Surface ectoderm,11.5,11.7,Surface ectoderm,Other,115
+Surface ectoderm,11.7,12.0,Surface ectoderm,Surface ectoderm,170
+Surface ectoderm,11.7,12.0,Surface ectoderm,Epidermis,106
+Surface ectoderm,11.7,12.0,Surface ectoderm,Cartilage primordium,8
+Surface ectoderm,11.7,12.0,Surface ectoderm,Other,52
+Surface ectoderm,11.7,12.0,Epidermis,Epidermis,57
+Surface ectoderm,11.7,12.0,Epidermis,Cartilage primordium,1
+Surface ectoderm,11.7,12.0,Epidermis,Other,8
+Surface ectoderm,11.7,12.0,Cartilage primordium,Epidermis,1
+Surface ectoderm,11.7,12.0,Cartilage primordium,Cartilage primordium,2
+Surface ectoderm,11.7,12.0,Other,Epidermis,10
+Surface ectoderm,11.7,12.0,Other,Cartilage primordium,4
+Surface ectoderm,11.7,12.0,Other,Other,101
+Surface ectoderm,12.0,12.3,Surface ectoderm,Surface ectoderm,38
+Surface ectoderm,12.0,12.3,Surface ectoderm,Epidermis,87
+Surface ectoderm,12.0,12.3,Surface ectoderm,Cartilage primordium,6
+Surface ectoderm,12.0,12.3,Surface ectoderm,Other,39
+Surface ectoderm,12.0,12.3,Epidermis,Epidermis,149
+Surface ectoderm,12.0,12.3,Epidermis,Cartilage primordium,3
+Surface ectoderm,12.0,12.3,Epidermis,Other,22
+Surface ectoderm,12.0,12.3,Cartilage primordium,Cartilage primordium,14
+Surface ectoderm,12.0,12.3,Cartilage primordium,Other,1
+Surface ectoderm,12.0,12.3,Other,Epidermis,16
+Surface ectoderm,12.0,12.3,Other,Cartilage primordium,6
+Surface ectoderm,12.0,12.3,Other,Other,139
+Surface ectoderm,12.3,12.5,Surface ectoderm,Surface ectoderm,10
+Surface ectoderm,12.3,12.5,Surface ectoderm,Epidermis,24
+Surface ectoderm,12.3,12.5,Surface ectoderm,Other,4
+Surface ectoderm,12.3,12.5,Epidermis,Epidermis,211
+Surface ectoderm,12.3,12.5,Epidermis,Cartilage primordium,5
+Surface ectoderm,12.3,12.5,Epidermis,Other,36
+Surface ectoderm,12.3,12.5,Cartilage primordium,Cartilage primordium,29
+Surface ectoderm,12.3,12.5,Other,Epidermis,5
+Surface ectoderm,12.3,12.5,Other,Cartilage primordium,16
+Surface ectoderm,12.3,12.5,Other,Other,180
+Sclerotome,11.5,11.7,Sclerotome,Sclerotome,5
+Sclerotome,11.5,11.7,Sclerotome,Cartilage primordium,26
+Sclerotome,11.5,11.7,Sclerotome,Urogenital ridge,68
+Sclerotome,11.5,11.7,Sclerotome,Other,183
+Sclerotome,11.7,12.0,Sclerotome,Sclerotome,1
+Sclerotome,11.7,12.0,Sclerotome,Cartilage primordium,4
+Sclerotome,11.7,12.0,Cartilage primordium,Cartilage primordium,17
+Sclerotome,11.7,12.0,Cartilage primordium,Other,9
+Sclerotome,11.7,12.0,Urogenital ridge,Sclerotome,1
+Sclerotome,11.7,12.0,Urogenital ridge,Cartilage primordium,4
+Sclerotome,11.7,12.0,Urogenital ridge,Urogenital ridge,43
+Sclerotome,11.7,12.0,Urogenital ridge,Other,20
+Sclerotome,11.7,12.0,Other,Cartilage primordium,16
+Sclerotome,11.7,12.0,Other,Urogenital ridge,22
+Sclerotome,11.7,12.0,Other,Other,145
+Sclerotome,12.0,12.3,Sclerotome,Cartilage primordium,1
+Sclerotome,12.0,12.3,Sclerotome,Urogenital ridge,1
+Sclerotome,12.0,12.3,Cartilage primordium,Cartilage primordium,37
+Sclerotome,12.0,12.3,Cartilage primordium,Other,4
+Sclerotome,12.0,12.3,Urogenital ridge,Cartilage primordium,6
+Sclerotome,12.0,12.3,Urogenital ridge,Urogenital ridge,49
+Sclerotome,12.0,12.3,Urogenital ridge,Other,10
+Sclerotome,12.0,12.3,Other,Cartilage primordium,10
+Sclerotome,12.0,12.3,Other,Urogenital ridge,6
+Sclerotome,12.0,12.3,Other,Other,158
+Sclerotome,12.3,12.5,Cartilage primordium,Cartilage primordium,49
+Sclerotome,12.3,12.5,Cartilage primordium,Urogenital ridge,1
+Sclerotome,12.3,12.5,Cartilage primordium,Other,4
+Sclerotome,12.3,12.5,Urogenital ridge,Cartilage primordium,4
+Sclerotome,12.3,12.5,Urogenital ridge,Urogenital ridge,45
+Sclerotome,12.3,12.5,Urogenital ridge,Other,7
+Sclerotome,12.3,12.5,Other,Cartilage primordium,18
+Sclerotome,12.3,12.5,Other,Urogenital ridge,1
+Sclerotome,12.3,12.5,Other,Other,153

@@ -1,0 +1,30 @@
+{
+  "pair_id": "CS12-13_E2S2__CS14-15_E2S9",
+  "split": "train",
+  "group": "scratch_inner42",
+  "units": [
+    "CS12-13_E2S2__CS14-15_E2S9::single::iter00_c0",
+    "CS12-13_E2S2__CS14-15_E2S9::grid4::M003",
+    "CS12-13_E2S2__CS14-15_E2S9::whole::roi"
+  ],
+  "n_source": 766,
+  "n_target": 2054,
+  "sources": [
+    "archived-input://legacy/finetune/human_embryos/whole_sections_headup_ICPC_20261118/whole_sections_ICPC_allpairs_headup_r08_20261120/spatial_component_QC_relaxed_0p5pct_20261121/augmentation_GPT_batch_labels_grid654_20261121/pairs/CS12-13_E2S2__CS14-15_E2S9/labels/CS12-13_E2S2.label1_label2.h5ad",
+    "archived-input://legacy/finetune/human_embryos/whole_sections_headup_ICPC_20261118/whole_sections_ICPC_allpairs_headup_r08_20261120/spatial_component_QC_relaxed_0p5pct_20261121/augmentation_GPT_batch_labels_grid654_20261121/pairs/CS12-13_E2S2__CS14-15_E2S9/labels/CS14-15_E2S9.label1_label2.h5ad",
+    "archived-input://field-runs/human63_field_units_v2_20261204/10_ot_auto_filter/groups/scratch_inner42/flow/fm_input_manifest.csv",
+    "archived-input://field-runs/human63_field_units_v2_20261204/08_full_ot/groups/scratch_inner42/units/aad64fd40a6cc00c6a71/pairs/unit_000000.npz",
+    "archived-input://field-runs/human63_field_units_v2_20261204/03_prepared/_shared_sections/inner42/CS12-13_E2S2.npz",
+    "archived-input://field-runs/human63_field_units_v2_20261204/03_prepared/_shared_sections/inner42/CS14-15_E2S9.npz"
+  ],
+  "checks": {
+    "membership_ids_match_h5ad": true,
+    "pair_ids_match_cache": true,
+    "whole_contains_every_qc_cell": true,
+    "unit_is_train": true
+  },
+  "sampling": "All unit cells; OT lines are 24 deterministic samples of the 32,768 stored OT draws.",
+  "pca": "Joint PCA of the selected single-unit frozen 512-dimensional embeddings; visualization only.",
+  "xy_display": "Unit panels retain stored coordinates; OT side panels are centered and scaled separately for readability.",
+  "sha256": "e6b355f32223d5821e64e718d41c03b6023069e463a9dd34d168b7aedc5e1c5e"
+}

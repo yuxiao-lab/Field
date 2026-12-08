@@ -1,0 +1,10 @@
+{
+  "source": "../../runs/example/icpc/final/REPLACE_SOURCE.final_with_iterative_annotation.h5ad",
+  "output_path": "../../runs/example/source_cleaned.h5ad",
+  "cluster_key": "final_cluster",
+  "spatial_key": "spatial",
+  "k": 6,
+  "radius_factor": 2.5,
+  "min_component_cells": 5,
+  "min_component_fraction": 0.01
+}

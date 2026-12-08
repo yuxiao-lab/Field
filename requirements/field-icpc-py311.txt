@@ -1,0 +1,12 @@
+# Tested scSLAT 0.3.0 profile, isolated from the model runtime.
+numpy==1.26.4
+scipy==1.16.3
+pandas==1.5.3
+anndata==0.11.4
+torch==2.3.1
+torchvision==0.18.1
+torchaudio==2.3.1
+scSLAT==0.3.0
+torch-geometric==2.5.3
+opencv-python==4.11.0.86
+torch-cluster==1.6.3

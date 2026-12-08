@@ -1,0 +1,16 @@
+{
+  "source": "../../runs/example/labeled/source.auto_label1_label2.h5ad",
+  "target": "../../runs/example/labeled/target.auto_label1_label2.h5ad",
+  "pair_id": "REPLACE_SOURCE__REPLACE_TARGET",
+  "output_dir": "../../runs/example/units",
+  "label_key": "auto_training_label",
+  "grid_sizes": [
+    6,
+    5,
+    4,
+    3,
+    2
+  ],
+  "include_single": true,
+  "include_whole": true
+}

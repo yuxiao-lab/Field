@@ -1,0 +1,8 @@
+{
+  "review_dir": "../../runs/example/review",
+  "reviewer": "REPLACE_REVIEWER_NAME",
+  "label2_clusters": [
+    "REPLACE_WITH_ACTUAL_LABEL2_CLUSTER_IDS"
+  ],
+  "note": "REPLACE_WITH_YOUR_REVIEW_NOTE"
+}

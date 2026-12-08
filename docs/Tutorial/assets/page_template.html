@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{TITLE}} · Field</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/notebook_output.css">
+</head>
+<body{{PAGE_CLASS}}>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="index.html"><span aria-hidden="true">⌂</span> Field</a>
+      <label class="visually-hidden" for="sidebar-search">Search documentation pages</label>
+      <input id="sidebar-search" class="sidebar-search" type="search" placeholder="Search docs" autocomplete="off">
+    </div>
+    <nav class="sidebar-links" aria-label="Documentation pages">{{NAV}}</nav>
+  </aside>
+  <main id="main-content">
+    <div class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html" aria-label="Home">⌂</a><span class="separator">/</span>
+      <span class="current-page">{{TITLE}}</span>
+    </div>
+    <article class="markdown">{{ARTICLE}}</article>
+  </main>
+  <script>
+    const pages = [...document.querySelectorAll('.nav-page')];
+    const branches = [...document.querySelectorAll('.nav-branch')];
+    const nodes = [...document.querySelectorAll('.nav-root, .nav-module')];
+    const search = document.getElementById('sidebar-search');
+    const savedExpansion = new Map();
+    let searching = false;
+
+    function toggleButton(node) {
+      return node.querySelector(':scope > .nav-page-row > .nav-toggle');
+    }
+    function setExpanded(node, expanded) {
+      const button = toggleButton(node);
+      button.setAttribute('aria-expanded', String(expanded));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+      node.classList.toggle('is-open', expanded);
+      const label = node.querySelector(':scope > .nav-page-row > .nav-branch-label');
+      if (label) label.setAttribute('aria-expanded', String(expanded));
+    }
+    pages.forEach(page => {
+      const button = toggleButton(page);
+      button.addEventListener('click', () => {
+        setExpanded(page, button.getAttribute('aria-expanded') !== 'true');
+      });
+      page.querySelector('.nav-page-link').addEventListener('click', event => {
+        if (page.classList.contains('is-current')) {
+          event.preventDefault();
+          setExpanded(page, button.getAttribute('aria-expanded') !== 'true');
+        } else {
+          setExpanded(page, true);
+        }
+      });
+    });
+    branches.forEach(branch => {
+      const toggle = () => setExpanded(branch, toggleButton(branch).getAttribute('aria-expanded') !== 'true');
+      toggleButton(branch).addEventListener('click', toggle);
+      branch.querySelector('.nav-branch-label').addEventListener('click', toggle);
+    });
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      if (query && !searching) {
+        nodes.forEach(node => savedExpansion.set(node, node.classList.contains('is-open')));
+      }
+      pages.forEach(page => {
+        const branch = page.closest('.nav-branch');
+        const branchMatch = !!query && branch && branch.querySelector('.nav-branch-label').textContent.toLocaleLowerCase().includes(query);
+        const titleMatch = branchMatch || page.querySelector('.nav-page-link').textContent.toLocaleLowerCase().includes(query);
+        const steps = [...page.querySelectorAll('.nav-step')];
+        let hasMatch = titleMatch;
+        steps.forEach(step => {
+          const matches = titleMatch || step.textContent.toLocaleLowerCase().includes(query);
+          step.hidden = !!query && !matches;
+          hasMatch ||= matches;
+        });
+        page.hidden = !!query && !hasMatch;
+        if (query && hasMatch) setExpanded(page, true);
+        if (!query && searching) setExpanded(page, savedExpansion.get(page));
+      });
+      branches.forEach(branch => {
+        const hasMatch = !!branch.querySelector('.nav-page:not([hidden])');
+        branch.hidden = !!query && !hasMatch;
+        if (query && hasMatch) setExpanded(branch, true);
+        if (!query && searching) setExpanded(branch, savedExpansion.get(branch));
+      });
+      document.querySelector('.nav-section').hidden = !document.querySelector('.nav-root:not([hidden])');
+      searching = !!query;
+    });
+
+    const currentLinks = [...document.querySelectorAll('.nav-page.is-current .nav-step a')];
+    const stepIds = new Set(currentLinks.map(link => link.getAttribute('href').split('#')[1]));
+    const headings = [...document.querySelectorAll('.markdown h2[id], .markdown h3[id]')].filter(heading => stepIds.has(heading.id));
+    function updateCurrentStep() {
+      if (!currentLinks.length || !headings.length) return;
+      let active = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 140) active = heading.id;
+        else break;
+      }
+      currentLinks.forEach(link => {
+        const selected = link.getAttribute('href').split('#')[1] === active;
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    let pendingScroll = false;
+    window.addEventListener('scroll', () => {
+      if (pendingScroll) return;
+      pendingScroll = true;
+      requestAnimationFrame(() => { updateCurrentStep(); pendingScroll = false; });
+    }, {passive: true});
+    window.addEventListener('hashchange', updateCurrentStep);
+    updateCurrentStep();
+  </script>
+</body>
+</html>

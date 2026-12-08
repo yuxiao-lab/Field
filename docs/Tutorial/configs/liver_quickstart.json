@@ -1,0 +1,199 @@
+{
+  "stage_order": [
+    "CS14-15",
+    "CS17"
+  ],
+  "stage_time_map": {
+    "CS14-15": 0.0,
+    "CS17": 1.0
+  },
+  "icpc": {
+    "resolution": 0.2,
+    "seed": 42,
+    "min_genes_qc": 60,
+    "min_cells_qc": 60,
+    "quality_cutoff": 0.01,
+    "distance_quantile": 0.99,
+    "step1_match_stop_ratio": 0.1,
+    "min_remaining_cells_stop": 200,
+    "save_plots": true
+  },
+  "roi": {
+    "tissue_key": "celltype",
+    "tissue_label": "Liver",
+    "spatial_key": "spatial",
+    "margin": 350.0,
+    "component_selection": "largest",
+    "radius_factor": 1.5,
+    "keep_connected_roi": true
+  },
+  "units": {
+    "grid_sizes": [
+      6,
+      5,
+      4
+    ],
+    "include_single": true,
+    "include_whole": true
+  },
+  "transport": {
+    "n_pairs": 32768,
+    "seed_base": 42,
+    "whole_parameters": {
+      "n_pairs": 32768,
+      "reg": 0.03,
+      "reg_m": 1.0,
+      "spatial_weight": 5.0,
+      "gene_weight": 0.3,
+      "spatial_align_method": "affine_rbf",
+      "n_neighbors": 32,
+      "projection_dim": 32,
+      "scale_samples": 65536,
+      "max_iter": 200,
+      "tolerance": 0.0001,
+      "n_jobs": 2
+    },
+    "ufgw_parameters": {
+      "gene_weight": 1.0,
+      "direct_xy_weight": 0.5,
+      "fgw_structure_weight": 8.0,
+      "unbalanced_weight": 1.0,
+      "entropy_reg": 0.03,
+      "spatial_align_method": "affine_rbf",
+      "cost_scale_percentile": 50.0,
+      "structure_scale_percentile": 100.0,
+      "max_dense_cells": 2000,
+      "max_dense_entries": 4000000,
+      "n_landmarks": 512,
+      "landmark_projection_dim": 32,
+      "max_iter": 100,
+      "tolerance": 1e-05,
+      "max_iter_ot": 300,
+      "tolerance_ot": 1e-06,
+      "unbalanced_solver": "sinkhorn_log",
+      "retry_iteration_limits": [
+        [
+          100,
+          300
+        ],
+        [
+          300,
+          1000
+        ],
+        [
+          1000,
+          3000
+        ]
+      ]
+    }
+  },
+  "training": {
+    "fm": {
+      "epochs": 50,
+      "initialization": "mouse_pretrained",
+      "batch_size": 16,
+      "hidden_dim": 512,
+      "depth": 3,
+      "flow_time_dim": 64,
+      "stage_emb_dim": 16,
+      "dropout": 0.5,
+      "separate_growth_trunk": true,
+      "growth_hidden_dims": [
+        128,
+        64
+      ],
+      "growth_dropout": 0.0,
+      "cluster_context_dim": 128,
+      "cluster_context_hidden_dim": 256,
+      "cluster_context_dropout": 0.2,
+      "source_context_mode": "cluster",
+      "knn_context_k": 32,
+      "spatial_gene_dim": 64,
+      "spatial_hidden_dims": [
+        256,
+        128
+      ],
+      "spatial_dropout": 0.2,
+      "spatial_coordinate_mode": "slice_center_rms",
+      "spatial_loss": "velocity_mse",
+      "gene_loss": "displacement_mse",
+      "smooth_l1_beta": 0.5,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.0001,
+      "lambda_spatial": 1.0,
+      "lambda_gene": 1.0,
+      "lambda_gene_cluster_mean": 1.0,
+      "lambda_growth": 0.25,
+      "lambda_cluster_center": 0.0,
+      "lambda_cluster_cov": 0.0,
+      "grad_clip": 1.0,
+      "early_stop_patience": 4,
+      "early_stop_min_epochs": 5,
+      "early_stop_min_delta": 0.2,
+      "disable_early_stopping": true,
+      "gene_checkpoint_min_delta": 0.0,
+      "validation_unit_level": "cluster",
+      "seed": 42,
+      "device": "cuda",
+      "amp_dtype": "bfloat16",
+      "gpu_resident_cache": true,
+      "checkpoint_every": 50,
+      "stage_time_gamma": 0.6,
+      "time_fourier_bands": 4,
+      "resume": false
+    },
+    "decoder": {
+      "epochs": 100,
+      "initialization": "mouse_pretrained",
+      "device": "cuda",
+      "amp_dtype": "bfloat16",
+      "input_dim": 512,
+      "width": 4608,
+      "expansion": 9216,
+      "n_blocks": 4,
+      "cells_per_slice": 2048,
+      "slices_per_batch": 8,
+      "loss_weights": [
+        1.0,
+        0.1,
+        0.1,
+        0.05
+      ],
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "seed": 42,
+      "workers": 8,
+      "subchunk_rows": 2048,
+      "torch_threads": 4,
+      "checkpoint_every": 10,
+      "resume": false
+    },
+    "endpoint": {
+      "epochs": 50,
+      "device": "cuda",
+      "gpu_resident_cache": true,
+      "batch_units": 16,
+      "calibration_units": 16,
+      "aux_cells": 512,
+      "aux_every": 4,
+      "warmup_epochs": 5,
+      "checkpoint_every": 1,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.0001,
+      "grad_clip": 1.0,
+      "seed": 42,
+      "mean_gradient_ratio": 0.25,
+      "de_gradient_ratio": 0.9,
+      "mmd_gradient_ratio": 0.45,
+      "css_gradient_ratio": 0.75,
+      "nfs_gradient_ratio": 0.075,
+      "gradient_combine": "sum",
+      "torch_threads": 8,
+      "resume": false
+    }
+  },
+  "markers": [
+    "ALB",
+    "AFP"
+  ]
+}

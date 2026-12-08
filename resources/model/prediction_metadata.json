@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "model_family": "mouse_embryo_pretrained",
+  "stage_order": [
+    "E9.5",
+    "E10.5",
+    "E11.5",
+    "E12.5",
+    "E13.5",
+    "E14.5",
+    "E15.5",
+    "E16.5"
+  ],
+  "stage_time_map": {
+    "E9.5": 0.0,
+    "E10.5": 0.3111294892118257,
+    "E11.5": 0.4715841211282824,
+    "E12.5": 0.601469942193092,
+    "E13.5": 0.7147878648973839,
+    "E14.5": 0.8171902541848022,
+    "E15.5": 0.911657955640121,
+    "E16.5": 1.0
+  },
+  "time_mapping": {
+    "method": "normalized_stage_index_power",
+    "gamma": 0.6
+  },
+  "spatial_scale": {
+    "method": "exp_median_log_rms_ratio",
+    "fit_split": "train",
+    "lookup_file": "stage_pair_scale_lookup.tsv",
+    "lookup_sha256": "98d1d3efb1a0e9ae4b5f223717ca028310ce77bb67a8bc3c5e39eafe3d326491"
+  }
+}

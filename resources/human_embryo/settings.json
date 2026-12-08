@@ -1,0 +1,43 @@
+{
+  "stage_order": [
+    "CS12-13",
+    "CS14-15",
+    "CS17",
+    "CS18",
+    "CS19",
+    "CS20"
+  ],
+  "stage_time_map": {
+    "CS12-13": 0.0,
+    "CS14-15": 0.3807307877431757,
+    "CS17": 0.5770799623628855,
+    "CS18": 0.7360219228178333,
+    "CS19": 0.8746896591546225,
+    "CS20": 1.0
+  },
+  "qc": {
+    "min_genes": 60,
+    "min_cells": 60
+  },
+  "spatial_key": "spatial",
+  "count_layer": "counts",
+  "annotation_key": "celltype",
+  "split_counts": {
+    "train": 42,
+    "val": 9,
+    "test": 12
+  },
+  "orientation_file": "human_embryo/orientation.json",
+  "pair_manifest": "human_embryo/pair_manifest.csv",
+  "data_directory": "data/human_embryo",
+  "paths_relative_to": "resources",
+  "preprocessing_required": true,
+  "section_count": 48,
+  "pair_count": 63,
+  "pretrained_initialization": {
+    "flow_checkpoint": "model/selected_flow.pt",
+    "decoder_checkpoint": "model/full_decoder.pt",
+    "normalization": "model/normalization.npz",
+    "parent_config": "model/parent_flow_training_config.json"
+  }
+}

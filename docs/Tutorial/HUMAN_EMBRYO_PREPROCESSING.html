@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>1. Preprocessing and augmentation · Field</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/notebook_output.css">
+</head>
+<body class="tutorial-page human-page">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="index.html"><span aria-hidden="true">⌂</span> Field</a>
+      <label class="visually-hidden" for="sidebar-search">Search documentation pages</label>
+      <input id="sidebar-search" class="sidebar-search" type="search" placeholder="Search docs" autocomplete="off">
+    </div>
+    <nav class="sidebar-links" aria-label="Documentation pages"><div class="nav-section"><span class="nav-heading">Contents</span><div class="nav-page nav-root"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-install" aria-label="Toggle steps: Install Field"></button><a class="nav-page-link" href="INSTALL.html">Install Field</a></div><ul class="nav-steps" id="nav-steps-install" hidden><li class="nav-step"><a href="INSTALL.html#1-create-the-model-environment">1. Create the model environment</a></li><li class="nav-step"><a href="INSTALL.html#2-install-pytorch-and-field">2. Install PyTorch and Field</a></li><li class="nav-step nav-step--sub"><a href="INSTALL.html#2-1-install-pytorch">2.1. Install PyTorch</a></li><li class="nav-step nav-step--sub"><a href="INSTALL.html#2-2-install-field">2.2. Install Field</a></li><li class="nav-step"><a href="INSTALL.html#3-open-a-notebook">3. Open a notebook</a></li><li class="nav-step"><a href="INSTALL.html#4-create-the-icpc-environment">4. Create the ICPC environment</a></li><li class="nav-step"><a href="INSTALL.html#5-prepare-models-and-data">5. Prepare models and data</a></li><li class="nav-step"><a href="INSTALL.html#6-dependency-versions">6. Dependency versions</a></li></ul></div><div class="nav-page nav-root"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-tutorial" aria-label="Toggle steps: Mouse embryo · prediction &amp; dynamics"></button><a class="nav-page-link" href="TUTORIAL.html">Mouse embryo · prediction &amp; dynamics</a></div><ul class="nav-steps" id="nav-steps-tutorial" hidden><li class="nav-step"><a href="TUTORIAL.html#1-load-configuration-and-data">1. Load configuration and data</a></li><li class="nav-step"><a href="TUTORIAL.html#2-qc-and-optional-roi-selection">2. QC and optional ROI selection</a></li><li class="nav-step"><a href="TUTORIAL.html#3-encoding">3. Encoding</a></li><li class="nav-step"><a href="TUTORIAL.html#4-generate-predictions">4. Generate predictions</a></li><li class="nav-step"><a href="TUTORIAL.html#5-observed-and-predicted-expression">5. Observed and predicted expression</a></li><li class="nav-step"><a href="TUTORIAL.html#6-independent-evaluation">6. Independent evaluation</a></li><li class="nav-step"><a href="TUTORIAL.html#7-downstream-analysis">7. Downstream analysis</a></li><li class="nav-step nav-step--sub"><a href="TUTORIAL.html#7-1-spatial-velocity-and-cell-trajectories">7.1. Spatial velocity and cell trajectories</a></li><li class="nav-step nav-step--sub"><a href="TUTORIAL.html#7-2-tissue-and-population-dynamics">7.2. Tissue and population dynamics</a></li><li class="nav-step nav-step--sub"><a href="TUTORIAL.html#7-3-gene-expression-trajectories">7.3. Gene expression trajectories</a></li></ul></div><div class="nav-page nav-root"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-liver_quickstart" aria-label="Toggle steps: Modelling liver development: a complete workflow"></button><a class="nav-page-link" href="LIVER_QUICKSTART.html">Modelling liver development: a complete workflow</a></div><ul class="nav-steps" id="nav-steps-liver_quickstart" hidden><li class="nav-step"><a href="LIVER_QUICKSTART.html#1-load-data-and-pairs">1. Load data and pairs</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#2-roi-selection-qc-and-icpc">2. ROI selection, QC and ICPC</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#3-training-units-and-encoding">3. Training units and encoding</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#4-u-fgw-and-whole-section-uot">4. U-FGW and whole-section UOT</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#5-training-and-model-selection">5. Training and model selection</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#6-predict-from-held-out-t1-sections">6. Predict from held-out T1 sections</a></li><li class="nav-step"><a href="LIVER_QUICKSTART.html#7-evaluation-and-gene-expression">7. Evaluation and gene expression</a></li></ul></div><div class="nav-branch nav-root is-current is-open"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-human-modules" aria-label="Toggle modules: Modelling human embryo development"></button><button class="nav-branch-label" type="button" aria-expanded="true" aria-controls="nav-human-modules">Modelling human embryo development</button></div><div class="nav-modules" id="nav-human-modules"><div class="nav-page nav-module is-current is-open"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-steps-human_embryo_preprocessing" aria-label="Toggle steps: 1. Preprocessing &amp; augmentation"></button><a class="nav-page-link" href="HUMAN_EMBRYO_PREPROCESSING.html" aria-current="page">1. Preprocessing &amp; augmentation</a></div><ul class="nav-steps" id="nav-steps-human_embryo_preprocessing"><li class="nav-step"><a href="HUMAN_EMBRYO_PREPROCESSING.html#1-load-pairs-and-sections">1. Load pairs and sections</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_PREPROCESSING.html#2-build-training-units">2. Build training units</a></li></ul></div><div class="nav-page nav-module"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-human_embryo_encoding" aria-label="Toggle steps: 2. Encoding"></button><a class="nav-page-link" href="HUMAN_EMBRYO_ENCODING.html">2. Encoding</a></div><ul class="nav-steps" id="nav-steps-human_embryo_encoding" hidden><li class="nav-step"><a href="HUMAN_EMBRYO_ENCODING.html#1-load-embeddings-and-cell-indices">1. Load embeddings and cell indices</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_ENCODING.html#2-visualize-molecular-states">2. Visualize molecular states</a></li></ul></div><div class="nav-page nav-module"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-human_embryo_transport" aria-label="Toggle steps: 3. U-FGW transport"></button><a class="nav-page-link" href="HUMAN_EMBRYO_TRANSPORT.html">3. U-FGW transport</a></div><ul class="nav-steps" id="nav-steps-human_embryo_transport" hidden><li class="nav-step"><a href="HUMAN_EMBRYO_TRANSPORT.html#1-prepare-inputs">1. Prepare inputs</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_TRANSPORT.html#2-prepare-transport-inputs-for-training">2. Prepare transport inputs for training</a></li></ul></div><div class="nav-page nav-module"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-human_embryo_training" aria-label="Toggle steps: 4. Model training"></button><a class="nav-page-link" href="HUMAN_EMBRYO_TRAINING.html">4. Model training</a></div><ul class="nav-steps" id="nav-steps-human_embryo_training" hidden><li class="nav-step"><a href="HUMAN_EMBRYO_TRAINING.html#1-flow-matching-and-decoder">1. Flow matching and decoder</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_TRAINING.html#2-endpoint-expression-fine-tuning">2. Endpoint expression fine-tuning</a></li></ul></div><div class="nav-page nav-module"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-human_embryo_prediction" aria-label="Toggle steps: 5. Independent prediction"></button><a class="nav-page-link" href="HUMAN_EMBRYO_PREDICTION.html">5. Independent prediction</a></div><ul class="nav-steps" id="nav-steps-human_embryo_prediction" hidden><li class="nav-step"><a href="HUMAN_EMBRYO_PREDICTION.html#1-load-inputs-and-models">1. Load inputs and models</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_PREDICTION.html#2-generate-predictions">2. Generate predictions</a></li></ul></div><div class="nav-page nav-module"><div class="nav-page-row"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-steps-human_embryo_evaluation" aria-label="Toggle steps: 6. Evaluation"></button><a class="nav-page-link" href="HUMAN_EMBRYO_EVALUATION.html">6. Evaluation</a></div><ul class="nav-steps" id="nav-steps-human_embryo_evaluation" hidden><li class="nav-step"><a href="HUMAN_EMBRYO_EVALUATION.html#1-nine-metrics-and-the-overall-score">1. Nine metrics and the overall score</a></li><li class="nav-step"><a href="HUMAN_EMBRYO_EVALUATION.html#2-visualize-gene-expression">2. Visualize gene expression</a></li></ul></div></div></div></div></nav>
+  </aside>
+  <main id="main-content">
+    <div class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html" aria-label="Home">⌂</a><span class="separator">/</span>
+      <span class="current-page">1. Preprocessing and augmentation</span>
+    </div>
+    <article class="markdown"><h1 id="1-preprocessing-and-augmentation">1. Preprocessing and augmentation</h1>
+<p><a href="configs/human_embryo_modules.json">Default parameters</a></p>
+<h2 id="1-load-pairs-and-sections">1. Load pairs and sections</h2>
+<div class="notebook-cell" data-field-step="" data-execution-count="" data-prompt-kind="tutorial-order" data-tutorial-input-number="1"><div class="code-cell notebook-input"><div class="notebook-input-prompt" aria-label="Tutorial input 1; execution not recorded">[1]:</div><pre><code><span style="color: #008000; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">pathlib</span><span style="color: #BBB"> </span><span style="color: #008000; font-weight: bold">import</span> Path
+<span style="color: #008000; font-weight: bold">import</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">anndata</span><span style="color: #BBB"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">ad</span>
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">IPython.display</span><span style="color: #BBB"> </span><span style="color: #008000; font-weight: bold">import</span> SVG, display
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">examples.human_embryo</span><span style="color: #BBB"> </span><span style="color: #008000; font-weight: bold">import</span> workflow
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #00F; font-weight: bold">examples</span><span style="color: #BBB"> </span><span style="color: #008000; font-weight: bold">import</span> workflow_plots <span style="color: #008000; font-weight: bold">as</span> plots
+
+resource_dir <span style="color: #666">=</span> Path(<span style="color: #BA2121">'../../resources'</span>)<span style="color: #666">.</span>resolve()
+reference_run <span style="color: #666">=</span> Path(<span style="color: #BA2121">'../../resources/human_reference'</span>)<span style="color: #666">.</span>resolve()
+output_dir <span style="color: #666">=</span> Path(<span style="color: #BA2121">'outputs/human_embryo'</span>)<span style="color: #666">.</span>resolve()
+model <span style="color: #666">=</span> <span style="color: #BA2121">'scratch'</span>
+pairs <span style="color: #666">=</span> workflow<span style="color: #666">.</span>read_pairs(reference_run)
+pair <span style="color: #666">=</span> pairs<span style="color: #666">.</span>loc[pairs[<span style="color: #BA2121">'split'</span>]<span style="color: #666">.</span>eq(<span style="color: #BA2121">'train'</span>)]<span style="color: #666">.</span>iloc[<span style="color: #666">0</span>]
+raw_path <span style="color: #666">=</span> resource_dir <span style="color: #666">/</span> <span style="color: #BA2121">'data/human_embryo'</span> <span style="color: #666">/</span> (pair[<span style="color: #BA2121">'source_sample'</span>] <span style="color: #666">+</span> <span style="color: #BA2121">'.h5ad'</span>)
+source_path <span style="color: #666">=</span> Path(pair[<span style="color: #BA2121">'T1_h5ad'</span>])
+raw <span style="color: #666">=</span> ad<span style="color: #666">.</span>read_h5ad(raw_path, backed<span style="color: #666">=</span><span style="color: #BA2121">'r'</span>)
+source <span style="color: #666">=</span> ad<span style="color: #666">.</span>read_h5ad(source_path, backed<span style="color: #666">=</span><span style="color: #BA2121">'r'</span>)
+<span style="color: #008000">print</span>(<span style="color: #BA2121">'Raw / prepared T1 cells:'</span>, raw<span style="color: #666">.</span>n_obs, source<span style="color: #666">.</span>n_obs)
+<span style="color: #008000">print</span>(<span style="color: #BA2121">'Pairs:'</span>, pairs[<span style="color: #BA2121">'split'</span>]<span style="color: #666">.</span>value_counts()<span style="color: #666">.</span>to_dict())
+raw<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
+source<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
+</code></pre></div>
+</div>
+<p>The data comprise 42 training pairs, 9 validation pairs and 12 test pairs.</p>
+<h2 id="2-build-training-units">2. Build training units</h2>
+<div class="notebook-cell" data-field-step="" data-execution-count="" data-prompt-kind="tutorial-order" data-tutorial-input-number="2"><div class="code-cell notebook-input"><div class="notebook-input-prompt" aria-label="Tutorial input 2; execution not recorded">[2]:</div><pre><code>paths <span style="color: #666">=</span> workflow<span style="color: #666">.</span>execution_paths(reference_run, output_dir, model<span style="color: #666">=</span>model)
+units <span style="color: #666">=</span> workflow<span style="color: #666">.</span>build_units_for_run(reference_run, output_dir, model<span style="color: #666">=</span>model)
+figure_dir <span style="color: #666">=</span> output_dir <span style="color: #666">/</span> model <span style="color: #666">/</span> <span style="color: #BA2121">'figures'</span>
+icpc_plot <span style="color: #666">=</span> plots<span style="color: #666">.</span>plot_icpc(pair, figure_dir <span style="color: #666">/</span> <span style="color: #BA2121">'icpc.svg'</span>)
+unit_plot <span style="color: #666">=</span> plots<span style="color: #666">.</span>plot_units(units, pair, figure_dir <span style="color: #666">/</span> <span style="color: #BA2121">'training_units.svg'</span>)
+<span style="color: #008000">print</span>(units<span style="color: #666">.</span>groupby([<span style="color: #BA2121">'split'</span>, <span style="color: #BA2121">'unit_level'</span>])<span style="color: #666">.</span>size())
+display(SVG(filename<span style="color: #666">=</span><span style="color: #008000">str</span>(icpc_plot)))
+display(SVG(filename<span style="color: #666">=</span><span style="color: #008000">str</span>(unit_plot)))
+</code></pre></div>
+</div>
+<p><img src="assets/figure_previews/a1b608fbf79212d919e3c6bd745c87cc09006c2574a9e365ec383f06343fec0f.svg" alt="ICPC and training units" /></p>
+</article>
+  </main>
+  <script>
+    const pages = [...document.querySelectorAll('.nav-page')];
+    const branches = [...document.querySelectorAll('.nav-branch')];
+    const nodes = [...document.querySelectorAll('.nav-root, .nav-module')];
+    const search = document.getElementById('sidebar-search');
+    const savedExpansion = new Map();
+    let searching = false;
+
+    function toggleButton(node) {
+      return node.querySelector(':scope > .nav-page-row > .nav-toggle');
+    }
+    function setExpanded(node, expanded) {
+      const button = toggleButton(node);
+      button.setAttribute('aria-expanded', String(expanded));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+      node.classList.toggle('is-open', expanded);
+      const label = node.querySelector(':scope > .nav-page-row > .nav-branch-label');
+      if (label) label.setAttribute('aria-expanded', String(expanded));
+    }
+    pages.forEach(page => {
+      const button = toggleButton(page);
+      button.addEventListener('click', () => {
+        setExpanded(page, button.getAttribute('aria-expanded') !== 'true');
+      });
+      page.querySelector('.nav-page-link').addEventListener('click', event => {
+        if (page.classList.contains('is-current')) {
+          event.preventDefault();
+          setExpanded(page, button.getAttribute('aria-expanded') !== 'true');
+        } else {
+          setExpanded(page, true);
+        }
+      });
+    });
+    branches.forEach(branch => {
+      const toggle = () => setExpanded(branch, toggleButton(branch).getAttribute('aria-expanded') !== 'true');
+      toggleButton(branch).addEventListener('click', toggle);
+      branch.querySelector('.nav-branch-label').addEventListener('click', toggle);
+    });
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      if (query && !searching) {
+        nodes.forEach(node => savedExpansion.set(node, node.classList.contains('is-open')));
+      }
+      pages.forEach(page => {
+        const branch = page.closest('.nav-branch');
+        const branchMatch = !!query && branch && branch.querySelector('.nav-branch-label').textContent.toLocaleLowerCase().includes(query);
+        const titleMatch = branchMatch || page.querySelector('.nav-page-link').textContent.toLocaleLowerCase().includes(query);
+        const steps = [...page.querySelectorAll('.nav-step')];
+        let hasMatch = titleMatch;
+        steps.forEach(step => {
+          const matches = titleMatch || step.textContent.toLocaleLowerCase().includes(query);
+          step.hidden = !!query && !matches;
+          hasMatch ||= matches;
+        });
+        page.hidden = !!query && !hasMatch;
+        if (query && hasMatch) setExpanded(page, true);
+        if (!query && searching) setExpanded(page, savedExpansion.get(page));
+      });
+      branches.forEach(branch => {
+        const hasMatch = !!branch.querySelector('.nav-page:not([hidden])');
+        branch.hidden = !!query && !hasMatch;
+        if (query && hasMatch) setExpanded(branch, true);
+        if (!query && searching) setExpanded(branch, savedExpansion.get(branch));
+      });
+      document.querySelector('.nav-section').hidden = !document.querySelector('.nav-root:not([hidden])');
+      searching = !!query;
+    });
+
+    const currentLinks = [...document.querySelectorAll('.nav-page.is-current .nav-step a')];
+    const stepIds = new Set(currentLinks.map(link => link.getAttribute('href').split('#')[1]));
+    const headings = [...document.querySelectorAll('.markdown h2[id], .markdown h3[id]')].filter(heading => stepIds.has(heading.id));
+    function updateCurrentStep() {
+      if (!currentLinks.length || !headings.length) return;
+      let active = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 140) active = heading.id;
+        else break;
+      }
+      currentLinks.forEach(link => {
+        const selected = link.getAttribute('href').split('#')[1] === active;
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    let pendingScroll = false;
+    window.addEventListener('scroll', () => {
+      if (pendingScroll) return;
+      pendingScroll = true;
+      requestAnimationFrame(() => { updateCurrentStep(); pendingScroll = false; });
+    }, {passive: true});
+    window.addEventListener('hashchange', updateCurrentStep);
+    updateCurrentStep();
+  </script>
+</body>
+</html>

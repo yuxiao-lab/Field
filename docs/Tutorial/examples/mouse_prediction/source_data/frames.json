@@ -1,0 +1,74 @@
+[
+  {
+    "key": "observed_source",
+    "age": 11.5,
+    "role": "observed_source",
+    "n_points": 30662
+  },
+  {
+    "key": "predicted_E11.6",
+    "age": 11.6,
+    "role": "predicted",
+    "n_points": 32548
+  },
+  {
+    "key": "predicted_E11.7",
+    "age": 11.7,
+    "role": "predicted",
+    "n_points": 34522
+  },
+  {
+    "key": "predicted_E11.8",
+    "age": 11.8,
+    "role": "predicted",
+    "n_points": 36586
+  },
+  {
+    "key": "predicted_E11.9",
+    "age": 11.9,
+    "role": "predicted",
+    "n_points": 38745
+  },
+  {
+    "key": "predicted_E12.0",
+    "age": 12.0,
+    "role": "predicted",
+    "n_points": 41002
+  },
+  {
+    "key": "predicted_E12.1",
+    "age": 12.1,
+    "role": "predicted",
+    "n_points": 43359
+  },
+  {
+    "key": "predicted_E12.2",
+    "age": 12.2,
+    "role": "predicted",
+    "n_points": 45816
+  },
+  {
+    "key": "predicted_E12.3",
+    "age": 12.3,
+    "role": "predicted",
+    "n_points": 48375
+  },
+  {
+    "key": "predicted_E12.4",
+    "age": 12.4,
+    "role": "predicted",
+    "n_points": 51033
+  },
+  {
+    "key": "predicted_E12.5",
+    "age": 12.5,
+    "role": "predicted",
+    "n_points": 53789
+  },
+  {
+    "key": "observed_target",
+    "age": 12.5,
+    "role": "observed_target",
+    "n_points": 47227
+  }
+]

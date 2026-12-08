@@ -1,0 +1,100 @@
+[
+  {
+    "step": "08_development",
+    "format": "svg",
+    "file": "figures/08_development.svg",
+    "sha256": "dcfeb710cf6239765cafc464f48e5904b58d243329dd9d63b4bca97668ab0673",
+    "unchanged_original": true
+  },
+  {
+    "step": "08_development",
+    "format": "png",
+    "file": "figures/08_development.png",
+    "sha256": "b65c71295f988179dd543f77053d0925a9f872fa3ab35fdf63a2837f316c6665",
+    "unchanged_original": true
+  },
+  {
+    "step": "09_velocity",
+    "format": "svg",
+    "file": "figures/09_velocity.svg",
+    "sha256": "b1c4bbdcb4338b0aef068f850892e3fb6b398173b5b5073afb8eb194d92b5ec2",
+    "unchanged_original": true
+  },
+  {
+    "step": "09_velocity",
+    "format": "png",
+    "file": "figures/09_velocity.png",
+    "sha256": "5c43908b674928cbb8fb1ecac0388a6a036f0a2c7f79563d524c1a199d0f2a5a",
+    "unchanged_original": true
+  },
+  {
+    "step": "10_trajectories",
+    "format": "svg",
+    "file": "figures/10_trajectories.svg",
+    "sha256": "fb7f5fc283ee280a5922c0a1c68720756721333257601dfce071a0b7580aef9e",
+    "unchanged_original": true
+  },
+  {
+    "step": "10_trajectories",
+    "format": "png",
+    "file": "figures/10_trajectories.png",
+    "sha256": "38017fd74da66d4bba4e6443e300a36c59e53a76dedb60f56da5bf5f7b4ef021",
+    "unchanged_original": true
+  },
+  {
+    "step": "11_tissue_dynamics",
+    "format": "svg",
+    "file": "figures/11_tissue_dynamics.svg",
+    "sha256": "5df6256ea3662077546b9a50eff9ee9cad5a05bed26c510d34e348d436c69358",
+    "unchanged_original": true
+  },
+  {
+    "step": "11_tissue_dynamics",
+    "format": "png",
+    "file": "figures/11_tissue_dynamics.png",
+    "sha256": "fd4ef7b54b97042a1191318f05a028481230297fb40da3d8b44430d883e70625",
+    "unchanged_original": true
+  },
+  {
+    "step": "12_cell_numbers",
+    "format": "svg",
+    "file": "figures/12_cell_numbers.svg",
+    "sha256": "4fe2e27d2753362750a8a301f58343a8cc62e47a7838dc908023d178faf02fe8",
+    "unchanged_original": true
+  },
+  {
+    "step": "12_cell_numbers",
+    "format": "png",
+    "file": "figures/12_cell_numbers.png",
+    "sha256": "c8a44dd8c7cb2757181dd18de63a5d7cd2feb40e63f5e3b44df2adf17d5f7591",
+    "unchanged_original": true
+  },
+  {
+    "step": "13_state_transitions",
+    "format": "svg",
+    "file": "figures/13_state_transitions.svg",
+    "sha256": "ce9671fadf2eb5c8e840b9191cc0ad71d313600342e9a9910eb58c0be3badcad",
+    "unchanged_original": true
+  },
+  {
+    "step": "13_state_transitions",
+    "format": "png",
+    "file": "figures/13_state_transitions.png",
+    "sha256": "074141d47865c0cb40f18f36f7083a191cc7063670d5045c44d69b72b5baa716",
+    "unchanged_original": true
+  },
+  {
+    "step": "14_gene_trajectories",
+    "format": "svg",
+    "file": "figures/14_gene_trajectories.svg",
+    "sha256": "cf04ca543297dd57e2ad758c10a44300e35a96200e855d5716c9dc56f9412645",
+    "unchanged_original": true
+  },
+  {
+    "step": "14_gene_trajectories",
+    "format": "png",
+    "file": "figures/14_gene_trajectories.png",
+    "sha256": "3358554bde385bc0d03a1629848ea376a7d0a6a8b28a989369b55585798d5270",
+    "unchanged_original": true
+  }
+]

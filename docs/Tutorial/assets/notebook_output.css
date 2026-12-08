@@ -1,0 +1,62 @@
+/* Notebook inputs and outputs retain the execution counts of their stored cells. */
+.tutorial-page .notebook-cell { margin: 1rem 0 1.45rem; }
+.tutorial-page .code-cell.notebook-input {
+  counter-increment: none;
+  margin: 0;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: .3rem;
+}
+.tutorial-page .code-cell.notebook-input::before { display: none; content: none; }
+.notebook-input-prompt,
+.notebook-output-prompt {
+  font: .75rem/1.4 "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+.notebook-input-prompt { color: #245ca6; padding-top: .95rem; }
+.tutorial-page .notebook-input pre { background: #f7f7f7; }
+.notebook-output {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: .3rem;
+  align-items: start;
+  margin-top: .3rem;
+}
+.notebook-output-prompt { color: #b63b31; padding-top: .3rem; }
+.notebook-output-body { min-width: 0; background: #fff; }
+.notebook-output-text { margin: 0; padding: .3rem 1rem; background: #fff; }
+.notebook-output-text pre,
+.notebook-output-text code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #000;
+  background: #fff;
+  font: .75rem/1.4 "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.notebook-output-text pre { overflow-x: auto; }
+.notebook-output-text.is-scrollable pre { max-height: 24rem; overflow: auto; }
+.notebook-output-html { max-width: 100%; overflow-x: auto; }
+.notebook-output-html > div { max-width: 100%; }
+.notebook-output-table table { margin: .3rem 1rem; font-size: .8rem; }
+.notebook-output-table { max-height: 32rem; overflow: auto; }
+.tutorial-page .markdown .notebook-output img.notebook-figure {
+  display: block;
+  width: 80%;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+}
+@media (max-width: 850px) {
+  .tutorial-page .code-cell.notebook-input,
+  .notebook-output { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .notebook-output-text { padding-left: .75rem; padding-right: .75rem; }
+  .tutorial-page .markdown .notebook-output img.notebook-figure { width: 100%; }
+}
+
+.tutorial-page .markdown .notebook-output img.notebook-figure.combined-result { width: 100%; }

@@ -1,0 +1,7 @@
+{
+  "source": "../../runs/example/source_qc.h5ad",
+  "output_path": "../../runs/example/source_roi.h5ad",
+  "tissue_key": "REPLACE_ANNOTATION_COLUMN",
+  "tissue_label": "REPLACE_TISSUE_LABEL",
+  "margin": 350.0
+}

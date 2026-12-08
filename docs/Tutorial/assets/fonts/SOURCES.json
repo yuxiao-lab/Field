@@ -1,0 +1,92 @@
+[
+  {
+    "file": "lato-normal.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-normal.woff2",
+    "bytes": 182708,
+    "sha256": "983b0caf336e8542214fc17019a4fc5e0360864b92806ca14d55c1fc1c2c5a0f"
+  },
+  {
+    "file": "lato-normal.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-normal.woff",
+    "bytes": 309192,
+    "sha256": "5b9025dda4d7688e3311b0c17eddc501133b807def33effaef6593843cf5416e"
+  },
+  {
+    "file": "lato-bold.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-bold.woff2",
+    "bytes": 184912,
+    "sha256": "ae88fc0d7a961832f809527d30bd3983a6866d42f66a56ade23f543681594db6"
+  },
+  {
+    "file": "lato-bold.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-bold.woff",
+    "bytes": 309728,
+    "sha256": "0e56b17d142eb366c8007031d14e34da48c70b4a9d9a0ca492e696a7bae45e1e"
+  },
+  {
+    "file": "lato-bold-italic.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-bold-italic.woff2",
+    "bytes": 193308,
+    "sha256": "c0916a33340d063f7b05679e08031e729d1888444706f04804705da5966d895d"
+  },
+  {
+    "file": "lato-bold-italic.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-bold-italic.woff",
+    "bytes": 323344,
+    "sha256": "980c8592e5488df256192c999e92db8fd302db8cd8909b7fa266a684e37e45f8"
+  },
+  {
+    "file": "lato-normal-italic.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-normal-italic.woff2",
+    "bytes": 195704,
+    "sha256": "4465765f2f6eddcdad34ffd7cab559e56bc0e75e45e192f85e9562b0771481dc"
+  },
+  {
+    "file": "lato-normal-italic.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/lato-normal-italic.woff",
+    "bytes": 328412,
+    "sha256": "26318a1467a5e5caf10b04cfa942d079632560cd7a29cec565fd1dc9f7ec5081"
+  },
+  {
+    "file": "Roboto-Slab-Regular.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/Roboto-Slab-Regular.woff2",
+    "bytes": 66444,
+    "sha256": "874e42222856d7af03b3f438d21d923a4280d47fe67c48510e2174a1579795ef"
+  },
+  {
+    "file": "Roboto-Slab-Regular.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/Roboto-Slab-Regular.woff",
+    "bytes": 86288,
+    "sha256": "9f32630e2c0c5135bf1e86e36cb65b3932e4410644235bc2bd995e9c7f6ff117"
+  },
+  {
+    "file": "Roboto-Slab-Bold.woff2",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/Roboto-Slab-Bold.woff2",
+    "bytes": 67312,
+    "sha256": "1a0c024dd1a267c52d5575469ffe8570d1e84164de7d393cf3414bafd17d7a0c"
+  },
+  {
+    "file": "Roboto-Slab-Bold.woff",
+    "url": "https://spatialz-tutorial.readthedocs.io/en/latest/_static/css/fonts/Roboto-Slab-Bold.woff",
+    "bytes": 87624,
+    "sha256": "9fec87cadbe2413b255f1ec577573a83f1ca2e1c37aa023dbebcd3a7b864636a"
+  },
+  {
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/readthedocs/sphinx_rtd_theme/master/LICENSE",
+    "bytes": 1119,
+    "sha256": "4864896421b8a49112eefa899a6b4366329bd6fe669f38efefb29f81487cef1e"
+  },
+  {
+    "file": "OFL-License.txt",
+    "url": "https://raw.githubusercontent.com/readthedocs/sphinx_rtd_theme/master/OFL-License.txt",
+    "bytes": 4438,
+    "sha256": "b7bb528365934a3baeab162576d8f56c239bea5ac7cf200756d716049c6caa63"
+  },
+  {
+    "file": "Apache-License-2.0.txt",
+    "url": "https://raw.githubusercontent.com/readthedocs/sphinx_rtd_theme/master/Apache-License-2.0.txt",
+    "bytes": 11379,
+    "sha256": "b02b0053cf3723c514ec39101433d1e77fb1bcd2741e3bf8fe36891f7cbd0eab"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "input_npz": "../../resources/REPLACE_TRANSPORT_INPUT.npz",
+  "output_path": "../../runs/example/transport.npz",
+  "unit_id": "REPLACE_UNIT_ID",
+  "unit_level": "single",
+  "cluster_id": "REPLACE_CLUSTER_ID",
+  "split": "train",
+  "config": {
+    "n_pairs": 32768,
+    "seed_base": 42
+  }
+}

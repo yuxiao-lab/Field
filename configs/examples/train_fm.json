@@ -1,0 +1,16 @@
+{
+  "manifest_dir": "../../runs/example/flow_manifest",
+  "output_dir": "../../runs/example/fm",
+  "config": {
+    "epochs": 50,
+    "device": "cuda"
+  },
+  "stage_order": [
+    "REPLACE_EARLIER_STAGE",
+    "REPLACE_LATER_STAGE"
+  ],
+  "stage_time_map": {
+    "REPLACE_EARLIER_STAGE": 0.0,
+    "REPLACE_LATER_STAGE": 1.0
+  }
+}

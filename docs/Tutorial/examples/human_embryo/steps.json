@@ -1,0 +1,62 @@
+{
+  "title": "Modelling human embryo development",
+  "description": "Prepare data, train a model and visualize predictions.",
+  "steps": [
+    {
+      "id": "inputs",
+      "title": "Data split and training units",
+      "caption": "42 training / 9 validation / 12 test pairs; 2,964 training and 504 validation units.",
+      "png": "summary/figures/01_split_and_valid_units.png",
+      "svg": "summary/figures/01_split_and_valid_units.svg"
+    },
+    {
+      "id": "units",
+      "title": "ICPC and training units",
+      "caption": "Matched clusters share colours; single, grid4 and whole units are shown.",
+      "png": "process/figures/02_training_units.png",
+      "svg": "process/figures/02_training_units.svg"
+    },
+    {
+      "id": "encoding",
+      "title": "Encoding and U-FGW",
+      "caption": "PCA of 512-dimensional embeddings and 24 sampled OT correspondences. Point size represents transport mass; links are not measured lineages.",
+      "png": "process/figures/03_encoding_transport.png",
+      "svg": "process/figures/03_encoding_transport.svg"
+    },
+    {
+      "id": "training",
+      "title": "Three-stage training",
+      "caption": "Training curves and selected checkpoints.",
+      "png": "summary/figures/02_training_and_checkpoints.png",
+      "svg": "summary/figures/02_training_and_checkpoints.svg"
+    },
+    {
+      "id": "prediction",
+      "title": "Spatial prediction",
+      "caption": "Highest-scoring test pair, selected post hoc; all cells shown in separate views without additional registration.",
+      "png": "prediction/figures/04_prediction.png",
+      "svg": "prediction/figures/04_prediction.svg"
+    },
+    {
+      "id": "markers",
+      "title": "Heart and liver marker expression",
+      "caption": "MYL4 and ITIH2: log1p(CP10K), shared colour scale per gene, clipped at the 99th percentile.",
+      "png": "prediction/figures/05_markers.png",
+      "svg": "prediction/figures/05_markers.svg"
+    },
+    {
+      "id": "scores",
+      "title": "Evaluation across 12 test pairs",
+      "caption": "Nine metrics and the overall score for each pair.",
+      "png": "summary/figures/03_test12_nine_metrics_and_overall.png",
+      "svg": "summary/figures/03_test12_nine_metrics_and_overall.svg"
+    },
+    {
+      "id": "benchmark",
+      "title": "Benchmark comparison",
+      "caption": "Field uses one source slice; the four comparison methods use two. Scores are shown for shared pairs in each task.",
+      "png": "benchmark/figures/Common_test_five_methods_nine_metrics.png",
+      "svg": "benchmark/figures/Common_test_five_methods_nine_metrics.svg"
+    }
+  ]
+}

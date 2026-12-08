@@ -1,0 +1,9 @@
+{
+  "sample_files": {
+    "REPLACE_SOURCE": "../../runs/example/source_qc.h5ad",
+    "REPLACE_TARGET": "../../runs/example/target_qc.h5ad"
+  },
+  "output_dir": "../../runs/example/icpc",
+  "resolution": 0.2,
+  "seed": 42
+}

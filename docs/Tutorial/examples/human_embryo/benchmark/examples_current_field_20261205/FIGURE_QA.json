@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "model": "original_scratch_inner42",
+  "epochs": {
+    "fm": 50,
+    "decoder": 97,
+    "endpoint": 50
+  },
+  "geometry_pair": "CS14-15_E2S5__CS18_E1S6",
+  "expression_pair": "CS12-13_E2S6__CS17_E1S5",
+  "all_points": true,
+  "geometry_counts": {
+    "Observed T2": 108689,
+    "stVCR": 85198,
+    "STODE": 147857,
+    "Moscot": 147857,
+    "Spateo": 21127,
+    "Field": 109992
+  },
+  "expression_counts": {
+    "Observed T2": 62655,
+    "stVCR": 61636,
+    "STODE": 108689,
+    "Moscot": 108689,
+    "Spateo": 14843,
+    "Field": 81789
+  },
+  "geometry_metric": "Current frozen-evaluator raw d2_shape W1, reused without recomputation; chords are illustrative only.",
+  "expression_metric": "Full-point expression Wasserstein-1; S_spatial uses the original shared 64x64 expression-mass grid, sigma=1.",
+  "coordinate_policy": "Source-frame recovery for benchmark tools; per-cloud centroid translation only. No target-fitted scale/rotation.",
+  "count_denominator": "Full post-QC observed target (108689), matching original plate; official CNS uses pre-QC 108726.",
+  "missing_gene": "STODE ITIH2 absent in export; displayed and scored as zero by user convention, not a true zero prediction.",
+  "editable_numeric_labels": true,
+  "text_outside_canvas": false,
+  "figures": [
+    "Human_embryo_current_Field_benchmark_examples_combined",
+    "Human_embryo_CS18_cell_number_outline",
+    "Human_embryo_CS18_spatial_structure_chords",
+    "Human_embryo_MYL4_expression",
+    "Human_embryo_ITIH2_expression"
+  ],
+  "original_figures_preserved": true,
+  "combined_mm": [
+    240,
+    86
+  ],
+  "svg_metric_text_continuous": true,
+  "visual_review": "PASS",
+  "data_validation": "PASS"
+}

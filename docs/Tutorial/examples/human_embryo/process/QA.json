@@ -1,0 +1,22 @@
+{
+  "core_conclusion": "The current Field pipeline retains the verified training split and cell membership through unit construction, frozen encoding and OT sampling.",
+  "backend": "Python / matplotlib",
+  "archetype": "image plate + quantitative projection",
+  "scientific_limits": [
+    "One illustrative train pair, not model performance.",
+    "PCA is a two-dimensional display of frozen 512-dimensional embeddings.",
+    "24 deterministic cached OT draws are displayed; no full coupling-matrix claim.",
+    "OT coordinates are centered/scaled separately for display."
+  ],
+  "checks": {
+    "03_encoding_transport.svg": {
+      "editable_text_nodes": 22,
+      "file_size": 232936
+    },
+    "02_training_units.svg": {
+      "editable_text_nodes": 18,
+      "file_size": 1013165
+    }
+  },
+  "visual_review": "PNG reviewed for overlap, counts and clear labels; passed."
+}

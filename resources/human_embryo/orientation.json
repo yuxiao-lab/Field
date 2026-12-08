@@ -1,0 +1,1010 @@
+{
+  "CS12-13_E2S1": {
+    "origin": [
+      7668.5327072005275,
+      10744.08469270061
+    ],
+    "row_transform": [
+      [
+        -0.16430054936268554,
+        0.986410325107721
+      ],
+      [
+        0.986410325107721,
+        0.16430054936268554
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S2": {
+    "origin": [
+      14418.708981389913,
+      12876.045131709072
+    ],
+    "row_transform": [
+      [
+        0.9952715984564926,
+        -0.09713107281327686
+      ],
+      [
+        0.09713107281327686,
+        0.9952715984564926
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S3": {
+    "origin": [
+      13009.632646903523,
+      15987.233159840085
+    ],
+    "row_transform": [
+      [
+        0.9944039559972577,
+        -0.10564455640024197
+      ],
+      [
+        0.10564455640024197,
+        0.9944039559972577
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S4": {
+    "origin": [
+      12759.486980178779,
+      14442.91877186164
+    ],
+    "row_transform": [
+      [
+        -0.48876874748017796,
+        -0.8724133833720445
+      ],
+      [
+        0.8724133833720445,
+        -0.48876874748017796
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S5": {
+    "origin": [
+      7469.437783106848,
+      10795.55910826894
+    ],
+    "row_transform": [
+      [
+        -0.908908945495023,
+        0.4169946388134088
+      ],
+      [
+        -0.4169946388134088,
+        -0.908908945495023
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S6": {
+    "origin": [
+      7488.772485346628,
+      12751.620292393722
+    ],
+    "row_transform": [
+      [
+        -0.20998115194013328,
+        0.9777054340801705
+      ],
+      [
+        -0.9777054340801705,
+        -0.20998115194013328
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S7": {
+    "origin": [
+      10628.173487451839,
+      9761.64219514735
+    ],
+    "row_transform": [
+      [
+        -0.9986712231569714,
+        -0.051534338437186744
+      ],
+      [
+        0.051534338437186744,
+        -0.9986712231569714
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS12-13_E2S8": {
+    "origin": [
+      7534.690096564114,
+      8516.696609027622
+    ],
+    "row_transform": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": true
+  },
+  "CS14-15_E2S1": {
+    "origin": [
+      10737.449908925319,
+      16315.564663023679
+    ],
+    "row_transform": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": true
+  },
+  "CS14-15_E2S10": {
+    "origin": [
+      12560.26212673963,
+      13551.290366166735
+    ],
+    "row_transform": [
+      [
+        -0.9975431412954724,
+        -0.07005484461735101
+      ],
+      [
+        -0.07005484461735101,
+        0.9975431412954724
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S2": {
+    "origin": [
+      9154.920706332246,
+      15822.598695309864
+    ],
+    "row_transform": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": true
+  },
+  "CS14-15_E2S3": {
+    "origin": [
+      13794.994949494949,
+      13545.401515151516
+    ],
+    "row_transform": [
+      [
+        -0.9757641694851819,
+        -0.21882478275756018
+      ],
+      [
+        0.21882478275756018,
+        -0.9757641694851819
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S4": {
+    "origin": [
+      9308.997155049787,
+      13339.547771455665
+    ],
+    "row_transform": [
+      [
+        -0.6993674088277347,
+        0.7147623573395427
+      ],
+      [
+        -0.7147623573395427,
+        -0.6993674088277347
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S5": {
+    "origin": [
+      12725.069809266884,
+      10981.847224194235
+    ],
+    "row_transform": [
+      [
+        -0.8299074682036709,
+        -0.5579010613180199
+      ],
+      [
+        -0.5579010613180199,
+        0.8299074682036709
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S6": {
+    "origin": [
+      12777.560777133556,
+      10620.498931949955
+    ],
+    "row_transform": [
+      [
+        -0.7657377314716283,
+        -0.6431529573909184
+      ],
+      [
+        0.6431529573909184,
+        -0.7657377314716283
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S7": {
+    "origin": [
+      15896.55098081483,
+      13643.440396637207
+    ],
+    "row_transform": [
+      [
+        0.7436118551923678,
+        0.6686115530091931
+      ],
+      [
+        -0.6686115530091931,
+        0.7436118551923678
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S8": {
+    "origin": [
+      11989.842448113923,
+      10740.466090996313
+    ],
+    "row_transform": [
+      [
+        0.6273080821891039,
+        -0.7787711923410036
+      ],
+      [
+        0.7787711923410036,
+        0.6273080821891039
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS14-15_E2S9": {
+    "origin": [
+      18268.99505240198,
+      9778.914188434324
+    ],
+    "row_transform": [
+      [
+        0.9205310662888412,
+        0.3906693691564889
+      ],
+      [
+        -0.3906693691564889,
+        0.9205310662888412
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S1": {
+    "origin": [
+      10562.64961487503,
+      16288.75277896297
+    ],
+    "row_transform": [
+      [
+        -0.6252121791607446,
+        0.7804548231826575
+      ],
+      [
+        -0.7804548231826575,
+        -0.6252121791607446
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S10": {
+    "origin": [
+      15762.179003262747,
+      14940.058217644424
+    ],
+    "row_transform": [
+      [
+        -0.07706638312724982,
+        -0.9970259638503322
+      ],
+      [
+        0.9970259638503322,
+        -0.07706638312724982
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S2": {
+    "origin": [
+      14504.103209565765,
+      17272.97776379274
+    ],
+    "row_transform": [
+      [
+        0.07951907668990729,
+        -0.9968333443672441
+      ],
+      [
+        0.9968333443672441,
+        0.07951907668990729
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S3": {
+    "origin": [
+      14173.801703395333,
+      16925.999694458234
+    ],
+    "row_transform": [
+      [
+        -0.4960962386013352,
+        0.8682675405919578
+      ],
+      [
+        -0.8682675405919578,
+        -0.4960962386013352
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S4": {
+    "origin": [
+      13668.217693485687,
+      15017.779311041179
+    ],
+    "row_transform": [
+      [
+        0.8048863364175938,
+        -0.5934290062410702
+      ],
+      [
+        0.5934290062410702,
+        0.8048863364175938
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S5": {
+    "origin": [
+      15771.19304125768,
+      13868.287447131115
+    ],
+    "row_transform": [
+      [
+        -0.9970335525136118,
+        -0.07696814381344326
+      ],
+      [
+        0.07696814381344326,
+        -0.9970335525136118
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S6": {
+    "origin": [
+      16574.938254055687,
+      13889.25354039695
+    ],
+    "row_transform": [
+      [
+        -0.3073906906157704,
+        0.9515833979860934
+      ],
+      [
+        -0.9515833979860934,
+        -0.3073906906157704
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S7": {
+    "origin": [
+      16684.021973320294,
+      16370.924315816817
+    ],
+    "row_transform": [
+      [
+        -0.6192062050107333,
+        0.7852284226110295
+      ],
+      [
+        -0.7852284226110295,
+        -0.6192062050107333
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S8": {
+    "origin": [
+      17524.864085543508,
+      18066.93298891659
+    ],
+    "row_transform": [
+      [
+        0.9990941705755787,
+        0.042553946020274146
+      ],
+      [
+        -0.042553946020274146,
+        0.9990941705755787
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS17_E1S9": {
+    "origin": [
+      15965.041077933756,
+      17638.181901321506
+    ],
+    "row_transform": [
+      [
+        -0.9841807516606851,
+        -0.17716728834807227
+      ],
+      [
+        0.17716728834807227,
+        -0.9841807516606851
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S1": {
+    "origin": [
+      21888.586506622516,
+      34017.37246481788
+    ],
+    "row_transform": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": false,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S2": {
+    "origin": [
+      14946.19848276474,
+      34594.30060778138
+    ],
+    "row_transform": [
+      [
+        0.49654199442532376,
+        -0.8680127002366508
+      ],
+      [
+        -0.8680127002366508,
+        -0.49654199442532376
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S3": {
+    "origin": [
+      16630.81034495793,
+      28253.09464230365
+    ],
+    "row_transform": [
+      [
+        0.4584885698972931,
+        -0.8887003045310241
+      ],
+      [
+        -0.8887003045310241,
+        -0.4584885698972931
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S4": {
+    "origin": [
+      21475.379829495116,
+      28830.893673993083
+    ],
+    "row_transform": [
+      [
+        0.18783814150945558,
+        -0.9821999962300314
+      ],
+      [
+        -0.9821999962300314,
+        -0.18783814150945558
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S5": {
+    "origin": [
+      25829.218344657194,
+      38251.35361334157
+    ],
+    "row_transform": [
+      [
+        -0.7331675837951503,
+        0.6800480086523165
+      ],
+      [
+        0.6800480086523165,
+        0.7331675837951503
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS18_E1S6": {
+    "origin": [
+      20527.82958997848,
+      17632.86104519618
+    ],
+    "row_transform": [
+      [
+        0.2428317782565848,
+        -0.9700684138083998
+      ],
+      [
+        -0.9700684138083998,
+        -0.2428317782565848
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E1S1": {
+    "origin": [
+      21545.75220640449,
+      25941.806039292598
+    ],
+    "row_transform": [
+      [
+        -0.7471203646163496,
+        -0.6646887698581441
+      ],
+      [
+        -0.6646887698581441,
+        0.7471203646163496
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E1S2": {
+    "origin": [
+      21124.607055984496,
+      26890.24362849863
+    ],
+    "row_transform": [
+      [
+        -0.8904695062483042,
+        -0.45504291934047425
+      ],
+      [
+        -0.45504291934047425,
+        0.8904695062483042
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E1S3": {
+    "origin": [
+      20070.657342744395,
+      21548.561265264965
+    ],
+    "row_transform": [
+      [
+        -0.3967233701096426,
+        0.9179382155727299
+      ],
+      [
+        0.9179382155727299,
+        0.3967233701096426
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E2S1": {
+    "origin": [
+      20624.929020809806,
+      25061.428859493466
+    ],
+    "row_transform": [
+      [
+        -0.5008119740058411,
+        0.8655561025678074
+      ],
+      [
+        0.8655561025678074,
+        0.5008119740058411
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E2S2": {
+    "origin": [
+      23931.05196885985,
+      24015.95044857799
+    ],
+    "row_transform": [
+      [
+        -0.5378290782861346,
+        0.8430539025174411
+      ],
+      [
+        0.8430539025174411,
+        0.5378290782861346
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E2S3": {
+    "origin": [
+      20795.16303067606,
+      24442.515254443355
+    ],
+    "row_transform": [
+      [
+        -0.5195399446188174,
+        0.854446163280915
+      ],
+      [
+        0.854446163280915,
+        0.5195399446188174
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS19_E2S4": {
+    "origin": [
+      26402.59632697155,
+      18678.983568030628
+    ],
+    "row_transform": [
+      [
+        0.6424426671465121,
+        -0.7663337519838702
+      ],
+      [
+        -0.7663337519838702,
+        -0.6424426671465121
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E1S4": {
+    "origin": [
+      21323.525507301347,
+      27212.563807762817
+    ],
+    "row_transform": [
+      [
+        0.8598765202043557,
+        -0.5105020763926903
+      ],
+      [
+        -0.5105020763926903,
+        -0.8598765202043557
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E1S5": {
+    "origin": [
+      16465.79221971784,
+      25732.155514574748
+    ],
+    "row_transform": [
+      [
+        -0.9608227255251319,
+        0.2771636522245603
+      ],
+      [
+        0.2771636522245603,
+        0.9608227255251319
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E1S6": {
+    "origin": [
+      29179.31340222767,
+      22722.290803811975
+    ],
+    "row_transform": [
+      [
+        -0.3857175089099189,
+        -0.922616932058114
+      ],
+      [
+        -0.922616932058114,
+        0.3857175089099189
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E1S7": {
+    "origin": [
+      32499.13774305608,
+      16974.816721055086
+    ],
+    "row_transform": [
+      [
+        0.1476571620336297,
+        0.9890386051616865
+      ],
+      [
+        0.9890386051616865,
+        -0.1476571620336297
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E2S2": {
+    "origin": [
+      34520.01236674658,
+      22967.367506546085
+    ],
+    "row_transform": [
+      [
+        0.3581529840698643,
+        0.9336629156188284
+      ],
+      [
+        0.9336629156188284,
+        -0.3581529840698643
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E2S3": {
+    "origin": [
+      31774.178989520202,
+      21342.712758727648
+    ],
+    "row_transform": [
+      [
+        -0.3257309346873738,
+        -0.9454625101968295
+      ],
+      [
+        -0.9454625101968295,
+        0.3257309346873738
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  },
+  "CS20_E2S4": {
+    "origin": [
+      35647.347353106015,
+      20411.371455930876
+    ],
+    "row_transform": [
+      [
+        0.49435501220877487,
+        0.8692601002600212
+      ],
+      [
+        0.8692601002600212,
+        -0.49435501220877487
+      ]
+    ],
+    "formula": "(native-origin) @ row_transform",
+    "inverse_formula": "final @ row_transform.T + origin",
+    "mirror_x": true,
+    "extra_rotation_deg": 0,
+    "user_vertical_flip": false
+  }
+}

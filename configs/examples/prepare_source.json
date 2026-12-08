@@ -1,0 +1,15 @@
+{
+  "source_h5ad": "../../data/REPLACE_TEST_SOURCE.h5ad",
+  "output_dir": "../../runs/example/test_source",
+  "min_genes": 60,
+  "min_cells": 60,
+  "roi": null,
+  "encoder": {
+    "model_dir": "../../resources/nicheformer",
+    "ortholog_table": "../../resources/mouse_human_orthologs.tsv",
+    "species": "mouse",
+    "count_layer": "count",
+    "device": "cuda",
+    "precision": "bfloat16"
+  }
+}

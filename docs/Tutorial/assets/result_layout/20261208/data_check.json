@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "model_rerun": false,
+  "scores": [
+    {
+      "pair_id": "CS14-15_E2S10__CS17_E1S6",
+      "scores": {
+        "Overall": 70.4924752230727,
+        "DES": 0.9230769230769232,
+        "DCS": 0.8735892003494622,
+        "MMDS": 0.5068792695901527,
+        "CSS": 0.6575203742457904,
+        "SDDS": 0.6576438327823367,
+        "ODS": 0.6636023884946082,
+        "TSRS": 0.8001115140621218,
+        "NFS": 0.5308890365458218,
+        "CNS": 0.7179674915800264
+      },
+      "plotted_values": [
+        0.704924752230727,
+        0.9230769230769232,
+        0.8735892003494622,
+        0.5068792695901527,
+        0.6575203742457904,
+        0.6576438327823367,
+        0.6636023884946082,
+        0.8001115140621218,
+        0.5308890365458218,
+        0.7179674915800264
+      ]
+    },
+    {
+      "pair_id": "CS14-15_E2S3__CS17_E1S3",
+      "scores": {
+        "Overall": 76.92006614935643,
+        "DES": 0.9291825960313128,
+        "DCS": 0.9352319287420768,
+        "MMDS": 0.6790416214438616,
+        "CSS": 0.556538150304208,
+        "SDDS": 0.721983799898292,
+        "ODS": 0.6830858295688785,
+        "TSRS": 0.7377747293146529,
+        "NFS": 0.7602722257651187,
+        "CNS": 0.8444478669336208
+      },
+      "plotted_values": [
+        0.7692006614935643,
+        0.9291825960313128,
+        0.9352319287420768,
+        0.6790416214438616,
+        0.556538150304208,
+        0.721983799898292,
+        0.6830858295688785,
+        0.7377747293146529,
+        0.7602722257651187,
+        0.8444478669336208
+      ]
+    }
+  ],
+  "marker_components": [
+    {
+      "path": "assets/figure_updates/20261208/liver/CS14-15_E2S10__CS17_E1S6/markers.svg",
+      "sha256": "fc1722287d85c8da6949c19f58f92c9c0eb9afe82e7b1a2f7dc6c6aa2874c002",
+      "x": 0,
+      "y": 44,
+      "original_viewbox": [
+        712.353351,
+        656.39952
+      ],
+      "coordinates_raster_and_colourbars_unchanged": true
+    },
+    {
+      "path": "assets/figure_updates/20261208/liver/CS14-15_E2S3__CS17_E1S3/markers.svg",
+      "sha256": "f4eca89dad094975adf4d5fd550fb50c55b63842182ab812c7c319916474cada",
+      "x": 742.353351,
+      "y": 44,
+      "original_viewbox": [
+        694.609371,
+        656.39952
+      ],
+      "coordinates_raster_and_colourbars_unchanged": true
+    }
+  ],
+  "cell_coordinates_counts_expression_colourbars_unchanged": true,
+  "score_csv_sha256": "090b720bfec0e5d2291a58153f1073f64983dc4612a34385334b9d26cee33a5b",
+  "artifacts": {
+    "test_scores_combined.svg": "a47ce5dedc8d84b1c6c362733f11785ae0da973799604e83e47aca96de68e3c7",
+    "test_scores_combined.png": "babb7da2da765b95688ce8d3aa81802848aef42312a90287abe7906650800499",
+    "test_markers_combined.svg": "03acf7c71552699f3b74f126827f08aac0f409f97e045e5818d85eb5926b5623",
+    "test_scores.csv": "090b720bfec0e5d2291a58153f1073f64983dc4612a34385334b9d26cee33a5b"
+  }
+}

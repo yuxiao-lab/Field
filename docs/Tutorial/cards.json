@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Predicting mouse embryo development from a single spatial snapshot",
+    "label": "Mouse embryo · E11.5–E12.5",
+    "page": "TUTORIAL.html",
+    "notebook": "Field_tutorial.ipynb",
+    "image": "examples/mouse_prediction/published_figures/11_tissue_dynamics.svg",
+    "description": "Single-slice prediction, tissue dynamics, cell trajectories and gene expression."
+  },
+  {
+    "title": "Modelling liver development: a complete workflow",
+    "label": "Liver quickstart",
+    "page": "LIVER_QUICKSTART.html",
+    "notebook": "Liver_quickstart.ipynb",
+    "image": "examples/liver_quickstart/published_figures/test/CS14-15_E2S10__CS17_E1S6/markers.svg",
+    "description": "From raw sections to preprocessing, training and prediction."
+  },
+  {
+    "title": "Preprocessing and augmentation",
+    "label": "Human embryo · 1",
+    "page": "HUMAN_EMBRYO_PREPROCESSING.html",
+    "notebook": "Human_embryo_preprocessing.ipynb",
+    "image": "examples/human_embryo/process/figures/02_training_units.png",
+    "description": "Data splits, ICPC and training units."
+  },
+  {
+    "title": "Encoding",
+    "label": "Human embryo · 2",
+    "page": "HUMAN_EMBRYO_ENCODING.html",
+    "notebook": "Human_embryo_encoding.ipynb",
+    "image": "examples/human_embryo/process/figures/03_frozen_encoding.svg",
+    "description": "Molecular embeddings and cell indices."
+  },
+  {
+    "title": "U-FGW transport",
+    "label": "Human embryo · 3",
+    "page": "HUMAN_EMBRYO_TRANSPORT.html",
+    "notebook": "Human_embryo_transport.ipynb",
+    "image": "examples/human_embryo/process/figures/04_ufgw_transport.svg",
+    "description": "Correspondences based on expression, spatial position and geometry."
+  },
+  {
+    "title": "Model training",
+    "label": "Human embryo · 4",
+    "page": "HUMAN_EMBRYO_TRAINING.html",
+    "notebook": "Human_embryo_training.ipynb",
+    "image": "examples/human_embryo/summary/figures/02_training_and_checkpoints.png",
+    "description": "Flow matching and endpoint expression fine-tuning."
+  },
+  {
+    "title": "Independent prediction",
+    "label": "Human embryo · 5",
+    "page": "HUMAN_EMBRYO_PREDICTION.html",
+    "notebook": "Human_embryo_prediction.ipynb",
+    "image": "examples/human_embryo/prediction/figures/04_prediction.png",
+    "description": "Single-slice input, integration and cell resampling."
+  },
+  {
+    "title": "Evaluation",
+    "label": "Human embryo · 6",
+    "page": "HUMAN_EMBRYO_EVALUATION.html",
+    "notebook": "Human_embryo_evaluation.ipynb",
+    "image": "examples/human_embryo/benchmark/figures/Common_test_five_methods_nine_metrics.png",
+    "description": "Nine metrics and the overall score."
+  }
+]

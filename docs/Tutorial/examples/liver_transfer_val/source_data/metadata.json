@@ -1,0 +1,158 @@
+{
+  "example": "CS14-15 to CS17 liver and context; mouse pretrained transfer; internal validation",
+  "evidence": "Saved completed experiment outputs; visualization extraction only, not a new fit or prediction.",
+  "train_pairs": 6,
+  "validation_pairs": 2,
+  "test_pairs": 2,
+  "train_units": 59,
+  "validation_units": 16,
+  "selected_epochs": {
+    "fm": 50,
+    "decoder": 25,
+    "endpoint_finetuning": 50
+  },
+  "epoch_selection": {
+    "fm": "minimum pair-balanced internal-validation gene displacement MSE (val_gene)",
+    "decoder": "minimum internal-validation cellwise Huber loss (val_cell)",
+    "endpoint_finetuning": "fixed 50; validation monitoring only"
+  },
+  "representative_train_pair": "CS14-15_E2S8__CS17_E1S8",
+  "independent_test_pairs": [
+    "CS14-15_E2S10__CS17_E1S6",
+    "CS14-15_E2S3__CS17_E1S3"
+  ],
+  "gene_panel_size": 41902,
+  "marker_genes": [
+    "ALB",
+    "AFP"
+  ],
+  "pca_explained_variance_ratio": [
+    0.1408587396144867,
+    0.059979554265737534
+  ],
+  "transport": {
+    "unit_id": "CS14-15_E2S8__CS17_E1S8::single::iter00_c2",
+    "sampled_edges": 32768,
+    "shown_edges": 40,
+    "selection": "40 most frequent unique pairs from saved transport draws",
+    "transport_mass": 0.9701097831096067
+  },
+  "unit_population": "Frozen saved label1-only memberships, grids 2 to 6, deduplicated. Current Field defaults retain label2 in composite/whole units; rebuilding them defines a new experiment.",
+  "spatial_qc": "Main-component liver ROI selection is shown. No separate post-ICPC spatial-component cleanup output is asserted for this saved run.",
+  "test_preparation": "Independent single-section main-liver ROI350, then one cell>=60/gene>=60 pass, then log1p(CP10K). No paired ICPC mask.",
+  "coordinates": "Original approved whole-section coordinates; never centered or scaled separately for ROI display.",
+  "notes": [
+    "All available spatial points are shown.",
+    "PCA is a display-only projection of frozen encoder outputs.",
+    "Transport lines are sampled correspondences, not lineage tracking.",
+    "Markers use identical observed/predicted scale per gene across both tests."
+  ],
+  "source_files": [
+    {
+      "role": "T1_whole_approved_orientation",
+      "basename": "CS14-15_E2S8_oriented.h5ad",
+      "bytes": 592480341
+    },
+    {
+      "role": "T1_main_component_roi350",
+      "basename": "CS14-15_E2S8.liver_context.h5ad",
+      "bytes": 10390700
+    },
+    {
+      "role": "T1_icpc_labels",
+      "basename": "CS14-15_E2S8.final_with_iterative_annotation.label1_label2.h5ad",
+      "bytes": 29355194
+    },
+    {
+      "role": "T2_whole_approved_orientation",
+      "basename": "CS17_E1S8_oriented.h5ad",
+      "bytes": 1464636842
+    },
+    {
+      "role": "T2_main_component_roi350",
+      "basename": "CS17_E1S8.liver_context.h5ad",
+      "bytes": 29720538
+    },
+    {
+      "role": "T2_icpc_labels",
+      "basename": "CS17_E1S8.final_with_iterative_annotation.label1_label2.h5ad",
+      "bytes": 91141731
+    },
+    {
+      "role": "unit_membership_single",
+      "basename": "unit_00004.npz",
+      "bytes": 6196
+    },
+    {
+      "role": "unit_membership_grid4",
+      "basename": "unit_00006.npz",
+      "bytes": 4393
+    },
+    {
+      "role": "unit_membership_whole",
+      "basename": "unit_00000.npz",
+      "bytes": 36452
+    },
+    {
+      "role": "T1_actual_nicheformer_cache",
+      "basename": "CS14-15_E2S8.npz",
+      "bytes": 2821868
+    },
+    {
+      "role": "T2_actual_nicheformer_cache",
+      "basename": "CS17_E1S8.npz",
+      "bytes": 9032094
+    },
+    {
+      "role": "actual_sampled_transport",
+      "basename": "68f7c9d81eded4138b25feb7.npz",
+      "bytes": 98834
+    },
+    {
+      "role": "fm_history",
+      "basename": "final_metrics.csv",
+      "bytes": 58658
+    },
+    {
+      "role": "decoder_history",
+      "basename": "decoder_train_log.csv",
+      "bytes": 28885
+    },
+    {
+      "role": "endpoint_history",
+      "basename": "loss_history.csv",
+      "bytes": 38231
+    },
+    {
+      "role": "test0_source_log1p_CP10K",
+      "basename": "CS14-15_E2S10.qc.h5ad",
+      "bytes": 8337003
+    },
+    {
+      "role": "test0_observed_log1p_CP10K",
+      "basename": "CS17_E1S6.qc.h5ad",
+      "bytes": 38828902
+    },
+    {
+      "role": "test0_predicted_log1p_CP10K",
+      "basename": "prediction.h5ad",
+      "bytes": 817420443
+    },
+    {
+      "role": "test1_source_log1p_CP10K",
+      "basename": "CS14-15_E2S3.qc.h5ad",
+      "bytes": 9392132
+    },
+    {
+      "role": "test1_observed_log1p_CP10K",
+      "basename": "CS17_E1S3.qc.h5ad",
+      "bytes": 41649970
+    },
+    {
+      "role": "test1_predicted_log1p_CP10K",
+      "basename": "prediction.h5ad",
+      "bytes": 649847727
+    }
+  ],
+  "fm_validation_nonwhole_units": 14
+}

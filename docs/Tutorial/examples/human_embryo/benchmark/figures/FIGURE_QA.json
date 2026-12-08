@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "source_sha256": "9998bc003e54779d5c6e5185a10669829dc1aa90cc4ceca68764a462a03f309d",
+  "model": "original_scratch_inner42",
+  "methods": [
+    "stvcr",
+    "stode",
+    "moscot",
+    "spateo",
+    "field"
+  ],
+  "pair_mappings": {
+    "extrapolation": 9,
+    "interpolation": 8
+  },
+  "shared_test_pairs": 12,
+  "plotted_score_records": 850,
+  "score_policy": "Native Overall is 0\u2013100; only display divides it by 100. Other scores unchanged.",
+  "center": "Box median; diamond arithmetic mean",
+  "spread": "IQR; whiskers 1.5 IQR",
+  "individual_points": "Every matched pair score shown, including outliers.",
+  "editable_svg_text": true,
+  "text_outside_canvas": false,
+  "limitations": [
+    "Field uses one observed input; comparator methods use two.",
+    "Five Field pairs occur in both task panels; these are not new forecasts.",
+    "Extrapolation mappings 3 and 4 share a benchmark prediction but use distinct source/reference pairs.",
+    "Some pairs share sections; no independence, significance or equivalence claim."
+  ],
+  "files": {
+    "extrapolation": {
+      "svg": "Extrapolation_nine_metrics_combined_boxplots.svg",
+      "png": "Extrapolation_nine_metrics_combined_boxplots.png",
+      "pdf": "Extrapolation_nine_metrics_combined_boxplots.pdf"
+    },
+    "interpolation": {
+      "svg": "Interpolation_nine_metrics_combined_boxplots.svg",
+      "png": "Interpolation_nine_metrics_combined_boxplots.png",
+      "pdf": "Interpolation_nine_metrics_combined_boxplots.pdf"
+    },
+    "combined": {
+      "svg": "Common_test_five_methods_nine_metrics.svg",
+      "png": "Common_test_five_methods_nine_metrics.png",
+      "pdf": "Common_test_five_methods_nine_metrics.pdf"
+    }
+  }
+}

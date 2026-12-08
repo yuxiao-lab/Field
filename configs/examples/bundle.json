@@ -1,0 +1,5 @@
+{
+  "flow_checkpoint": "../../runs/example/endpoint_finetuning/checkpoints/epoch_0050.pt",
+  "decoder_checkpoint": "../../runs/example/decoder/decoder_epoch_100.pt",
+  "output": "../../runs/example/field.model"
+}

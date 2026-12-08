@@ -1,0 +1,4 @@
+{
+  "pairs": "../../data/pairs.csv",
+  "output_csv": "../../runs/example/split_overlap.csv"
+}

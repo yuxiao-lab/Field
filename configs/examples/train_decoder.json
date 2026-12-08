@@ -1,0 +1,8 @@
+{
+  "prepared_root": "../../resources/prepared_decoder",
+  "output_dir": "../../runs/example/decoder",
+  "config": {
+    "epochs": 100,
+    "device": "cuda"
+  }
+}

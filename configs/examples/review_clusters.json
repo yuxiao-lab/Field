@@ -1,0 +1,10 @@
+{
+  "manifest_path": "../../runs/example/review_packets/manifest.json",
+  "output_dir": "../../runs/example/review",
+  "config": {
+    "base_url": "https://REPLACE_VISION_HOST/v1",
+    "model": "REPLACE_VISION_MODEL",
+    "api_key_env": "FIELD_VISION_API_KEY",
+    "require_human_approval": true
+  }
+}

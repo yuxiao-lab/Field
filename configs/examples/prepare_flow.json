@@ -1,0 +1,13 @@
+{
+  "units": "../../runs/example/units/all_units_unique_membership.csv",
+  "pairs": "../../data/pairs.csv",
+  "sections": "../../runs/example/encoded_sections.csv",
+  "output_dir": "../../runs/example/flow_manifest",
+  "normalization_path": "../../resources/normalization.npz",
+  "normalization_metadata": "../../resources/normalization.metadata.json",
+  "frame_policy": "mouse_float32",
+  "transport_config": {
+    "n_pairs": 32768,
+    "seed_base": 42
+  }
+}

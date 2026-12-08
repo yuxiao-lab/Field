@@ -1,0 +1,5 @@
+{
+  "run_root": "__REQUIRED_SAVED_FULL_PIPELINE_ROOT__",
+  "roi_root": "__REQUIRED_LIVER_ROI_ROOT__",
+  "whole_sections_root": "__REQUIRED_APPROVED_ORIENTED_H5AD_ROOT__"
+}
