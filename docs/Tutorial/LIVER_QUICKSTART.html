@@ -788,6 +788,7 @@ predictions <span style="color: #666">=</span> []
     predictions<span style="color: #666">.</span>append(<span style="color: #008000">dict</span>(pair_id<span style="color: #666">=</span>test[<span style="color: #BA2121">'pair_id'</span>], prediction_path<span style="color: #666">=</span><span style="color: #008000">str</span>(prediction_path)))
     prediction<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
     source<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
+
 prediction_manifest <span style="color: #666">=</span> pd<span style="color: #666">.</span>DataFrame(predictions)
 prediction_manifest<span style="color: #666">.</span>to_csv(output <span style="color: #666">/</span> <span style="color: #BA2121">'prediction/predictions.csv'</span>, index<span style="color: #666">=</span><span style="color: #008000; font-weight: bold">False</span>)
 </code></pre></div>
@@ -841,6 +842,7 @@ score_rows <span style="color: #666">=</span> []
     prediction<span style="color: #666">.</span>file<span style="color: #666">.</span>close()
     score_rows<span style="color: #666">.</span>append(<span style="color: #008000">dict</span>(pair_id<span style="color: #666">=</span>test[<span style="color: #BA2121">'pair_id'</span>], <span style="color: #666">**</span>scores[<span style="color: #BA2121">'scores'</span>],
                            CNS<span style="color: #666">=</span>scores[<span style="color: #BA2121">'cell_number_skill'</span>], Overall<span style="color: #666">=</span>scores[<span style="color: #BA2121">'group442_total_score'</span>]))
+
 score_table <span style="color: #666">=</span> pd<span style="color: #666">.</span>DataFrame(score_rows)<span style="color: #666">.</span>set_index(<span style="color: #BA2121">'pair_id'</span>)
 score_table<span style="color: #666">.</span>to_csv(output <span style="color: #666">/</span> <span style="color: #BA2121">'prediction/test_scores.csv'</span>)
 display(score_table<span style="color: #666">.</span>round(<span style="color: #666">3</span>))

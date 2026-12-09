@@ -33,4 +33,13 @@ def publication_code(code):
         "    print('Embedding:', cache['embedding'].shape)\nsource.file.close()",
         "    print('Embedding:', cache['embedding'].shape)\n\nsource.file.close()",
     )
+    # Keep loop bodies separate from the following summary tables.
+    code = code.replace(
+        "    source.file.close()\nprediction_manifest =",
+        "    source.file.close()\n\nprediction_manifest =",
+    )
+    code = code.replace(
+        "                           CNS=scores['cell_number_skill'], Overall=scores['group442_total_score']))\nscore_table =",
+        "                           CNS=scores['cell_number_skill'], Overall=scores['group442_total_score']))\n\nscore_table =",
+    )
     return code

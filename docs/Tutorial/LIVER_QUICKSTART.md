@@ -298,6 +298,7 @@ for _, test in test_pairs.iterrows():
     predictions.append(dict(pair_id=test['pair_id'], prediction_path=str(prediction_path)))
     prediction.file.close()
     source.file.close()
+
 prediction_manifest = pd.DataFrame(predictions)
 prediction_manifest.to_csv(output / 'prediction/predictions.csv', index=False)
 ```
@@ -339,6 +340,7 @@ for _, test in test_pairs.iterrows():
     prediction.file.close()
     score_rows.append(dict(pair_id=test['pair_id'], **scores['scores'],
                            CNS=scores['cell_number_skill'], Overall=scores['group442_total_score']))
+
 score_table = pd.DataFrame(score_rows).set_index('pair_id')
 score_table.to_csv(output / 'prediction/test_scores.csv')
 display(score_table.round(3))
