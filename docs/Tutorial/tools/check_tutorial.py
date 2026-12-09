@@ -144,7 +144,7 @@ def main():
         assert actual == expected, filename
         additional_execution = dict(loaded=False)
         if source == 'LIVER_QUICKSTART.md':
-            current = [dict(cell_type='code', metadata=liver_cell_metadata(index),
+            current = [dict(cell_type='code', metadata=liver_cell_metadata(index, count=len(expected)),
                             source=code.splitlines(True), execution_count=None, outputs=[])
                        for index, code in enumerate(expected)]
             additional_execution = restore_liver_execution(root, current)

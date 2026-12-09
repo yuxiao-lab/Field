@@ -37,13 +37,69 @@ LIVER_PHASES = dict(zip(LIVER_STEPS, ('preprocessing', 'preprocessing', 'review'
                                     'model', 'model', 'model', 'model', 'model')))
 
 
-def liver_cell_metadata(index):
+def liver_cell_metadata(index, count=8):
     """Identify each liver cell and the kernel phase that executed it."""
-    step = LIVER_STEPS[index]
-    return dict(field_step=step, field_execution_phase=LIVER_PHASES[step])
+    steps = ('inputs', 'preprocessing_imports', 'roi_qc', 'icpc', *LIVER_STEPS[2:]) if count == 10 else LIVER_STEPS
+    step = steps[index]
+    phase = 'preprocessing' if step in ('preprocessing_imports', 'roi_qc', 'icpc') else LIVER_PHASES[step]
+    return dict(field_step=step, field_execution_phase=phase)
 
 
 def restore_liver_execution(root, cells):
+    """Verify the original execution before distributing its ROI/ICPC outputs."""
+    from copy import deepcopy
+    current = [cell for cell in cells if cell['cell_type'] == 'code']
+    if len(current) == 8:
+        return _restore_liver_execution_legacy(root, cells)
+    if len(current) != 10:
+        raise ValueError('Expected eight legacy or ten split Liver cells')
+    combined = deepcopy(current[2])
+    combined['source'] = (''.join(current[2]['source']).rstrip('\n') + '\n'
+                          + ''.join(current[3]['source'])).splitlines(True)
+    legacy = [deepcopy(current[0]), combined, *deepcopy(current[4:])]
+    # Validate the historical reference against its original fixed review input.
+    # The new user-filled CSV cell has not been executed; do not attach old outputs to it.
+    review_prefix = "decisions_file = output / 'icpc/review_decisions.csv'\n"
+    review_code = ''.join(legacy[2]['source'])
+    custom_review = review_code.startswith(review_prefix)
+    if custom_review:
+        original_review = review_code[len(review_prefix):].replace(
+            "reviews, decisions_file, output / 'reviewed',",
+            "reviews, resource_dir / 'liver/label_decisions.csv', output / 'reviewed',",
+        )
+        legacy[2]['source'] = original_review.splitlines(True)
+    for index, cell in enumerate(legacy):
+        cell['metadata'] = liver_cell_metadata(index, count=8)
+    execution = _restore_liver_execution_legacy(root, legacy)
+    for source, saved in [(current[0], legacy[0]), *zip(current[4:], legacy[2:])]:
+        if source is current[4] and custom_review:
+            source['execution_count'] = None
+            source['outputs'] = []
+            source['metadata']['field_execution_pending'] = 'current review_decisions.csv required'
+        else:
+            source.update(deepcopy(saved))
+    execution['review_input_changed'] = custom_review
+    execution['displayed_results_kind'] = 'historical_reference_not_current_review'
+    outputs = legacy[1]['outputs']
+    # Split at the first verified figure: preceding logs belong to ROI/QC.
+    boundary = 0
+    if outputs:
+        boundary = next((i + 1 for i, item in enumerate(outputs)
+                         if item.get('output_type') == 'display_data'
+                         and any(k.startswith('image/') for k in item.get('data', {}))), 0)
+        if not boundary:
+            raise ValueError('The original ROI/ICPC output has no ROI figure')
+    for source, selected in [(current[2], outputs[:boundary]), (current[3], outputs[boundary:])]:
+        source['execution_count'] = legacy[1]['execution_count']
+        source['outputs'] = deepcopy(selected)
+        source['metadata']['field_original_execution_step'] = 'roi_qc_icpc'
+    current[1]['execution_count'] = None
+    current[1]['outputs'] = []
+    execution['presentation_layout'] = 'split ROI/QC and ICPC; imports unexecuted'
+    return execution
+
+
+def _restore_liver_execution_legacy(root, cells):
     """Restore verified completed liver cells while leaving unfinished cells empty."""
     root = Path(root).resolve()
     published = restore_publication(root, 'liver_quickstart', cells)
@@ -103,7 +159,7 @@ def restore_liver_execution(root, cells):
     if manifest.get('code_sha256') != code_hashes:
         raise ValueError('Liver execution code checksums do not match the current tutorial')
     for index, (source, executed) in enumerate(zip(current, recorded)):
-        source['metadata'].update(liver_cell_metadata(index))
+        source['metadata'].update(liver_cell_metadata(index, count=8))
         source['execution_count'] = executed['execution_count']
         source['outputs'] = executed['outputs']
         if 'field_display_refresh' in executed.get('metadata', {}):
@@ -321,10 +377,10 @@ def sync_additional_notebooks(root):
         execution = dict(loaded=False)
         if liver:
             code_cells = [cell for cell in cells if cell['cell_type'] == 'code']
-            if len(code_cells) != len(LIVER_STEPS):
-                raise ValueError('Liver tutorial must contain its eight ordered code cells')
+            if len(code_cells) not in (8, 10):
+                raise ValueError('Unexpected Liver code-cell layout')
             for index, cell in enumerate(code_cells):
-                cell['metadata'].update(liver_cell_metadata(index))
+                cell['metadata'].update(liver_cell_metadata(index, count=len(code_cells)))
             execution = restore_liver_execution(root, cells)
         notebook = notebook_payload(present_notebook(cells), prefix='liver-quickstart' if liver else 'human-embryo')
         if execution['loaded']:

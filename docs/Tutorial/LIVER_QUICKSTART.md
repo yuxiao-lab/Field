@@ -33,6 +33,30 @@ The data comprise 6 training pairs, 2 validation pairs and 2 test pairs.
 
 ## 2. ROI selection, QC and ICPC
 
+Use the **Field ICPC** environment for this section; in Jupyter, select **Python (Field ICPC)**.
+
+### 2.1. Import modules and load inputs
+
+```python
+from pathlib import Path
+import json
+import anndata as ad
+import pandas as pd
+from IPython.display import SVG, display
+from examples import input_workflow as workflow
+from examples.liver_quickstart import plots
+
+resource_dir = Path('../../resources').resolve()
+output = Path('outputs/liver').resolve()
+figure_dir = output / 'figures'
+config = json.loads(Path('configs/liver_quickstart.json').read_text())
+defaults = json.loads(Path('configs/tutorial_human.json').read_text())
+pairs = workflow.read_input_pairs(resource_dir / 'liver/input_pairs.csv', resource_dir / 'liver')
+pair = pairs.loc[pairs['split'].eq('train')].iloc[0]
+```
+
+### 2.2. Select the ROI and apply QC
+
 ```python
 sections = workflow.prepare_sections(
     pairs, resource_dir / 'liver/orientation.json', output / 'preprocessing',
@@ -40,6 +64,14 @@ sections = workflow.prepare_sections(
 )
 roi_plot = plots.plot_roi_qc(sections, pair, figure_dir / 'roi_qc.svg')
 display(SVG(filename=str(roi_plot)))
+```
+
+<!-- notebook: runtime-figure -->
+![ROI selection and QC](examples/liver_quickstart/published_figures/roi_qc.png)
+
+### 2.3. Run ICPC
+
+```python
 reviews = workflow.preprocess_pairs(
     pairs, sections, output / 'icpc', icpc_options=config['icpc'],
 )
@@ -47,14 +79,53 @@ decisions_file = output / 'icpc/label_decisions.csv'
 display(pd.read_csv(decisions_file, keep_default_na=False))
 ```
 
-<!-- notebook: runtime-figure -->
-![ROI selection and QC](examples/liver_quickstart/published_figures/roi_qc.png)
+### 2.4. Review cluster pairs
 
-Use the supplied review decisions for this example.
+Assess whether each ICPC cluster has a plausible cross-stage spatial correspondence for paired single-unit training.
+
+This review can be performed manually or with AI assistance. The results shown in this tutorial use AI-generated review decisions.
+
+Copy this prompt into ChatGPT/Codex. Provide the listed files and images if they are not locally accessible.
+
+```text
+Review the current liver ICPC cluster pairs (CS14–15 → CS17).
+
+Inputs:
+- outputs/liver/icpc/label_decisions.csv
+- outputs/liver/icpc/<pair_id>/review/prompt.txt
+- outputs/liver/icpc/<pair_id>/review/manifest.json
+- All cluster images referenced by each manifest.json
+
+Inspect every cluster using the criteria in prompt.txt.
+Assign label1 for suitable paired single-unit training;
+assign label2 for unsuitable or uncertain correspondence.
+Keep every pair_id and cluster_id unchanged.
+Record your model identity in reviewer and a short reason.
+
+Save outputs/liver/icpc/review_decisions.csv with columns:
+pair_id,cluster_id,training_label,reviewer,reason
+```
+
+For manual review, fill the same CSV and record your reviewer name.
+
+**Output table:** `outputs/liver/icpc/review_decisions.csv`
+
+| pair_id | cluster_id | training_label | reviewer | reason |
+|---|---|---|---|---|
+| example_pair | iter00_c0 | label1 | model:Codex | Plausible spatial correspondence. |
+| example_pair | iter00_c1 | label2 | model:Codex | Correspondence is uncertain. |
+
+Illustrative IDs and decisions only. Preserve all IDs from the current input table. For manual review, use your reviewer identity (e.g. `human:reviewer_01`). The first four columns are required; `reason` is optional.
+
+### 2.5. Apply review decisions
+
+Save the completed CSV before continuing.
+
 
 ```python
+decisions_file = output / 'icpc/review_decisions.csv'
 reviewed_pairs = workflow.apply_manual_review(
-    reviews, resource_dir / 'liver/label_decisions.csv', output / 'reviewed',
+    reviews, decisions_file, output / 'reviewed',
 )
 icpc_plot = plots.plot_icpc(reviewed_pairs.iloc[0], figure_dir / 'icpc.svg')
 display(SVG(filename=str(icpc_plot)))
