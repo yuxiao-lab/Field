@@ -90,6 +90,10 @@ def build_html(root: Path) -> dict:
                     '<div class="code-cell notebook-input">'
                     f'<div class="notebook-input-prompt" aria-label="{prompt_aria}">{label}</div>'
                     f'<pre><code>{rendered}</code></pre></div>\n' + output + '</div>\n')
+        if language == 'prompt':
+            return ('<section class="prompt-card" aria-label="Review prompt">'
+                    '<div class="prompt-card-title">Review prompt</div>'
+                    f'<pre><code>{rendered}</code></pre></section>\n')
         kind = ' is-output' if language == 'text' else ' is-command'
         return f'<div class="code-cell{kind}"><pre><code>{rendered}</code></pre></div>\n'
 

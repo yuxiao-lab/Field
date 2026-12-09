@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Modelling liver development: a complete workflow · Field</title>
-  <link rel="stylesheet" href="assets/site.css?v=3d5b72e2900b">
-  <link rel="stylesheet" href="assets/notebook_output.css?v=3d5b72e2900b">
+  <link rel="stylesheet" href="assets/site.css?v=b68c081a2ccb">
+  <link rel="stylesheet" href="assets/notebook_output.css?v=b68c081a2ccb">
 </head>
 <body class="tutorial-page human-page">
   <aside class="sidebar" aria-label="Documentation navigation">
@@ -539,10 +539,9 @@ Remaining 25 cells &lt; 200; stop before PCA/BBKNN and assign them as other.
 </div></div>
 </div>
 <h3 id="2-4-review-cluster-pairs">2.4. Review cluster pairs</h3>
-<p>Assess whether each ICPC cluster has a plausible cross-stage spatial correspondence for paired single-unit training.</p>
-<p>This review can be performed manually or with AI assistance. The results shown in this tutorial use AI-generated review decisions.</p>
+<p>Assess whether each ICPC cluster has a plausible cross-stage spatial correspondence for paired single-unit training. (This review can be performed manually or with AI assistance. The results shown in this tutorial use AI-generated review decisions.)</p>
 <p>Copy this prompt into ChatGPT/Codex. Provide the listed files and images if they are not locally accessible.</p>
-<div class="code-cell is-output"><pre><code>Review the current liver ICPC cluster pairs (CS14–15 → CS17).
+<section class="prompt-card" aria-label="Review prompt"><div class="prompt-card-title">Review prompt</div><pre><code>Review the current liver ICPC cluster pairs (CS14–15 → CS17).
 
 Inputs:
 - outputs/liver/icpc/label_decisions.csv
@@ -558,7 +557,7 @@ Record your model identity in reviewer and a short reason.
 
 Save outputs/liver/icpc/review_decisions.csv with columns:
 pair_id,cluster_id,training_label,reviewer,reason
-</code></pre></div>
+</code></pre></section>
 <p>For manual review, fill the same CSV and record your reviewer name.</p>
 <p><strong>Output table:</strong> <code>outputs/liver/icpc/review_decisions.csv</code></p>
 <table>

@@ -176,3 +176,32 @@ blockquote { margin-left: 0; padding-left: 16px; color: #606060; border-left: 3p
   th, td { padding: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A distinct, selectable block for the review prompt supplied by the reader. */
+.prompt-card {
+  margin: 16px 0 24px;
+  border: 1px solid #cbd8e6;
+  border-left: 4px solid #4f81b7;
+  border-radius: 6px;
+  background: #f6f8fb;
+  overflow: hidden;
+}
+.prompt-card-title {
+  padding: 10px 16px;
+  border-bottom: 1px solid #dce4ed;
+  background: #edf3f9;
+  color: #355d87;
+  font-size: 14px;
+  font-weight: 700;
+}
+.markdown .prompt-card pre {
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font: 12px/1.65 "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt-card pre code { font: inherit; }

@@ -81,13 +81,11 @@ display(pd.read_csv(decisions_file, keep_default_na=False))
 
 ### 2.4. Review cluster pairs
 
-Assess whether each ICPC cluster has a plausible cross-stage spatial correspondence for paired single-unit training.
-
-This review can be performed manually or with AI assistance. The results shown in this tutorial use AI-generated review decisions.
+Assess whether each ICPC cluster has a plausible cross-stage spatial correspondence for paired single-unit training. (This review can be performed manually or with AI assistance. The results shown in this tutorial use AI-generated review decisions.)
 
 Copy this prompt into ChatGPT/Codex. Provide the listed files and images if they are not locally accessible.
 
-```text
+```prompt
 Review the current liver ICPC cluster pairs (CS14–15 → CS17).
 
 Inputs:
