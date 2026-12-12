@@ -433,7 +433,7 @@ def review_cluster_pairs(manifest_path, output_dir, config, *, prompt_path=None,
             else:
                 if min(packet['source']['n_cells'], packet['target']['n_cells']) < config.min_cells_per_side:
                     decision = dict(cluster_id=cluster, label='label2', confidence=1.0,
-                        reason='任一侧最终接受细胞数低于配置阈值，支持不足。', morphology_score=0.0,
+                        reason='The number of accepted cells in at least one section is below the configured minimum.', morphology_score=0.0,
                         coherence_score=0.0, abundance_score=0.0, decision_source='minimum_cell_rule')
                 else:
                     decision = _validate_decision((transport or _call_vision)(config, prompt, packet, image), cluster)

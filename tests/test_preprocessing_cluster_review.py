@@ -15,7 +15,7 @@ def packets(tmp_path):
  return prepare_cluster_review(*paths,tmp_path/'packets',pair_id='pair')
 
 def decision(label='label1',confidence=.95):
- return dict(cluster_id='iter00_c0',label=label,confidence=confidence,reason='空间连续且数量支持充分',morphology_score=.8,coherence_score=.8,abundance_score=.7)
+ return dict(cluster_id='iter00_c0',label=label,confidence=confidence,reason='The cluster is spatially contiguous and contains enough cells.',morphology_score=.8,coherence_score=.8,abundance_score=.7)
 
 def test_geometry():
  roi=np.array([[0,0],[1,0],[2,0],[20,0]],dtype=float)
