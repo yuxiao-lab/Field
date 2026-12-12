@@ -13,7 +13,6 @@ from ._integrity import input_data, source_content_digest
 
 
 def _publish_cache(output, arrays, metadata):
-    """Publish metadata before the NPZ commit and remove only this call's artifacts on failure."""
     import numpy as np
     from ..common.io import sha256, dump_json
 
@@ -42,7 +41,6 @@ def embed_source(source, output_path, *, model_dir, ortholog_table=None, species
                  batch_size=64, max_length=1500, precision='bfloat16',
                  min_mapped_gene_fraction=None, gtf_path=None, hgnc_path=None,
                  technology_mean=None, technology_mean_metadata=None, min_encoder_gene_cells=60):
-    """Encode every input cell with frozen Nicheformer and save an identity-checked cache."""
     import numpy as np
     import torch
     try:

@@ -45,12 +45,10 @@ def _expand(value):
 
 
 def run(command, config_path):
-    """Run an operation with paths resolved relative to its JSON configuration."""
     path = Path(config_path).expanduser().resolve()
     config = _expand(json.loads(path.read_text()))
     previous = Path.cwd()
     try:
-        # File paths passed through public APIs are now relative to this config.
         os.chdir(path.parent)
         if command in _CALLS:
             module, name = _CALLS[command]

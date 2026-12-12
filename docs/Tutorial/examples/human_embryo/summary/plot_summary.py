@@ -29,7 +29,6 @@ def read_table(path):
 
 
 def extract_source_tables(source_root, tables_root):
-    """Extract compact plotting tables from a completed server experiment."""
     source, tables = Path(source_root), Path(tables_root)
     tables.mkdir(parents=True, exist_ok=True)
     pairs = pd.read_csv(source / '02_manifests/pair_manifest.csv')
@@ -75,7 +74,6 @@ def extract_source_tables(source_root, tables_root):
 
 
 def export(fig, destination, stem):
-    """Export one figure with editable vector text and a tutorial preview."""
     for suffix in ['svg', 'pdf', 'png']:
         fig.savefig(destination / f'{stem}.{suffix}', dpi=220, facecolor='white')
     plt.close(fig)
@@ -202,7 +200,6 @@ PLOTTERS = {'01_split_and_valid_units': plot_inputs,
 
 
 def plot_step(step_id, output_dir, *, tables_root=None):
-    """Render one named tutorial step from portable tables and return its files."""
     if step_id not in PLOTTERS:
         raise ValueError(f'Unknown summary step: {step_id}')
     source = Path(tables_root) if tables_root is not None else DEFAULT_TABLES

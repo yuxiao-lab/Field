@@ -65,7 +65,6 @@ def expectations(datasets, markers, spatial_module):
 
 @contextmanager
 def restyled_save(expected, png_path, record):
-    """Adjust artist appearance immediately before export and assert numerical identity."""
     original_savefig = Figure.savefig
     def savefig(fig, filename, *args, **kwargs):
         artists = [artist for ax in fig.axes for artist in ax.collections
@@ -82,7 +81,6 @@ def restyled_save(expected, png_path, record):
             baseline = state(artist)
             baseline.update(label=panel['label'], point_sizes=artist.get_sizes().tolist(), alpha=artist.get_alpha())
             before.append(baseline)
-            # Size a uniform circular marker from physical spacing in this panel.
             xy = np.unique(np.asarray(artist.get_offsets()), axis=0)
             display_xy = artist.axes.transData.transform(xy)
             neighbour_rank = 8 if panel["label"].startswith(("Predicted", "ALB | Field", "AFP | Field")) else 2

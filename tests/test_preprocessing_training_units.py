@@ -23,7 +23,7 @@ def test_single_whole_grids_exact_memberships_and_write(tmp_path):
     before = a.X.copy(), a.obsm['spatial'].copy()
     r = build_training_units(a, b, pair_id='p', min_cells_per_grid=1, min_cells_per_unit=1)
     assert set(r.grids) == {2,3,4,5,6}
-    assert len(r.units) == 4  # whole, c0, c1, and the combined c0/c1 grid unit.
+    assert len(r.units) == 4
     assert r.units.iloc[0].unit_level == 'whole'
     assert r.candidate_units.shape[0] > r.units.shape[0]
     assert r.aliases.retained_unit_id.notna().all()
@@ -50,14 +50,13 @@ def test_single_whole_grids_exact_memberships_and_write(tmp_path):
 def test_dedup_does_not_collapse_same_source_different_target():
     a, b = sample('s'), sample('t', ('c0','c0','c0','c0','reject'))
     r = build_training_units(a,b,pair_id='p',grid_sizes=(),min_cells_per_unit=1)
-    assert len(r.units) == 2  # whole differs from single c0 on source side.
+    assert len(r.units) == 2
     assert set(r.units.unit_level) == {'whole','single'}
 
 
 def test_backed_input_preserves_h5ad_bytes_and_original_row_indices(tmp_path):
     import hashlib
     a,b=sample('s'),sample('t')
-    # Eligible subset is deliberately noncontiguous.
     a.obs.loc['s1','single_unit_train_eligible']=False
     a.obs.loc['s1','manual_training_label']='label2'
     paths=[tmp_path/'a.h5ad',tmp_path/'b.h5ad']

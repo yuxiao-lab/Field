@@ -46,7 +46,6 @@ class EndpointFinetuningConfig:
     resume: bool = True
 
     def __post_init__(self):
-        """Validate endpoint fine-tuning runtime settings while retaining the original scientific defaults."""
         for name in ('epochs', 'batch_units', 'calibration_units', 'aux_every',
                      'checkpoint_every', 'torch_threads'):
             _integer(getattr(self, name), name, 1)
@@ -76,7 +75,6 @@ class EndpointFinetuningConfig:
 
 
 def _endpoint_identity(store, table):
-    """Bind endpoint populations and measured statistics without caching dense expression."""
     if hasattr(store, 'resource_identity'):
         return store.resource_identity()
     digest = hashlib.sha256()
@@ -111,7 +109,6 @@ def _endpoint_identity(store, table):
 def train_endpoint_finetuning(manifest_dir, output_dir, fm_checkpoint, decoder_checkpoint, endpoint_store,
              config=None, *, stage_order=None, stage_time_map=None, normalization_path=None,
              frames_dir=None, section_loader=None, cache_dir=None):
-    """Refine gene/context fields with frozen geometry and the original 200-step endpoint loss."""
     cfg = config or EndpointFinetuningConfig()
     root, output = Path(manifest_dir), Path(output_dir)
     require_training_ready(root)
@@ -205,7 +202,6 @@ def train_endpoint_finetuning(manifest_dir, output_dir, fm_checkpoint, decoder_c
     seed_all(cfg.seed)
     torch.set_num_threads(cfg.torch_threads)
     torch.set_float32_matmul_precision('highest')
-    # Preserve constructor order/RNG consumption and the original train/eval modes.
     model = _flow_from_payload(payload, device=device).train()
     names = freeze_gene_only(model)
     params = [p for p in model.parameters() if p.requires_grad]

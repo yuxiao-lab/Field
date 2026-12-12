@@ -15,12 +15,10 @@ from .scoring import load_protocol, score_nine_metrics, _validate_calibration
 
 
 def _cell_identity(names):
-    """Hash the complete ordered cell identifiers for sampling replay."""
     return hashlib.sha256(json.dumps(list(names), ensure_ascii=False).encode()).hexdigest()
 
 
 def _save_evaluation(output, result, sample, *, overwrite):
-    """Stage both result files and roll back this writer's files on publication failure."""
     output.parent.mkdir(parents=True, exist_ok=True)
     sampling = output.with_suffix('.sampling.npz')
     with tempfile.TemporaryDirectory(prefix='.' + output.name + '-', dir=output.parent) as temporary:
@@ -62,7 +60,6 @@ def _save_evaluation(output, result, sample, *, overwrite):
 def evaluate_prediction(prediction, reference: EvaluationReference, *, spatial_key='spatial',
                         model_label='Field', sampling_key=None, sampling_npz=None,
                         spatial_scale=1., spatial_offset=None, output_json=None, overwrite=False):
-    """Compute nine scores against one truth reference without prediction QC or target alignment."""
     _validate_reference(reference)
     _validate_calibration(reference.floor, reference.ceiling)
     for name, value in (('spatial_key', spatial_key), ('model_label', model_label)):
@@ -119,7 +116,6 @@ def evaluate_prediction(prediction, reference: EvaluationReference, *, spatial_k
     for name, expected in (('genes', reference.genes), ('available_genes', available)):
         if name in saved and not np.array_equal(saved[name], expected):
             raise ValueError(f'Saved sampling {name} differ from supplied prediction/reference')
-    # Keep the original float32 arithmetic and source-defined physical frame.
     with np.errstate(over='ignore', invalid='ignore'):
         xy = xy * float(spatial_scale)
         if offset is not None:

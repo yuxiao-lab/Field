@@ -16,7 +16,6 @@ class ResidentSplit:
 
 
 def chunk_groups(ranges, cells_per_slice, slices_per_batch, shuffle, seed):
-    """Yield deterministic complete-coverage chunk groups with original slice boundaries."""
     for name, value in [('cells_per_slice', cells_per_slice), ('slices_per_batch', slices_per_batch)]:
         if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or value < 1:
             raise ValueError(f'{name} must be a positive integer')
@@ -58,7 +57,6 @@ def masked_loss_parts(prediction, target, lengths, slice_indices, masks, weights
 
 def run_epoch(model, split, mean_gpu, std_gpu, cells_per_slice, slices_per_batch,
               weights, epoch, seed, amp_dtype, optimizer=None, scaler=None, max_steps=0, prepare_batch=None):
-    """Run complete decoder batches and reject invalid losses before parameter updates."""
     if len(split.embedding) != len(split.expression) or not split.ranges or split.ranges[-1]['stop'] != len(split.expression):
         raise ValueError('Slice ranges must cover every embedding and expression row')
     if isinstance(max_steps, (bool, np.bool_)) or not isinstance(max_steps, (int, np.integer)) or max_steps < 0:
@@ -86,8 +84,6 @@ def run_epoch(model, split, mean_gpu, std_gpu, cells_per_slice, slices_per_batch
                 future = None
             q, x = q_cpu.to(device, non_blocking=True), x_cpu.to(device, non_blocking=True)
             target = (x - mean_gpu) / std_gpu
-            # CUDA autocast promotes cosine/Huber reductions; mirror that on CPU
-            # after retaining the original float16 normalization arithmetic.
             if device.type != "cuda":
                 target = target.float()
             if training:

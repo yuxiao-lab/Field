@@ -9,7 +9,6 @@ __all__ = ['TransportConfig', 'UnitTransport', 'compute_unit_transport',
 
 
 def __getattr__(name):
-    """Load solver dependencies only when their public entry points are requested."""
     if name in ('ScalableUFGWPairBuilder', 'PairBuilderResult'):
         from . import pair_builders
         return getattr(pair_builders, name)

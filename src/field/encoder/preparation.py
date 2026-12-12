@@ -14,7 +14,6 @@ def _mean_digest(mean):
     return hashlib.sha256(np.ascontiguousarray(mean, dtype=np.float64).tobytes()).hexdigest()
 
 def align_human_counts(counts, gene_names, mapping, *, min_cells=60):
-    """Aggregate mapped human counts into 20,310 columns and filter genes without dropping cells."""
     names = list(map(str, gene_names))
     if len(set(names)) != len(names):
         raise ValueError('Source gene IDs must be unique')
@@ -47,7 +46,6 @@ def align_human_counts(counts, gene_names, mapping, *, min_cells=60):
     return aligned
 
 def fit_technology_mean(sections, *, section_splits, block_size=1024):
-    """Fit frozen detected-cell CP10K means from each complete training section exactly once."""
     if isinstance(block_size, (bool, np.bool_)) or not isinstance(block_size, (int, np.integer)) or block_size < 1:
         raise ValueError('block_size must be a positive integer')
     total = np.zeros(20310, dtype=np.float64)
@@ -85,7 +83,6 @@ def fit_technology_mean(sections, *, section_splits, block_size=1024):
     return mean, metadata
 
 def validate_technology_mean(technology_mean, metadata):
-    """Validate a frozen human technology mean and its recorded training provenance without refitting."""
     mean = np.load(technology_mean, allow_pickle=False) if isinstance(technology_mean, (str, Path)) else np.asarray(technology_mean)
     if mean.shape != (20310,) or not np.isfinite(mean).all() or (mean < 0).any():
         raise ValueError('Technology mean must be a finite nonnegative vector of length 20,310')

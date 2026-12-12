@@ -13,7 +13,6 @@ EXPRESSION_COLORS = ['#FFF5E8', '#F8C786', '#EE835B', '#C94E45', '#79243B']
 
 
 def plot_marker_comparison_horizontal(datasets, markers, output_path, *, dpi=240):
-    """Show gene comparisons side by side with unchanged stored expression scales."""
     path = validate_output(output_path, dpi)
     panels = _panels(datasets)
     if isinstance(markers, (str, bytes, set, dict)):
@@ -51,7 +50,6 @@ def plot_marker_comparison_horizontal(datasets, markers, output_path, *, dpi=240
                     ax.set_axis_off()
                     fig.text(x + panel_width / 2, .95, f'{gene} | {label}',
                              ha='center', va='top', fontsize=10, color='black')
-                # A short, shared color bar for each observed/predicted gene pair.
                 cax = fig.add_axes([left + .89 * group_width, .22, .016 * group_width, .50])
                 colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax)
                 colorbar.set_label('Expression', fontsize=8)

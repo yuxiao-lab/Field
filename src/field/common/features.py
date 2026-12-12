@@ -27,7 +27,6 @@ def make_time_features(
     return np.asarray(features, dtype=np.float32)
 
 def slice_center_rms_spatial(spatial: np.ndarray) -> np.ndarray:
-    """Map one whole slice to a centered, aspect-ratio-preserving frame."""
     values = np.asarray(spatial, dtype=np.float32)
     center = values.mean(axis=0, keepdims=True, dtype=np.float64).astype(np.float32)
     centered = values - center

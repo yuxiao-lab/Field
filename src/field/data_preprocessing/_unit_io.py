@@ -31,7 +31,6 @@ _GRID_FILES = {'T1_cell_map.csv.gz', 'T2_cell_map.csv.gz', 'T1_grid_summary.csv'
 
 
 def _digest_ids(ids):
-    """Hash the sorted exact cell-name membership using the historical encoding."""
     return hashlib.sha256(('\n'.join(sorted(map(str, ids))) + '\n').encode()).hexdigest()
 
 
@@ -86,12 +85,10 @@ def _coordinates(frame):
 
 
 def _valid_named_clusters(clusters):
-    """Identify named clusters eligible for single and composite training units."""
     return ~clusters.isin(['', 'nan', 'None', 'other']) & ~clusters.str.contains(';', regex=False)
 
 
 def _selection_mask(table, unit_level, labels, schema_version):
-    """Select complete cluster memberships under the export's recorded policy."""
     if schema_version == 1:
         return table.eligible if unit_level == 'whole' else table.eligible & table.cluster.isin(labels)
     if unit_level == 'whole':
@@ -234,7 +231,6 @@ def _check_grids(root, cells, candidate, metadata):
 
 
 def _validate_training_units(output_dir, *, manifest_root=None):
-    """Validate published or staged unit artifacts and return their unique manifest."""
     root = Path(output_dir).expanduser().resolve()
     final_root = root if manifest_root is None else Path(manifest_root).expanduser().resolve()
     try:
@@ -313,5 +309,4 @@ def _validate_training_units(output_dir, *, manifest_root=None):
 
 
 def validate_training_units(output_dir):
-    """Verify an exported training-unit directory and return its unique manifest."""
     return _validate_training_units(output_dir)

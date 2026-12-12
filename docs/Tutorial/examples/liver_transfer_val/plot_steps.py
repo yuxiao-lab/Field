@@ -282,7 +282,6 @@ PLOTTERS = {
 
 
 def plot_step(step_id, output_dir):
-    """Render one saved-data step without running model training or inference."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10, 'svg.fonttype': 'none', 'pdf.fonttype': 42, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': .8, 'legend.frameon': False})

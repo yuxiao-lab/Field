@@ -7,7 +7,6 @@ from ..common.io import dump_json, sha256
 
 def prepare_source(source_h5ad, output_dir, *, min_genes=60, min_cells=60,
                    roi=None, encoder=None):
-    """Prepare one source without using a paired target, ICPC labels or paired selection."""
     import anndata as ad
     from ..data_preprocessing import filter_source, select_tissue_roi
 

@@ -17,7 +17,6 @@ PAIR = 'CS12-13_E2S2__CS14-15_E2S9'
 
 
 def extract(run_root, destination):
-    """Verify all cell indices before exporting the small plotting dataset."""
     destination.mkdir(parents=True, exist_ok=True)
     manifest = pd.read_csv(run_root / '02_manifests/unit_manifest_all.csv')
     rows = manifest[manifest.pair_id.eq(PAIR)]
@@ -93,7 +92,6 @@ def save(fig, stem):
 
 
 def plot(source_data, output):
-    """Plot genuine unit memberships, frozen embeddings and stored OT draws."""
     output.mkdir(parents=True, exist_ok=True)
     with np.load(source_data / 'process_arrays.npz', allow_pickle=False) as z:
         a = {k: z[k] for k in z.files}

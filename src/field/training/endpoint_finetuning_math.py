@@ -10,7 +10,6 @@ LOSS_NAMES = ("mean", "de", "mmd", "css", "nfs")
 
 
 def validate_loss_names(enabled):
-    """Reject unknown or repeated losses while preserving the supplied order."""
     if (not isinstance(enabled, (tuple, list)) or any(not isinstance(name, str) or name not in LOSS_NAMES for name in enabled)
             or len(set(enabled)) != len(enabled)):
         raise ValueError('enabled must contain unique endpoint fine-tuning loss names')
@@ -18,7 +17,6 @@ def validate_loss_names(enabled):
 
 
 def _finite_tensor(value, name, shape=None):
-    """Validate floating tensors without changing their values or gradient graph."""
     if (not isinstance(value, torch.Tensor) or not value.is_floating_point()
             or (shape is not None and tuple(value.shape) != tuple(shape))
             or not torch.isfinite(value).all().item()):
@@ -26,7 +24,6 @@ def _finite_tensor(value, name, shape=None):
 
 
 def _finite_gradients(values):
-    """Reject nonfinite gradients before they reach an optimizer or accumulated state."""
     if any(value is not None and not torch.isfinite(value).all().item() for value in values):
         raise FloatingPointError('Nonfinite endpoint fine-tuning gradient')
 
@@ -38,7 +35,6 @@ def gene_velocity(model, z, t, tf, ctx, s1, s2):
 
 
 def multiscale_mmd(a, b):
-    """Compute the original unbiased five-bandwidth MMD for nonempty sample pairs."""
     _finite_tensor(a, 'MMD source')
     _finite_tensor(b, 'MMD target')
     if (a.ndim != 2 or b.ndim != 2 or min(len(a), len(b)) < 2
@@ -59,7 +55,6 @@ def multiscale_mmd(a, b):
 
 
 def neighborhood_features(features, coordinates, k=15):
-    """Average the original k nearest spatial neighbors after excluding each cell itself."""
     _finite_tensor(features, 'neighborhood features')
     if features.ndim != 2 or features.shape[1] < 1:
         raise ValueError('Neighborhood features must be a nonempty feature matrix')
@@ -78,7 +73,6 @@ def neighborhood_features(features, coordinates, k=15):
 
 def expression_losses(pred, target, source_mean, target_mean, scale, projection,
                       pred_xy, target_xy, enabled, rng):
-    """Evaluate the unchanged endpoint objectives on valid measured-gene populations."""
     enabled = validate_loss_names(enabled)
     _finite_tensor(pred, 'prediction')
     if pred.ndim != 2 or not len(pred) or not pred.shape[1]:
@@ -156,7 +150,6 @@ def expression_losses(pred, target, source_mean, target_mean, scale, projection,
 
 
 def freeze_gene_only(model):
-    """Train only gene and context parameters while freezing shared stages and both other fields."""
     if getattr(model, 'gene_stage_embedding', None) is not getattr(model, 'stage_embedding', None):
         raise RuntimeError('Stage sharing differs from baseline')
     if not getattr(model, 'separate_growth_trunk', False) or not hasattr(model, 'stage_embedding'):
@@ -180,7 +173,6 @@ def param_hash(model, frozen_only=True):
 
 
 def gradient_norm(loss, params, retain=True):
-    """Measure the original full parameter-gradient norm and reject nonfinite calibration."""
     _finite_tensor(loss, 'calibration loss', ())
     values = torch.autograd.grad(loss, params, retain_graph=retain, allow_unused=True)
     _finite_gradients(values)
@@ -235,7 +227,6 @@ def _assign_gradients(params, values):
 
 
 def expression_backward(components, enabled, params, lambdas, warmup, mode):
-    """Combine unchanged endpoint gradients with the original optional CSS projection."""
     enabled = validate_loss_names(enabled)
     if not enabled or mode not in ('sum', 'css_aux_project', 'css_total_project'):
         raise ValueError('Endpoint backward requires enabled losses and a known combination mode')

@@ -50,7 +50,6 @@ def _text(node):
 
 
 def _geometry(node):
-    """Fingerprint every XML element and value outside SVG text labels."""
     if node.nodeType == Node.ELEMENT_NODE:
         if node.localName == 'text':
             return None
@@ -84,7 +83,6 @@ def _smaller_tick(node):
 
 
 def polish_svg(svg_text):
-    """Return an SVG display copy and exact label edits without changing geometry."""
     if not isinstance(svg_text, str):
         raise TypeError('svg_text must be a string')
     registered = registered_figure('image/svg+xml', svg_text.encode())
@@ -105,7 +103,6 @@ def polish_svg(svg_text):
     changes = []
     for node in nodes:
         old = _text(node)
-        # Text colours are independent of numerical geometry and plot encodings.
         for element in [node] + list(node.getElementsByTagName('*')):
             style = element.getAttribute('style')
             match = re.search(r'(?:^|;)\s*fill\s*:\s*([^;]+)', style)
@@ -113,7 +110,6 @@ def polish_svg(svg_text):
             if (match and match.group(1).strip().lower() in ('#000000', '#000', 'black')) or (not match and inherited.lower() in ('#000000', '#000', 'black')):
                 continue
             if not match and not inherited:
-                # Unspecified SVG text fill defaults to black.
                 continue
             updated = re.sub(r'((?:^|;)\s*fill\s*:)\s*[^;]+', r'\1 #000000', style)
             if match:
@@ -163,7 +159,6 @@ def _atomic_json(path, value):
 
 
 def file_preview(root, relative):
-    """Return a provenance-tracked SVG view or the unchanged relative image path."""
     root = Path(root).resolve()
     original_relative = str(relative)
     parsed = urlsplit(original_relative)
@@ -221,7 +216,6 @@ def file_preview(root, relative):
 
 
 class _SingleSVGImage(HTMLParser):
-    """Recognize only a standalone embedded SVG image in a stored HTML output."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.images, self.other = [], False
@@ -274,7 +268,6 @@ def _png_from_html(html):
 
 
 def apply_notebook_presentation(cells):
-    """Add centered image views while preserving execution content and original SVG."""
     result = deepcopy(cells)
     for original, cell in zip(cells, result):
         patches = []
@@ -340,7 +333,6 @@ def apply_notebook_presentation(cells):
                 policy=POLICY_VERSION, source_code_sha256=_sha(_joined(cell.get('source', '')).encode()),
                 execution_count=cell.get('execution_count'), images=patches,
                 original_image_mime_preserved=True, original_streams_preserved=True)
-        # Only HTML image views, extracted original SVG, and presentation metadata may differ.
         check = deepcopy(cell)
         if 'field_figure_presentation' in original.get('metadata', {}):
             check.setdefault('metadata', {})['field_figure_presentation'] = deepcopy(original['metadata']['field_figure_presentation'])

@@ -8,11 +8,6 @@ from pathlib import Path
 
 
 def filter_source(source_path, output_path, *, min_genes=60, min_cells=60):
-    """Filter source cells, then genes, and return the saved H5AD path.
-
-    Use X > 0 and one pass per axis; evaluate genes on retained cells.
-    Preserve expression values and spatial coordinates.
-    """
     import anndata as ad
     import numpy as np
 
@@ -42,7 +37,6 @@ def filter_source(source_path, output_path, *, min_genes=60, min_cells=60):
         raise ValueError("No cells or genes remain after source QC")
 
     retained = source[cells, genes].copy()
-    # Scanpy stores pre-subsetting detection counts on the corresponding axes.
     retained.obs["n_genes"] = detected_per_cell[cells]
     retained.var["n_cells"] = detected_per_gene[genes]
     audit = {
@@ -75,7 +69,6 @@ def filter_source(source_path, output_path, *, min_genes=60, min_cells=60):
         temporary_metadata = Path(tmp) / "source.qc.json"
         retained.write_h5ad(temporary, compression="gzip")
         temporary_metadata.write_text(json.dumps(audit, indent=2) + "\n")
-        # Hard links refuse overwrites; undo this H5AD if metadata publication fails.
         os.link(temporary, output_path)
         try:
             os.link(temporary_metadata, metadata_path)

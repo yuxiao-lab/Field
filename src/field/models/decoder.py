@@ -19,8 +19,6 @@ class ResidualBlock(nn.Module):
 
 
 class ResidualWideDecoder(nn.Module):
-    """Wide residual decoder with a direct linear gene-expression path."""
-
     def __init__(
         self,
         input_dim: int,

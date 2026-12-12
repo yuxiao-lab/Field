@@ -12,7 +12,6 @@ ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
 
 
 def clean_original_plate(root, step, output_dir, *, tissues=None):
-    """Preserve original plotted elements while cropping unused rows and figure notes."""
     root, output_dir = Path(root), Path(output_dir)
     source = root / 'figures' / f'{step}.svg'
     tree = ET.parse(source)

@@ -16,7 +16,6 @@ from scipy import sparse
 
 
 def extract(run_root, destination):
-    """Store full-point geometry and two marker columns from the highest-total test case."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     from examples.human_embryo import workflow
     arm = 'original_scratch_inner42'
@@ -85,7 +84,6 @@ def extract(run_root, destination):
 
 
 def plot(source, output):
-    """Draw full-cell geometry and comparable expression scales from compact saved arrays."""
     source, output = Path(source), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     meta = json.loads((source / 'prediction_metadata.json').read_text())

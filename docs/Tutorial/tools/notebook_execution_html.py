@@ -15,7 +15,6 @@ def _text(value):
 
 
 def _escaped_text(value):
-    # Keep recorded carriage returns while separating terminal progress updates visually.
     return re.sub(r'\r(?!\n)', '&#13;<br>', escape(value)).replace('\r', '&#13;')
 
 
@@ -46,7 +45,6 @@ def _embedded_image(source):
 
 
 class _StaticOutputHTML(HTMLParser):
-    """Retain static tables and embedded figures while excluding executable markup."""
     allowed = {'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption',
                'colgroup', 'col', 'div', 'span', 'p', 'br', 'b', 'strong',
                'em', 'i', 'code', 'pre', 'img'}
@@ -93,7 +91,6 @@ class _StaticOutputHTML(HTMLParser):
 
 
 def attach_mouse_execution(root, tokens, source_text):
-    """Attach mouse outputs only after matching the stored notebook to every code cell."""
     from sync_tutorial import restore_main_execution
     codes = re.findall(r'```python\n(.*?)\n```', source_text, re.S)
     fences = [token for token in tokens if token.type == 'fence'
@@ -128,7 +125,6 @@ def _preformatted(text, attributes='', *, body=None):
 
 
 def render_notebook_outputs(outputs, execution_count, *, display_number=None):
-    """Show one MIME representation per recorded output without rerunning its code."""
     if not outputs:
         return ''
     if type(execution_count) is not int:

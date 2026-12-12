@@ -27,8 +27,6 @@ STEPS = (
 
 
 class MouseReplay:
-    """Read current run outputs and regenerate figures without model execution."""
-
     def __init__(self, run_dir, resource_dir, config_path):
         self.run_dir = Path(run_dir).resolve()
         self.resource_dir = Path(resource_dir).resolve()
@@ -61,11 +59,9 @@ class MouseReplay:
 
     @cached_property
     def development(self):
-        """Load this run's plotting arrays and tables once."""
         return load_development(self.development_root / 'plot_data')
 
     def plot_step(self, step_id, output_dir):
-        """Redraw one tutorial figure from the selected run's data."""
         if step_id not in STEPS:
             raise ValueError(f'Unknown current-run figure: {step_id}')
         root = Path(output_dir)

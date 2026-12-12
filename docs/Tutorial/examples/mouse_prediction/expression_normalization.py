@@ -9,7 +9,6 @@ PANEL_PATH = Path(__file__).resolve().parents[4] / 'resources/visualization/mous
 
 
 def display_expression(adata, genes, *, cell_ids=None, batch_size=512):
-    """Return log1p(CP10K) using the same 22,603-gene denominator for every frame."""
     panel = pd.read_csv(PANEL_PATH)['gene'].to_numpy(str)
     denominator_columns = adata.var_names.get_indexer(panel)
     marker_columns = adata.var_names.get_indexer(genes)
@@ -18,7 +17,6 @@ def display_expression(adata, genes, *, cell_ids=None, batch_size=512):
     rows = np.arange(adata.n_obs) if cell_ids is None else adata.obs_names.get_indexer(cell_ids)
     if (rows < 0).any() or len(np.unique(rows)) != len(rows):
         raise ValueError('Display cells must be present once in the expression reference')
-    # Read sequential blocks, preserving the requested cell order in the result.
     destination = np.full(adata.n_obs, -1, dtype=np.int64)
     destination[rows] = np.arange(len(rows))
     values = np.empty((len(rows), len(genes)), dtype=np.float32)
@@ -49,7 +47,6 @@ def display_expression(adata, genes, *, cell_ids=None, batch_size=512):
 
 
 def observed_display_expression(adata, genes):
-    """Use the unfiltered source gene panel while retaining the tutorial's QC cell IDs."""
     import anndata as ad
     original = adata.uns.get('spatialt_source_qc', {}).get('source_h5ad')
     if original is None:
@@ -62,7 +59,6 @@ def observed_display_expression(adata, genes):
 
 
 def normalization_provenance():
-    """Describe the frozen display panel without changing model outputs."""
     return dict(gene_panel=str(PANEL_PATH), genes=22603,
                 sha256=hashlib.sha256(PANEL_PATH.read_bytes()).hexdigest(),
                 expression='log1p(10000 * expm1(X_marker) / sum_panel(expm1(X)))',

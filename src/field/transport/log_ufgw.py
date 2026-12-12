@@ -11,8 +11,6 @@ BACKEND = "field_log_sinkhorn_kl_float64_v1"
 
 
 class NumericalConvergenceError(ValueError):
-    """Report bounded numerical failure without returning an invalid coupling."""
-
     def __init__(self, message, attempts):
         super().__init__(message)
         self.attempts = attempts
@@ -33,7 +31,6 @@ def _relative_exp_change(current, previous):
 
 
 def _log_sinkhorn(cost, a, b, epsilon, rho, duals, max_iter, tol):
-    """Apply the ordinary Sinkhorn stopping rule without exponentiating its kernel."""
     loga, logb = np.log(a), np.log(b)
     kernel = loga[:, None] + logb[None, :] - cost / epsilon
     if not np.isfinite(kernel).all():
@@ -104,7 +101,6 @@ def fused_unbalanced_gromov_wasserstein(
     max_iter_ot=500, tol_ot=1e-7, log=False, verbose=False,
     retry_iteration_limits=None,
 ):
-    """Return two converged FUGW plans, retrying only the declared iteration budgets."""
     if divergence != "kl" or unbalanced_solver != "sinkhorn_log":
         raise ValueError("The explicit log backend supports only KL with sinkhorn_log")
     x, y = _finite(Cx, "Cx"), _finite(Cy, "Cy")

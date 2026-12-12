@@ -19,7 +19,6 @@ def _vector(value, length, name, *, positive=False, dtype=None):
 
 @torch.inference_mode()
 def decode_batches(decoder, standardized_q, parent, q_mean, q_std, gene_mean, gene_std, *, batch_size=128, device='cpu'):
-    """Yield full-panel float32 batches without altering rounding or parent order."""
     if isinstance(batch_size, (bool, np.bool_)) or not isinstance(batch_size, Integral) or batch_size < 1:
         raise ValueError('batch_size must be a positive integer')
     device = torch.device(device)

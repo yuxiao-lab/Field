@@ -33,7 +33,6 @@ def calibrate_prediction(
     require_no_exact_overlap: bool = False,
     require_ods16_occupancy_preserved: bool = False,
 ) -> Any:
-    """Calibrate a copy without changing expression, growth or cell order."""
     import anndata as ad
     import numpy as np
 

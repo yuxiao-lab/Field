@@ -32,13 +32,11 @@ def _state(payload, kind):
 
 
 def load_decoder_checkpoint(path: str | Path, *, device: str = 'cpu'):
-    """Load a frozen complete decoder; expression inverse normalization remains separate."""
     payload = torch.load(path, map_location='cpu', weights_only=False, mmap=True)
     return _decoder_from_payload(payload, device=device), payload
 
 
 def _decoder_from_payload(payload, *, device='cpu'):
-    """Construct a frozen decoder from an already-read complete checkpoint."""
     if isinstance(payload, Mapping) and 'adapter_state_dict' in payload:
         raise ValueError('An adapter checkpoint is not a complete decoder checkpoint')
     state = _state(payload, 'decoder')
@@ -53,13 +51,11 @@ def _decoder_from_payload(payload, *, device='cpu'):
 
 
 def load_flow_checkpoint(path, *, device='cpu'):
-    """Load a frozen shared-stage flow without silently overwriting aliased weights."""
     payload = torch.load(path, map_location='cpu', weights_only=False)
     return _flow_from_payload(payload, device=device), payload
 
 
 def _flow_from_payload(payload, *, device='cpu'):
-    """Construct a frozen flow while validating configuration and shared weights."""
     state = _state(payload, 'flow')
     config = payload.get('model_config')
     if not isinstance(config, Mapping):
@@ -89,7 +85,6 @@ def _flow_from_payload(payload, *, device='cpu'):
 
 
 def validate_endpoint_finetuning_parent(payload, parent_payload):
-    """Validate fine-tuned flow against its parent and require unchanged frozen parameters."""
     state, parent = _state(payload, 'endpoint fine-tuning'), _state(parent_payload, 'parent flow')
     if set(state) != set(parent):
         raise ValueError('Endpoint fine-tuning and parent parameter names differ')
@@ -113,7 +108,6 @@ class ModelComponents:
 
     @classmethod
     def from_checkpoints(cls, flow_checkpoint, decoder_checkpoint, *, device='cpu', expected_sha256=(None, None)):
-        """Validate both checkpoints and their latent dimensions before device allocation."""
         paths = tuple(Path(path).resolve() for path in (flow_checkpoint, decoder_checkpoint))
         if len(expected_sha256) != 2:
             raise ValueError('Expected flow and complete decoder checksums')

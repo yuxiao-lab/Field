@@ -10,7 +10,6 @@ import numpy as np
 
 
 def plot_velocity_small_view(development, output_path):
-    """Plot E11.8 and E12.1 using the saved v14 fine-grid viewport and arrows."""
     path = Path(output_path)
     if path.suffix.lower() not in ('.svg', '.png', '.pdf'):
         raise ValueError('Use an SVG, PNG or PDF output path')

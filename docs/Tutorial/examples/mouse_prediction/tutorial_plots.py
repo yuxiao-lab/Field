@@ -10,7 +10,6 @@ from sklearn.decomposition import PCA
 
 
 def display_figure(path):
-    """Display a PNG or SVG at a readable notebook width."""
     from base64 import b64encode
     from IPython.display import HTML, display
 
@@ -23,7 +22,6 @@ def display_figure(path):
     ))
 
 def plot_annotations(panels, annotation_colors, output_stem):
-    """Plot spatial annotations using the original T1 colour mapping."""
     output_stem = Path(output_stem)
     output_stem.parent.mkdir(parents=True, exist_ok=True)
     with plt.rc_context({'svg.fonttype': 'none', 'font.family': 'DejaVu Sans', 'font.size': 10}):
@@ -58,7 +56,6 @@ def plot_annotations(panels, annotation_colors, output_stem):
 
 
 def plot_embedding(embedding_cache, annotation_colors, output_stem):
-    """Show the full embedding projection and a small matrix excerpt."""
     output_stem = Path(output_stem)
     output_stem.parent.mkdir(parents=True, exist_ok=True)
     with np.load(embedding_cache, allow_pickle=False) as cache:
@@ -99,7 +96,6 @@ def plot_embedding(embedding_cache, annotation_colors, output_stem):
 
 
 def plot_resampling(source_path, prediction_path, output_stem):
-    """Show how many predicted cells share each source parent."""
     output_stem = Path(output_stem)
     output_stem.parent.mkdir(parents=True, exist_ok=True)
     source = ad.read_h5ad(source_path, backed='r')

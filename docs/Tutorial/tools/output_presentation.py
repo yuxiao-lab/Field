@@ -11,13 +11,11 @@ def text_value(value):
 
 
 def annotation_log_text(text):
-    """Refresh annotation wording in display views, keeping archived logs intact."""
     return text.replace('expression and frozen annotations saved',
                         'expression and predicted tissue annotations saved')
 
 
 def portable_text(text):
-    """Replace local account paths with portable display paths."""
     def replace(match):
         path = match.group(0)
         if '/site-packages/' in path:
@@ -28,7 +26,6 @@ def portable_text(text):
             return path.split('/Field/', 1)[1]
         return '<local-path>'
 
-    # A delimiter guard excludes slashes inside embedded image base64 payloads.
     return re.sub(r'(?<![A-Za-z0-9+/])/(?:data|home|mnt|Users)/[^\s"\'<>]+',
                   replace, text)
 
@@ -77,7 +74,6 @@ def _excerpt(lines, indices):
 
 
 def compact_stream(text):
-    """Keep sampled progress and final results, marking omitted log lines explicitly."""
     lines = _clean_lines(annotation_log_text(text))
     if not lines:
         return ''
@@ -125,13 +121,11 @@ def compact_stream(text):
     progress = [i for i, line in enumerate(lines)
                 if re.match(r'^(?:Loading weights:|\[embedding\]|\[rollout\])', line)]
     if progress:
-        # Keep each progress family at its first and last recorded update.
         for prefix in ('Loading weights:', '[embedding]', '[rollout]'):
             indices = [i for i in progress if lines[i].startswith(prefix)]
             if indices:
                 selected.update((indices[0], indices[-1]))
         other = [i for i in range(len(lines)) if i not in progress and not _WARNING.search(lines[i])]
-        # Preserve printed arrays, tables and evaluation summaries in full.
         selected.update(other)
         return _excerpt(lines, selected)
     if len(lines) > 18:
@@ -142,7 +136,6 @@ def compact_stream(text):
 
 
 def present_outputs(outputs):
-    """Return derived outputs with compact streams and unchanged figures and scores."""
     result, streams = [], []
 
     def flush():
@@ -161,7 +154,6 @@ def present_outputs(outputs):
         for mime in ('text/plain', 'text/html'):
             if mime in output.get('data', {}):
                 value = text_value(output['data'][mime])
-                # HTML placeholders must remain visible text, not unknown elements.
                 portable = portable_text(value)
                 if mime == 'text/html':
                     portable = re.sub(r'<(home|project|environment)>', r'&lt;\1&gt;', portable)
@@ -172,10 +164,8 @@ def present_outputs(outputs):
 
 
 def present_notebook(cells):
-    """Produce public notebook views while retaining raw-output provenance metadata."""
     cells = deepcopy(cells)
     for cell in cells:
-        # Preserve approved figures and scores; refresh only the displayed log wording.
         if cell.get('metadata', {}).get('field_publication_snapshot'):
             for output in cell.get('outputs', []):
                 if output.get('output_type') == 'stream':

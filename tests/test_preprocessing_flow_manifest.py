@@ -14,7 +14,6 @@ def make_inputs(tmp_path):
     for sample, n in [('source', 20), ('target', 24)]:
         full_n = n+6
         ids = np.array([f'{sample}_{i}' for i in range(full_n)])
-        # Full encoder rows have a different order from the reviewed unit H5AD.
         order = rng.permutation(full_n)
         xy = rng.normal(size=(full_n, 2)).astype(np.float32)
         q = rng.normal(size=(full_n, 512)).astype(np.float32)
@@ -56,7 +55,6 @@ def test_units_to_real_transport_to_complete_fm_batch(tmp_path):
 
 def test_human_fixed_original_frames_and_test_exclusion(tmp_path, monkeypatch):
     units, pairs, sections, caches, normalization = make_inputs(tmp_path)
-    # Add a test pair without needing to produce encoder caches for its inputs.
     test_pair = dict(pair_id='heldout',source_sample='test_source',target_sample='test_target',split='test',T1_stage='E12.5',T2_stage='E13.5')
     pairs = pd.concat([pairs, pd.DataFrame([test_pair])], ignore_index=True)
     test_unit = units.units.iloc[0].copy()
@@ -65,7 +63,6 @@ def test_human_fixed_original_frames_and_test_exclusion(tmp_path, monkeypatch):
     frames = tmp_path/'frames'
     frames.mkdir()
     for sample in ['source', 'target']:
-        # Deliberately different from QC-cache fitted coordinates.
         (frames/f'{sample}.json').write_text(json.dumps({'center':[10.123456789, 20.987654321], 'rms':3.4567890123,'scale_basis':'all original approved whole-section points'}))
     output = tmp_path/'humanflow'
     report = prepare_flow_manifest(units, pairs, sections, output, normalization_path=normalization,

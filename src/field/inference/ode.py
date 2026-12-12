@@ -5,7 +5,6 @@ import torch
 from ..common.sampling import _require_integer, _real_array
 
 def _rollout_input(value, name):
-    """Check finite float32 inputs once before allocating rollout batches."""
     if isinstance(value, torch.Tensor):
         if value.dtype == torch.bool or value.is_complex() or not torch.isfinite(value.float()).all().item():
             raise ValueError(f'{name} must contain finite real float32-compatible values')
@@ -23,7 +22,6 @@ def _rollout_input(value, name):
 @torch.inference_mode()
 def rollout(flow_model, states, context, features, dt, source_stage,
             target_stage, batch_size, device, *, steps=200, reverse=False):
-    """Integrate the original full and gene states with signed forward or reverse Euler time."""
     for name, value, minimum in (('steps', steps, 1), ('batch_size', batch_size, 1),
                                  ('source_stage', source_stage, 0), ('target_stage', target_stage, 0)):
         _require_integer(value, name, minimum)

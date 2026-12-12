@@ -38,7 +38,6 @@ LIVER_PHASES = dict(zip(LIVER_STEPS, ('preprocessing', 'preprocessing', 'review'
 
 
 def liver_cell_metadata(index, count=8):
-    """Identify each liver cell and the kernel phase that executed it."""
     steps = ('inputs', 'preprocessing_imports', 'roi_qc', 'icpc', *LIVER_STEPS[2:]) if count == 10 else LIVER_STEPS
     step = steps[index]
     phase = 'preprocessing' if step in ('preprocessing_imports', 'roi_qc', 'icpc') else LIVER_PHASES[step]
@@ -46,7 +45,6 @@ def liver_cell_metadata(index, count=8):
 
 
 def restore_liver_execution(root, cells):
-    """Verify the original execution before distributing its ROI/ICPC outputs."""
     from copy import deepcopy
     current = [cell for cell in cells if cell['cell_type'] == 'code']
     if len(current) == 8:
@@ -57,8 +55,6 @@ def restore_liver_execution(root, cells):
     combined['source'] = (''.join(current[2]['source']).rstrip('\n') + '\n'
                           + ''.join(current[3]['source'])).splitlines(True)
     legacy = [deepcopy(current[0]), combined, *deepcopy(current[4:])]
-    # Validate the historical reference against its original fixed review input.
-    # The new user-filled CSV cell has not been executed; do not attach old outputs to it.
     review_prefix = "decisions_file = output / 'icpc/review_decisions.csv'\n"
     review_code = ''.join(legacy[2]['source'])
     custom_review = review_code.startswith(review_prefix)
@@ -81,7 +77,6 @@ def restore_liver_execution(root, cells):
     execution['review_input_changed'] = custom_review
     execution['displayed_results_kind'] = 'historical_reference_not_current_review'
     outputs = legacy[1]['outputs']
-    # Split at the first verified figure: preceding logs belong to ROI/QC.
     boundary = 0
     if outputs:
         boundary = next((i + 1 for i, item in enumerate(outputs)
@@ -100,7 +95,6 @@ def restore_liver_execution(root, cells):
 
 
 def _restore_liver_execution_legacy(root, cells):
-    """Restore verified completed liver cells while leaving unfinished cells empty."""
     root = Path(root).resolve()
     published = restore_publication(root, 'liver_quickstart', cells)
     if published is not None:
@@ -175,7 +169,6 @@ def _restore_liver_execution_legacy(root, cells):
 
 
 def notebook_markdown(text):
-    """Omit marked figure and log previews supplied by notebook execution outputs."""
     text = re.sub(
         r'<!-- notebook: runtime-figure -->\s*\n!\[[^\]]*\]\([^\n]+\)\s*\n?',
         '', text,
@@ -187,7 +180,6 @@ def notebook_markdown(text):
 
 
 def notebook_payload(cells, prefix='field'):
-    """Create an unexecuted notebook with stable cell identifiers."""
     for index, cell in enumerate(cells):
         cell['id'] = f'{prefix}-{index + 1:03d}'
     return dict(cells=cells, nbformat=4, nbformat_minor=5,
@@ -197,7 +189,6 @@ def notebook_payload(cells, prefix='field'):
 
 
 def restore_main_execution(root, cells):
-    """Restore completed mouse outputs only when every executed code cell still matches."""
     published = restore_publication(root, 'mouse_prediction', cells)
     if published is not None:
         return published
@@ -256,7 +247,6 @@ def restore_main_execution(root, cells):
 
 
 def mouse_visual_notebook(manifest):
-    """Build a linear replay notebook using the completed mouse tutorial outputs."""
     def markdown(text):
         return dict(cell_type='markdown', metadata={}, source=text.splitlines(True))
 
@@ -291,7 +281,6 @@ def mouse_visual_notebook(manifest):
 
 
 def visual_notebook(example, manifest):
-    """Build linear plotting cells from a saved-results example manifest."""
     if example == 'mouse_prediction':
         return mouse_visual_notebook(manifest)
 
@@ -336,7 +325,6 @@ def visual_notebook(example, manifest):
 
 
 def sync_visual_notebooks(root):
-    """Generate one visual replay notebook for each documented example."""
     examples = []
     for example, filename in VISUAL_EXAMPLES.items():
         folder = root / 'examples' / example
@@ -356,7 +344,6 @@ def sync_visual_notebooks(root):
 
 
 def sync_additional_notebooks(root):
-    """Build additional linear tutorials from their Markdown code blocks."""
     generated = []
     for source, filename in ADDITIONAL_TUTORIALS.items():
         text = (root / source).read_text()

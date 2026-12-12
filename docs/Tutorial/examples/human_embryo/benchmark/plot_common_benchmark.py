@@ -33,7 +33,6 @@ STYLE = {'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'
 
 
 def load_scores(source_data):
-    """Validate equal matched cohorts and native score scales before plotting."""
     source_data = Path(source_data)
     path = source_data / 'matched_per_mapping_scores.csv' if source_data.is_dir() else source_data
     frame = pd.read_csv(path, float_precision='round_trip')
@@ -70,7 +69,6 @@ def load_scores(source_data):
 
 
 def draw_axis(ax, frame, task):
-    """Draw 50 grouped boxes with every paired score and an arithmetic-mean diamond."""
     data = frame[frame.task.eq(task)]
     offsets = np.linspace(-.30, .30, len(METHODS))
     ax.set_axisbelow(True)
@@ -110,7 +108,6 @@ def draw_axis(ax, frame, task):
 
 
 def legend(fig, *, anchor, size=7):
-    """Use dark, opaque legend colours consistent with the previous benchmark figures."""
     result = fig.legend([Patch(facecolor=DARK[method], edgecolor='none') for method in METHODS],
                         [LABELS[method] for method in METHODS], ncol=5, loc='upper right',
                         bbox_to_anchor=anchor, fontsize=size, columnspacing=1.1,
@@ -121,7 +118,6 @@ def legend(fig, *, anchor, size=7):
 
 
 def save(fig, output, stem):
-    """Save editable vectors and a PNG after checking all visible text stays on canvas."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     outside = []
@@ -147,7 +143,6 @@ def save(fig, output, stem):
 
 
 def plot(source_data, output):
-    """Render both task panels and their combined overview from one portable score table."""
     source, frame = load_scores(source_data)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)

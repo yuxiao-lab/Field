@@ -11,7 +11,6 @@ def module(path):
     return result
 
 def _plot_step(step_id, output_dir):
-    """Render one documented step without running training, prediction or evaluation."""
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     if step_id == 'benchmark':
@@ -34,7 +33,6 @@ def _plot_step(step_id, output_dir):
 
 
 def plot_step(step_id, output_dir):
-    """Redraw one step with isolated figure styles and unchanged bundled source data."""
     import matplotlib as mpl
     with mpl.rc_context(rc=mpl.rcParamsDefault):
         return _plot_step(step_id, output_dir)

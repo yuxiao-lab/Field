@@ -191,7 +191,6 @@ def extract(config, output):
 
 
 def export_parameters(run, model, arm, transport_row, output):
-    """Save current example parameters without server-specific file paths."""
     read = lambda p: json.loads(Path(p).read_text())
     plan = read(model / 'PLAN.json')
     fm = read(model / 'fm/config.json')

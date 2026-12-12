@@ -11,7 +11,6 @@ _FORMATS = {'.svg', '.pdf', '.png', '.tif', '.tiff', '.jpg', '.jpeg', '.eps', '.
 
 
 def output_path(value, dpi):
-    """Validate an explicit figure filename and positive resolution before rendering."""
     path = Path(value)
     if isinstance(dpi, bool) or not isinstance(dpi, Real) or not math.isfinite(dpi) or dpi <= 0:
         raise ValueError('dpi must be finite and positive')
@@ -23,7 +22,6 @@ def output_path(value, dpi):
 
 
 def save_figure(fig, path, dpi, *, bbox_inches='tight'):
-    """Render to a temporary sibling and publish without overwriting an existing file."""
     path = output_path(path, dpi)
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(prefix='.'+path.stem+'-', suffix=path.suffix, dir=path.parent)

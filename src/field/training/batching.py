@@ -23,8 +23,6 @@ def _integer(value, name, minimum):
 
 
 class PreloadedSectionReader:
-    """Keep selected read-only arrays and column maps available to worker threads."""
-
     def __init__(self, root, genes, sections, reference_reader_cls):
         self.root = Path(root)
         self.genes = np.asarray(genes).astype(str)
@@ -59,7 +57,6 @@ class PreloadedSectionReader:
 
 
 def build_section_metadata(data, n_genes):
-    """Cache sparse eligibility and an immutable native-to-output column map."""
     n_genes = _integer(n_genes, 'n_genes', 0)
     counts, columns = data['counts'], np.asarray(data['columns'])
     reasons = []
@@ -88,8 +85,6 @@ def build_section_metadata(data, n_genes):
 
 
 class SparsePreloadedSectionReader(PreloadedSectionReader):
-    """Preload read-only sections and their sparse conversion eligibility."""
-
     def __init__(self, root, genes, sections, reference_reader_cls):
         started = time.perf_counter()
         super().__init__(root, genes, sections, reference_reader_cls)
@@ -103,7 +98,6 @@ class SparsePreloadedSectionReader(PreloadedSectionReader):
 
 
 def sparse_expression_block(data, ids, metadata):
-    """Return full-panel float16 rows, or None when dense semantics are required."""
     if not metadata['eligible']:
         return None
     libraries = data['library_size'][ids]
@@ -122,11 +116,9 @@ def sparse_expression_block(data, ids, metadata):
     selected = sub.data[keep]
     if np.iscomplexobj(selected) or not np.isfinite(selected).all() or np.any(selected < 0):
         return None
-    # Dense CSR conversion adds to +0, including explicitly stored negative zero.
     keep &= sub.data != 0
     row_ids, output_columns = row_ids[keep], output_columns[keep]
     values = sub.data[keep].astype(np.float32)
-    # Keep the original division dtype and in-place float32 rounding before log1p.
     values *= scale[row_ids]
     np.log1p(values, out=values)
     output = np.zeros((len(ids), metadata['n_genes']), np.float16)
@@ -135,7 +127,6 @@ def sparse_expression_block(data, ids, metadata):
 
 
 def read_expression(original, start, stop):
-    """Read expression in original row order, falling back for unsupported slices."""
     reader = getattr(original, 'reader', None)
     if not hasattr(reader, 'fast_metadata') or getattr(original, 'kind', None) != 'expression':
         return original[start:stop]
@@ -195,8 +186,6 @@ def _validated_group(split, group):
 
 
 class ThreadedBatchPreparer:
-    """Prepare float16 chunks in stable order with serialized preparation and close."""
-
     def __init__(self, workers=4, pin_memory=True, combine='concatenate'):
         self.workers = _integer(workers, 'workers', 1)
         if combine not in ('concatenate', 'preallocate'):
@@ -231,7 +220,6 @@ class ThreadedBatchPreparer:
                 futures.append(self.executor.submit(function, item))
             return [future.result() for future in futures]
         finally:
-            # A failed chunk must not leave sibling tasks reading or writing a batch.
             for future in futures:
                 future.cancel()
             wait(futures)
@@ -284,8 +272,6 @@ class ThreadedBatchPreparer:
 
 
 class SparseBatchPreparer(ThreadedBatchPreparer):
-    """Optimize eligible sparse values while preserving original loss boundaries."""
-
     def __init__(self, workers=4, pin_memory=True, combine='concatenate', subchunk_rows=None):
         self.subchunk_rows = (None if subchunk_rows is None
                               else _integer(subchunk_rows, 'subchunk_rows', 1))
@@ -302,7 +288,6 @@ class SparseBatchPreparer(ThreadedBatchPreparer):
 
 
 def original_cpu_batch(split, group):
-    """Prepare the original ordered batch without requiring pinned CPU memory."""
     group = tuple(group)
     q = np.concatenate([split.embedding[start:stop] for start, stop, _ in group])
     x = np.concatenate([split.expression[start:stop] for start, stop, _ in group])

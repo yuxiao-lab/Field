@@ -14,8 +14,6 @@ from scipy.spatial import cKDTree
 
 @dataclass
 class TissueROIResult:
-    """ROI masks and component statistics in original row order."""
-
     core_mask: np.ndarray
     roi_mask: np.ndarray
     component_labels: np.ndarray
@@ -32,7 +30,6 @@ class TissueROIResult:
 
 
 def _labels(points, radius):
-    """Label radius-connected sites, grouping duplicate coordinates together."""
     if not len(points):
         return np.empty(0, dtype=np.int64)
     sites, inverse = np.unique(points, axis=0, return_inverse=True)
@@ -59,7 +56,6 @@ def tissue_roi_mask(
     area_grid_size=None,
     keep_connected_roi=True,
 ):
-    """Select a tissue core and expand its spatial context."""
     xy = np.asarray(coordinates, dtype=float)
     tissue = np.asarray(tissue_mask)
     if xy.ndim != 2 or xy.shape[1] != 2 or len(xy) < 1 or not np.isfinite(xy).all():
@@ -159,7 +155,6 @@ def tissue_roi_mask(
 def select_tissue_roi(
     source, *, tissue_key="celltype", tissue_label="Liver", spatial_key="spatial", **options
 ):
-    """Select an ROI from AnnData or H5AD without loading expression."""
     if isinstance(source, (str, Path)):
         import h5py
         from anndata._io.specs import read_elem

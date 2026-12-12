@@ -39,7 +39,6 @@ class DecoderTrainingConfig:
     resume: bool = True
 
     def __post_init__(self):
-        """Reject invalid runtime settings without changing the scientific defaults."""
         for name in ('epochs', 'input_dim', 'width', 'expansion', 'cells_per_slice',
                      'slices_per_batch', 'workers', 'torch_threads', 'checkpoint_every'):
             _integer(getattr(self, name), name, minimum=1)
@@ -75,13 +74,11 @@ class DecoderTrainingConfig:
 
 
 def _integer(value, name, minimum=0):
-    """Require an exact integer instead of silently truncating a runtime setting."""
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral) or value < minimum:
         raise ValueError(f'{name} must be an integer >= {minimum}')
 
 
 def _normalization(panel, statistics):
-    """Validate gene order and the float16 statistics used by the frozen objective."""
     raw_genes = np.load(panel, allow_pickle=False)
     if raw_genes.ndim != 1 or not len(raw_genes) or raw_genes.dtype.kind not in 'US':
         raise ValueError('Decoder gene panel must be a nonempty string vector')
@@ -106,7 +103,6 @@ def _normalization(panel, statistics):
 
 
 def _validate_split(split, name, input_dim, n_genes):
-    """Check complete cell coverage, masks and source identities before model allocation."""
     if split is None:
         if name == 'train':
             raise ValueError('No training cells')
@@ -208,7 +204,6 @@ def _validate_split(split, name, input_dim, n_genes):
 
 
 def _resume_payload(output, signature, cfg, validation):
-    """Validate checkpoint metadata before seeding or modifying an existing run."""
     path = output/'resume_full_model_optimizer.pt'
     has_artifacts = (any(output.glob('decoder_epoch_*.pt'))
                      or (output/'best_decoder_checkpoint.pt').exists()
@@ -250,7 +245,6 @@ def _resume_payload(output, signature, cfg, validation):
 
 
 def initialize_decoder(model, initialization='scratch', checkpoint=None):
-    """Initialize scratch weights or train only new expression heads on a frozen body."""
     if initialization == 'scratch':
         if checkpoint is not None:
             raise ValueError('Scratch initialization cannot use a pretrained checkpoint')
@@ -294,7 +288,6 @@ def decoder_body_hash(model):
 
 
 def split_identity(split):
-    """Hash actual selected cell order/masks and immutable cache identities."""
     if split is None:
         return None
     h = hashlib.sha256(json.dumps(split.ranges, sort_keys=True, default=str).encode())
@@ -323,7 +316,6 @@ def split_identity(split):
 def train_decoder(prepared_root, output_dir, config=None, *, gene_panel=None,
                   statistics_path=None, pretrained_checkpoint=None,
                   train_split=None, val_split=None):
-    """Train the unchanged decoder objective with validated inputs and resumable epoch state."""
     cfg = config or DecoderTrainingConfig()
     if not isinstance(cfg, DecoderTrainingConfig):
         raise TypeError('config must be DecoderTrainingConfig')

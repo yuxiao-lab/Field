@@ -29,11 +29,6 @@ def membership_hash(ids):
 
 
 def match_recorded_decisions(reviews, recorded_csv, output_csv):
-    """Map by stable cell membership, never by a potentially reused cluster number.
-
-    Unmatched clusters remain blank for image review. Model-origin decisions keep
-    their recorded attribution; they are not relabelled as human confirmations.
-    """
     import h5py
     from anndata.io import read_elem
     destination = Path(output_csv)
@@ -76,7 +71,6 @@ def match_recorded_decisions(reviews, recorded_csv, output_csv):
 
 
 def build_units(reviewed_pairs, decisions_csv, output, **options):
-    """Exclude only explicitly reviewed standalone single units, retaining grid/whole cells."""
     decisions = pd.read_csv(decisions_csv, keep_default_na=False)
     if not decisions.training_label.isin(['label1', 'label2']).all():
         raise ValueError('Complete cluster review before building units')
@@ -113,7 +107,6 @@ def training_arguments(output, resource_dir, model):
 
 
 def normalization_input(resource_dir, model):
-    """Scratch fits train-only moments; transfer uses the parent mouse moments."""
     if model not in ('scratch', 'transfer'):
         raise ValueError("model must be 'scratch' or 'transfer'")
     return Path(resource_dir) / 'model/normalization.npz' if model == 'transfer' else None

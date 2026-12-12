@@ -15,7 +15,6 @@ def _matrix_sqrt_psd(covariance: np.ndarray, inverse: bool = False) -> np.ndarra
 
 
 def affine_align_spatial(source: np.ndarray, target: np.ndarray) -> np.ndarray:
-    """Match spatial means and covariances for the transport cost only."""
     source, target = np.asarray(source), np.asarray(target)
     if (source.ndim != 2 or target.ndim != 2 or source.shape[1] != 2
             or target.shape[1] != 2 or min(len(source), len(target)) < 2):
@@ -38,7 +37,6 @@ def rbf_nonrigid_align_spatial(
     grid_size: int = 5,
     sigma: Optional[float] = None,
 ) -> np.ndarray:
-    """Apply covariance alignment followed by smooth local mean displacement."""
     aligned = affine_align_spatial(source, target)
     minima = np.minimum(aligned.min(axis=0), target.min(axis=0))
     maxima = np.maximum(aligned.max(axis=0), target.max(axis=0))
@@ -66,7 +64,6 @@ def align_spatial_for_cost(
     target: np.ndarray,
     method: str = "none",
 ) -> np.ndarray:
-    """Choose the explicitly requested coordinate alignment for transport costs."""
     if method == "none":
         return source
     if method == "affine":

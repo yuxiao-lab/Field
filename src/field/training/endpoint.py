@@ -39,7 +39,6 @@ def _cache_signature(folder, record):
 
 
 def _indices(values, size=None, unique=False):
-    """Validate exact cell indices before casting or indexing cached populations."""
     values = np.asarray(values)
     if (values.ndim != 1 or not len(values) or values.dtype.kind not in 'iu'
             or (values < 0).any() or values.max() > np.iinfo(np.int64).max
@@ -50,7 +49,6 @@ def _indices(values, size=None, unique=False):
 
 
 def _finite_array(value, name, shape=None, float32=False):
-    """Validate array geometry and finite values in bounded blocks."""
     value = np.asarray(value)
     if (value.dtype.kind != 'f' or (shape is not None and value.shape != tuple(shape))
             or (float32 and value.dtype != np.float32)):
@@ -63,7 +61,6 @@ def _finite_array(value, name, shape=None, float32=False):
 
 
 def _features(features, row):
-    """Check time and stage metadata without changing the original feature values."""
     if not callable(features):
         raise ValueError('Endpoint rollout requires an explicit feature provider')
     feature, dt, st1, st2 = features(row)
@@ -79,7 +76,6 @@ def _features(features, row):
 
 
 def _cache_arrays(folder, record=None, *, metadata_signature=None):
-    """Fully verify published caches once per process while every file signature remains unchanged."""
     if record is not None:
         expected = record.get('files')
         if not isinstance(expected, dict) or set(expected) != set(_CACHE_FILES):
@@ -131,7 +127,6 @@ def _cache_arrays(folder, record=None, *, metadata_signature=None):
 
 
 def gene_rollout(model, folder, indices, row, gradients=False, amp=False, *, features=None):
-    """Integrate the original 200 gene steps with optional 20-step activation checkpoints."""
     if not isinstance(gradients, (bool, np.bool_)) or not isinstance(amp, (bool, np.bool_)):
         raise ValueError('Endpoint gradients and amp flags must be boolean')
     folder = Path(folder)
@@ -172,7 +167,6 @@ def gene_rollout(model, folder, indices, row, gradients=False, amp=False, *, fea
 
 def auxiliary(model, decoder, store, folder, row, qmean, qstd, rng, count,
               enabled, gradients=True, *, features=None):
-    """Evaluate sampled endpoint losses through the frozen decoder's input Jacobian."""
     enabled = validate_loss_names(enabled)
     if isinstance(count, (bool, np.bool_)) or not isinstance(count, Integral) or count < 1:
         raise ValueError('Endpoint sample count must be a positive integer')
@@ -225,7 +219,7 @@ def auxiliary(model, decoder, store, folder, row, qmean, qstd, rng, count,
     target_rows = _finite_array(store.rows(row.T2_h5ad, target_ids), 'target expression', (len(target_ids), len(genes)))
     _finite_array(target_geometry[target_ids], 'target coordinates', (len(target_ids), 2))
     target = torch.tensor(target_rows[:, mask], device=device)
-    model.eval()  # Keep eval mode through checkpoint recomputation and backward.
+    model.eval()
     q = gene_rollout(model, folder, indices, row, gradients=gradients, amp=True, features=features)
     raw = q * qstd + qmean
     decoded = []
@@ -252,7 +246,6 @@ def auxiliary(model, decoder, store, folder, row, qmean, qstd, rng, count,
 
 
 def cache_endpoint(row, cache_root, store, frozen, dataset, features, identity):
-    """Publish a verified source-only 200-step baseline cache after every array is complete."""
     pair_id, split = str(row.pair_id), str(row.split)
     if split not in ('train', 'val') or not pair_id or Path(pair_id).name != pair_id or pair_id in ('.', '..'):
         raise ValueError('Endpoint cache requires a safe pair ID and a train/val split')

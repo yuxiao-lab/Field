@@ -24,14 +24,12 @@ def _sample_rows(x: np.ndarray, limit: int, rng: np.random.Generator) -> np.ndar
 
 
 def _metric_rng(seed: int, metric: str) -> np.random.Generator:
-    """Stable metric-specific randomness; metrics cannot perturb each other."""
     digest = hashlib.blake2b(metric.encode("utf-8"), digest_size=8).digest()
     offset = int.from_bytes(digest, "little")
     return np.random.default_rng((int(seed) + offset) % (2**63 - 1))
 
 
 def _squared_euclidean(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """Pairwise squared distances without materializing an N x M x D array."""
     a = np.asarray(a, dtype=np.float32)
     b = np.asarray(b, dtype=np.float32)
     dist2 = np.sum(a * a, axis=1, keepdims=True) + np.sum(b * b, axis=1)[None, :] - 2.0 * (a @ b.T)
@@ -115,7 +113,6 @@ def _occupancy(coords: np.ndarray, grid_size: int) -> set[tuple[int, int]]:
 
 
 def _canonicalize_ods_2d(coords: np.ndarray) -> np.ndarray:
-    """Preserve spatial handedness using the original human ODS-only correction."""
     c = np.asarray(coords, dtype=np.float64)
     c = c - c.mean(0, keepdims=True)
     r = float(np.sqrt(np.sum(c * c, axis=1).mean()))
@@ -129,12 +126,9 @@ def _canonicalize_ods_2d(coords: np.ndarray) -> np.ndarray:
 
 
 def occupancy_dice_2d(pred_c: np.ndarray, true_c: np.ndarray, grid_size: int = 16) -> float:
-    """ODS Dice with the original human right-handed PCA correction."""
     pred_z = _canonicalize_ods_2d(pred_c)
     true_z = _canonicalize_ods_2d(true_c)
     true_occ = _occupancy(true_z, grid_size)
-    # A right-handed basis makes the remaining sign ambiguity a proper rotation.
-    # Flipping one PCA axis alone would incorrectly credit reflected shapes.
     score = 0.0
     for signs in ((1.0, 1.0), (-1.0, -1.0)):
         pred_occ = _occupancy(pred_z * np.asarray(signs), grid_size)
@@ -159,7 +153,6 @@ def _distance(value: float, ceiling: float, metric: str) -> float:
 
 
 def metric_skill(value: float, floor: float, ceiling: float, metric: str) -> float:
-    """Official-style hyperbolic calibration: floor maps to 0.5, ceiling to 1."""
     if not all(math.isfinite(x) for x in (value, floor, ceiling)):
         return 0.0
     d_value = _distance(value, ceiling, metric)
@@ -172,7 +165,6 @@ def metric_skill(value: float, floor: float, ceiling: float, metric: str) -> flo
 
 
 def target_halves(labels, rng):
-    """V57/V68 per-label random split; singleton classes go to the left."""
     left, right = [], []
     for label in np.unique(labels):
         indices = rng.permutation(np.flatnonzero(labels == label))

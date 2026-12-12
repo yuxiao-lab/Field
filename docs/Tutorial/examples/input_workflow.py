@@ -27,7 +27,6 @@ def _table(value):
 
 
 def read_input_pairs(path, path_base):
-    """Resolve original section paths and validate the fixed pair-level split."""
     from field.data_preprocessing import validate_pair_manifest, audit_slice_split_overlap
     pairs = _table(path)
     required = {'source_h5ad', 'target_h5ad', 'source_stage', 'target_stage', 'split'}
@@ -60,7 +59,6 @@ def _section_inputs(pairs):
 
 
 def prepare_sections(pairs, orientation_json, output, *, roi=None, qc=None):
-    """Write oriented sections, original whole-section frames and independent one-pass QC copies."""
     import anndata as ad
     from field.data_preprocessing import apply_spatial_transform, select_tissue_roi, filter_source
     output = _new_directory(output)
@@ -107,7 +105,6 @@ def prepare_sections(pairs, orientation_json, output, *, roi=None, qc=None):
 
 
 def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=None, cluster_key='final_label'):
-    """Run paired ICPC and spatial cleanup, then export review packets and an unfilled decision table."""
     import anndata as ad
     from field.data_preprocessing import run_icpc, clean_spatial_components, prepare_cluster_review
     output = _new_directory(output)
@@ -142,11 +139,9 @@ def preprocess_pairs(pairs, sections, output, *, icpc_options, cleanup_options=N
 
 
 def apply_manual_review(reviews, decisions_csv, output, *, cluster_key='final_label'):
-    """Apply complete explicit human label decisions to new copies without dropping label2 cells."""
     import anndata as ad
     from field.common.io import sha256
     reviews = _table(reviews)
-    # Fixed tutorial decisions carry a portable fingerprint of their ICPC inputs.
     if isinstance(decisions_csv, (str, Path)):
         receipt_path = Path(decisions_csv).with_suffix('.manifest.json')
         if receipt_path.is_file():
@@ -217,7 +212,6 @@ def apply_manual_review(reviews, decisions_csv, output, *, cluster_key='final_la
 
 
 def build_units(pairs, output, *, grid_sizes=(6, 5, 4), **options):
-    """Export current Field single, grid and whole units with their inherited pair splits."""
     from field.data_preprocessing import build_training_units, validate_training_units, inherit_unit_splits
     output = _new_directory(output)
     pairs = _table(pairs)
@@ -235,7 +229,6 @@ def build_units(pairs, output, *, grid_sizes=(6, 5, 4), **options):
 
 
 def canonical_sections(pairs, sections, output, *, count_layer='counts'):
-    """Deduplicate reviewed cell populations while retaining original full-gene counts and library sizes."""
     import anndata as ad
     pairs, sections = _table(pairs), _table(sections)
     output = _new_directory(output)
@@ -283,7 +276,6 @@ def canonical_sections(pairs, sections, output, *, count_layer='counts'):
 
 
 def prepare_encoder_mean(sections, output, encoder_options):
-    """Fit the human technology mean from unique complete canonical training sections."""
     import anndata as ad
     from field.encoder import gene_mapping, align_human_counts, fit_technology_mean
     output = _new_directory(output)
@@ -316,7 +308,6 @@ def prepare_encoder_mean(sections, output, encoder_options):
 
 
 def encode_sections(sections, output, encoder_options):
-    """Generate and validate a new frozen embedding for every development section."""
     import anndata as ad
     from field.encoder import embed_source, validate_source_embedding
     output = _new_directory(output)
@@ -336,7 +327,6 @@ def encode_sections(sections, output, encoder_options):
 
 
 def prepare_training_resources(pairs, sections, encoded, output, *, count_layer='counts'):
-    """Build decoder and endpoint resources from fresh embeddings and reviewed parent populations."""
     import anndata as ad
     from field.common.io import sha256
     from field.training.cache_io import convert_mmap
@@ -466,7 +456,6 @@ def prepare_training_resources(pairs, sections, encoded, output, *, count_layer=
 
 
 def prepare_normalization(encoded, sections, output, *, pretrained=None):
-    """Use frozen mouse normalization or fit the original streaming moments on training sections only."""
     from field.common.io import sha256
     output = _new_directory(output)
     destination = output / 'normalization.npz'
@@ -501,7 +490,6 @@ def prepare_normalization(encoded, sections, output, *, pretrained=None):
 
 
 def fit_stage_scales(pairs, sections, output_path):
-    """Fit each transition scale as the geometric median of training whole-section RMS ratios."""
     lookup = _table(sections).set_index('section')
     transitions = {}
     for row in _table(pairs).query("split == 'train'").itertuples(index=False):
@@ -522,7 +510,6 @@ def fit_stage_scales(pairs, sections, output_path):
 
 
 def prediction_scale(pair, scale_resource):
-    """Read a fitted training transition scale without consulting the test target geometry."""
     row = pair.to_dict() if hasattr(pair, 'to_dict') else dict(pair)
     start = row.get('T1_stage', row.get('source_stage'))
     end = row.get('T2_stage', row.get('target_stage'))
@@ -533,7 +520,6 @@ def prediction_scale(pair, scale_resource):
 
 
 def prepare_evaluation_expression(source, output_path, *, count_layer='counts'):
-    """Write a full-population log1p(CP10K) copy from original counts for evaluation and expression plots."""
     import anndata as ad
     from field.common.io import sha256
     source, output_path = Path(source).resolve(), Path(output_path).resolve()
@@ -559,7 +545,6 @@ def prepare_evaluation_expression(source, output_path, *, count_layer='counts'):
 
 
 def bind_transport(prepared, flow_dir, *, endpoint_root):
-    """Bind one model's accepted OT manifest to the shared freshly generated expression resources."""
     prepared, flow_dir = Path(prepared).resolve(), Path(flow_dir).resolve()
     output = _new_directory(endpoint_root)
     for name in ('data', 'resources', 'decoder', 'frames', 'sections.json'):

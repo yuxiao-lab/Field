@@ -5,7 +5,6 @@ from pathlib import Path
 
 
 def validate_configuration_refresh(root, manifest, recorded):
-    """Require identical model parameters and unchanged cells outside configuration."""
     if 'configuration_refresh' not in manifest:
         return None
 

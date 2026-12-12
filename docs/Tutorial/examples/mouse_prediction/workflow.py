@@ -6,7 +6,6 @@ import pandas as pd
 
 
 def load_downstream(source_dir=None):
-    """Read stored spatial frames, parent identities and summary tables without inference."""
     root = Path(source_dir) if source_dir else Path(__file__).parent / 'source_data'
     records = json.loads((root / 'frames.json').read_text())
     frames = []

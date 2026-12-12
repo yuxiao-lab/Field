@@ -150,7 +150,6 @@ def _sparse_sinkhorn_unbalanced(
     max_iter: int,
     tolerance: float,
 ) -> tuple[sparse.csr_matrix, float, int, bool, float]:
-    """Solve sparse KL-unbalanced OT and return its checked log-scaling residual."""
     if not np.isfinite((reg, reg_m, tolerance)).all() or tolerance <= 0 or max_iter < 1:
         raise ValueError("Sparse UOT requires finite regularizers, positive tolerance and iterations")
     if not np.isfinite(cost).all() or np.any(np.asarray(cost) < 0):
@@ -227,7 +226,6 @@ def solve_sparse_whole_slice_uot(
     tolerance: float = 1e-4,
     n_jobs: int = 1,
 ) -> SparseUOTResult:
-    """Approximate full-slice UOT while keeping every cell eligible."""
     z0 = np.asarray(z0, dtype=np.float32)
     z1 = np.asarray(z1, dtype=np.float32)
     if z0.ndim != 2 or z1.ndim != 2 or z0.shape[1] != z1.shape[1]:

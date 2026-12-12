@@ -32,7 +32,7 @@ def test_occupied_area_not_point_count_with_duplicates():
     small=np.repeat([[20.,20.]],30,axis=0)
     main=np.array([[0.,0.],[0.,1.],[1.,0.],[1.,1.]])
     xy=np.concatenate([main,small]);r=tissue_roi_mask(xy,np.ones(len(xy),bool),margin=0)
-    assert r.core_mask.sum()==4  # 4 occupied area bins beat 30 duplicate points.
+    assert r.core_mask.sum()==4
     assert r.components.iloc[0].occupied_bins==4
 
 

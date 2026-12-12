@@ -11,7 +11,6 @@ import random
 
 
 def _load_backend():
-    """Load ICPC dependencies only when the pipeline is invoked."""
     try:
         from ._icpc import core
     except ImportError as error:
@@ -25,7 +24,6 @@ def _load_backend():
 
 
 def _integer(value, name, *, minimum=1, optional=False):
-    """Validate integer settings before creating run outputs."""
     if value is None and optional:
         return
     if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
@@ -50,7 +48,6 @@ def run_icpc(
     write_final_h5ad=True,
     **config_overrides,
 ):
-    """Run ICPC on two or three named H5ADs and return results with run provenance."""
     import numpy as np
 
     if not isinstance(sample_files, Mapping):
@@ -161,7 +158,6 @@ def run_icpc(
     log = output / "ICPC_RUN.json"
 
     def save_record():
-        """Write the current run status and configuration."""
         log.write_text(json.dumps(record, indent=2) + "\n")
 
     save_record()

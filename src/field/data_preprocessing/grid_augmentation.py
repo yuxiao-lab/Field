@@ -18,7 +18,6 @@ class GridAugmentationResult:
 
 
 def _validate_grid_options(grid_size, min_cells_per_grid, min_cells_per_unit, similarity_threshold):
-    """Validate grid options and normalize numeric metadata to Python scalars."""
     for name, value, lower in (
         ('grid_size', grid_size, 2),
         ('min_cells_per_grid', min_cells_per_grid, 1),
@@ -37,7 +36,6 @@ def _validate_grid_options(grid_size, min_cells_per_grid, min_cells_per_unit, si
 
 
 def _training_cell_table(data, cluster_key, eligibility_key, label_key=None):
-    """Read validated training membership and original coordinates without accessing expression."""
     for key in [cluster_key, eligibility_key] + ([label_key] if label_key else []):
         if key not in data.obs:
             raise KeyError(f'Missing obs column: {key}')
@@ -110,7 +108,6 @@ def _cell_table(adata, grid_size: int, cluster_key: str, eligibility_key: str,
     })
     if cells['cell_id'].duplicated().any():
         raise ValueError('Cell IDs are not unique within a slice')
-    # Deterministic tie break by grid ID, matching the old dominant-bin idea.
     counts = cells.groupby(['cluster', 'cell_grid_id'], sort=True).size().rename('n').reset_index()
     dominant = counts.sort_values(['cluster', 'n', 'cell_grid_id'],
                                   ascending=[True, False, True]).drop_duplicates('cluster')
@@ -174,7 +171,6 @@ def augment_grid_units(source, target, grid_size: int, *,
                        min_cells_per_grid: int = 10,
                        min_cells_per_unit: int = 10,
                        similarity_threshold: float = 0.60) -> GridAugmentationResult:
-    """Select paired complete-cluster memberships using each source macro's cluster labels."""
     grid_size, min_cells_per_grid, min_cells_per_unit, similarity_threshold = _validate_grid_options(
         grid_size, min_cells_per_grid, min_cells_per_unit, similarity_threshold)
     src, sg = _cell_table(source, grid_size, cluster_key, eligibility_key,

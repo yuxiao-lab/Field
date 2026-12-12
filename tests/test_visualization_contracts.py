@@ -78,7 +78,6 @@ def _plot(kind, output, **kwargs):
 def test_marker_matrix_matches_numpy_for_backed_and_memory_views(
     tmp_path, storage, row_mode, column_mode
 ):
-    # Cross multiple CSR row blocks; each cell/gene pair has a distinct, exact value.
     values = np.arange(2053 * 5, dtype=np.float64).reshape(2053, 5) / 4
     rows = {
         "all": slice(None),

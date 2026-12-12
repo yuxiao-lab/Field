@@ -10,7 +10,6 @@ from field.transport.pair_builders import _solver_convergence_diagnostics
 
 
 def _toy_inputs():
-    """Return deterministic nondegenerate latent and spatial populations."""
     rng = np.random.default_rng(13)
     return (rng.normal(size=(20, 8)), rng.normal(size=(24, 8)),
             rng.normal(size=(20, 2)), rng.normal(size=(24, 2)),

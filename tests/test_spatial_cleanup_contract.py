@@ -16,7 +16,6 @@ TABLE_COLUMNS = [
 
 
 def _line(values):
-    """Place manually specified positions on a two-dimensional horizontal line."""
     values = np.asarray(values, dtype=float)
     return np.column_stack((values, np.zeros(len(values))))
 
@@ -178,12 +177,10 @@ def test_finite_coordinates_cannot_produce_an_infinite_radius(positions, radius_
 
 
 def _dense(matrix):
-    """Return matrix values for exact payload comparisons."""
     return matrix.toarray() if sparse.issparse(matrix) else np.asarray(matrix)
 
 
 def _assert_payload_equal(actual, expected):
-    """Check each aligned AnnData payload without depending on internal storage."""
     np.testing.assert_array_equal(_dense(actual.X), _dense(expected.X))
     pd.testing.assert_frame_equal(actual.obs, expected.obs)
     pd.testing.assert_frame_equal(actual.var, expected.var)
@@ -199,7 +196,6 @@ def _assert_payload_equal(actual, expected):
 
 
 def _payload_adata(sparse_x):
-    """Build distinctive expression, metadata and raw payloads for seven cells."""
     matrix = np.arange(21, dtype=float).reshape(7, 3) + 0.125
     obs = pd.DataFrame({
         'annotation': pd.Categorical(['a'] * 7, categories=['a'], ordered=True),

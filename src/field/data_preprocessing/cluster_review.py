@@ -100,7 +100,6 @@ def _pair_id(value):
 
 @contextmanager
 def _new_output(path):
-    """Publish a new directory only after every output has been written."""
     path = Path(path).resolve()
     if path.exists():
         raise FileExistsError(path)
@@ -117,7 +116,6 @@ def _new_output(path):
 
 
 def _input_metadata(path, cluster_key):
-    """Read and fingerprint review membership and coordinates without loading expression."""
     import h5py
     import numpy as np
     from anndata._io.specs import read_elem
@@ -154,7 +152,6 @@ def _input_metadata(path, cluster_key):
 
 
 def _manifest(path):
-    """Require a unique packet for every named review cluster."""
     value = json.loads(Path(path).read_text())
     _pair_id(value['pair_id'])
     labels = value['labels']
@@ -264,7 +261,6 @@ def _shape(xy, roi):
 
 
 def prepare_cluster_review(source, target, output_dir, *, pair_id, cluster_key='final_label'):
-    """Create same-scale review images and geometry statistics for final stable clusters."""
     import numpy as np
     import matplotlib
     matplotlib.use('Agg')
@@ -387,7 +383,6 @@ def _call_vision(config, prompt, packet, image):
             value = json.loads(result['choices'][0]['message']['content'])
             return _validate_decision(value, packet['cluster_id'])
         except HTTPError as error:
-            # Do not persist response bodies: providers may reflect sensitive headers.
             if error.code not in (429, 500, 502, 503, 504) or attempt == config.retries:
                 raise RuntimeError(
                     f'Vision API HTTP {error.code}; response body suppressed.'
@@ -408,7 +403,6 @@ def _rules_digest(rules):
 
 
 def review_cluster_pairs(manifest_path, output_dir, config, *, prompt_path=None, transport=None):
-    """Review clusters with an explicit transport, resuming valid caches and blocking unresolved results."""
     manifest_path = Path(manifest_path).resolve()
     root = manifest_path.parent
     manifest = _manifest(manifest_path)
@@ -447,7 +441,6 @@ def review_cluster_pairs(manifest_path, output_dir, config, *, prompt_path=None,
                 _write(cached, decision)
             report['decisions'].append(_effective(decision, config.confidence_threshold))
         except Exception as error:
-            # Exception bodies may contain credentials and are never persisted.
             report['errors'].append(dict(cluster_id=cluster, error_type=type(error).__name__))
     report['complete'] = not report['errors'] and len(report['decisions']) == len(manifest['labels'])
     report['decisions_sha256'] = _digest(report['decisions'])
@@ -468,7 +461,6 @@ def review_cluster_pairs(manifest_path, output_dir, config, *, prompt_path=None,
 
 
 def _review_state(manifest_path, review_dir, *, require_approval=True):
-    """Validate shared provenance, complete decisions and any explicit human approval."""
     manifest_path = Path(manifest_path).resolve()
     manifest = _manifest(manifest_path)
     root = Path(review_dir)
@@ -525,7 +517,6 @@ def _label_plan(obs, manifest, rules):
 
 
 def apply_cluster_review(manifest_path, review_dir, output_dir):
-    """Write new H5AD copies with reviewed labels and eligibility, preserving expression and coordinates."""
     import numpy as np
     import pandas as pd
     import h5py
@@ -557,7 +548,6 @@ def apply_cluster_review(manifest_path, review_dir, output_dir):
 
 
 def approve_cluster_review(review_dir, *, reviewer, label2_clusters=None, note=''):
-    """Record one explicit human approval or override of the current cluster proposals."""
     from datetime import datetime, timezone
 
     if not isinstance(reviewer, str) or not reviewer.strip():
@@ -580,7 +570,6 @@ def approve_cluster_review(review_dir, *, reviewer, label2_clusters=None, note='
 
 
 def _reuse_labeled(manifest_path, review_dir, output_dir):
-    """Reuse labeled outputs only when files, membership and final decisions still agree."""
     import h5py
     import numpy as np
     from anndata._io.specs import read_elem
@@ -611,7 +600,6 @@ def _reuse_labeled(manifest_path, review_dir, output_dir):
 
 
 def review_cluster_batch(manifests, output_dir, config, *, apply_labels=False, augment=False):
-    """Review a batch and optionally apply approved labels before building training units."""
     if augment and not apply_labels:
         raise ValueError('augment requires apply_labels=True.')
     manifests = [Path(path).resolve() for path in manifests]

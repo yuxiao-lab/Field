@@ -14,7 +14,6 @@ from test_preprocessing_cluster_review import decision, packets
 
 @pytest.fixture(autouse=True)
 def offline_only(monkeypatch):
-    """Never consult installed credentials or open a real network connection."""
     monkeypatch.setattr(review, '_vision_credential', lambda config: None)
     monkeypatch.setattr(
         review, 'urlopen', lambda *args, **kwargs: pytest.fail('Unexpected network request')
@@ -37,7 +36,6 @@ def write_json(path, value):
 
 
 def assert_review_rejected(manifest, output, cfg):
-    """Either explicit rejection or an incomplete report is a safe outcome."""
     try:
         result = review.review_cluster_pairs(
             manifest, output, cfg,
@@ -251,7 +249,6 @@ def test_batch_reuse_revalidates_artifacts_and_final_decisions(packets, tmp_path
         write_json(cached, value)
     assert_batch_rejected(packets, output, cfg)
     if problem == 'decision_changed':
-        # The original label1 output cannot silently represent the new label2 decision.
         assert ad.read_h5ad(marker['paths'][0]).obs.single_unit_train_eligible.any()
 
 

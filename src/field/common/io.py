@@ -41,7 +41,6 @@ def resolve_path(value, base_dir):
 
 
 def load_resources(manifest, *, verify_hashes=True):
-    """Resolve declared data/weight files; never import external Python code."""
     manifest = Path(manifest).resolve()
     records = json.loads(manifest.read_text())['resources']
     resolved = {}

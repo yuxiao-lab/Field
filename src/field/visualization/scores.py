@@ -8,7 +8,6 @@ from ._common import EXPORT_RC, output_path as validate_output, save_figure
 
 
 def plot_nine_metric_scores(result, output_path, *, title=None, dpi=200):
-    """Plot nine 0–1 skills and Overall/100; overall remains 0–100 in source data."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     path = validate_output(output_path, dpi)

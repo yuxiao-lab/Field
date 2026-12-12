@@ -235,7 +235,6 @@ def _skill_statistics(
 
 
 def summarize_units(frame: pd.DataFrame, args: argparse.Namespace) -> dict[str, float]:
-    """Summarize parent pairs over the original non-whole cluster-level group."""
     if frame.empty:
         raise ValueError('Cannot summarize an empty FM split')
     unit = {name: float(frame[name].mean()) for name in REPORT_METRICS}
@@ -319,7 +318,6 @@ def summarize_units(frame: pd.DataFrame, args: argparse.Namespace) -> dict[str, 
 
 
 def _optimizer_step(weighted, model, optimizer, scaler, grad_clip):
-    """Apply a finite-gradient optimizer step without changing the original update order."""
     if not bool(torch.isfinite(weighted)):
         raise FloatingPointError('Nonfinite FM loss; optimizer step was not applied')
     if scaler is not None and scaler.is_enabled():
@@ -346,7 +344,6 @@ def run_split(
     optimizer: torch.optim.Optimizer | None = None,
     scaler: torch.amp.GradScaler | None = None,
 ) -> dict[str, float]:
-    """Run complete-unit batches with the original optimizer and RNG ordering."""
     if isinstance(batch_size, (bool, np.bool_)) or not isinstance(batch_size, (int, np.integer)) or batch_size < 1:
         raise ValueError('batch_size must be a positive integer')
     if len(plan) == 0:
@@ -429,7 +426,6 @@ def run_split(
 
 
 def state_dict_sha256(model: torch.nn.Module) -> str:
-    """Hash initialized parameters and buffers without changing RNG state."""
     digest = hashlib.sha256()
     for name, tensor in sorted(model.state_dict().items()):
         array = tensor.detach().cpu().contiguous().numpy()

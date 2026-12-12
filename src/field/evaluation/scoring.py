@@ -17,14 +17,12 @@ def load_protocol():
 
 
 def _real(value, name):
-    """Reject non-real, boolean and non-finite scalar score inputs."""
     if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
         raise ValueError(f'{name} must be a finite real scalar')
     return float(value)
 
 
 def _validate_calibration(floor, ceiling):
-    """Require correctly ordered finite frozen bounds for the five calibrated metrics."""
     if not isinstance(floor, Mapping) or not isinstance(ceiling, Mapping):
         raise ValueError('Calibration floor and ceiling must be mappings')
     for name in CALIBRATED:
@@ -36,7 +34,6 @@ def _validate_calibration(floor, ceiling):
 
 
 def score_nine_metrics(raw, floor, ceiling, *, n_prediction, n_target):
-    """Map eight raw metrics and complete cell counts to nine scores and a 0–100 total."""
     for name, value, minimum in (('n_prediction', n_prediction, 0), ('n_target', n_target, 1)):
         if isinstance(value, bool) or not isinstance(value, Integral) or value < minimum:
             raise ValueError(f'{name} must be an integer >= {minimum}')

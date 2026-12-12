@@ -64,7 +64,6 @@ def expectations(datasets, markers, spatial_module):
 
 @contextmanager
 def restyled_save(expected, png_path, record):
-    """Adjust artist appearance immediately before export and assert numerical identity."""
     original_savefig = Figure.savefig
     def savefig(fig, filename, *args, **kwargs):
         artists = [artist for ax in fig.axes for artist in ax.collections

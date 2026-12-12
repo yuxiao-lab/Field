@@ -17,7 +17,6 @@ ALGORITHM = "deterministic_local_pca_regular_polygon_v1"
 
 
 def rms_radius(xy: np.ndarray) -> float:
-    """Compute the original RMS radius for finite nonempty XY coordinates."""
     xy = _real_array(xy, 'coordinates')
     if xy.ndim != 2 or not len(xy) or xy.shape[1] != 2:
         raise ValueError('XY coordinates must be a nonempty (cells, 2) matrix')
@@ -29,7 +28,6 @@ def rms_radius(xy: np.ndarray) -> float:
 
 
 def ods16_occupancy_signature(xy: np.ndarray) -> frozenset[frozenset[tuple[int, int]]]:
-    """Return the two sign-equivalent occupancy sets used by frozen ODS."""
     _real_array(xy, 'coordinates')
     values = np.asarray(xy, dtype=np.float64)
     if values.ndim != 2 or not len(values) or values.shape[1] != 2:
@@ -50,7 +48,6 @@ def ods16_occupancy_signature(xy: np.ndarray) -> frozenset[frozenset[tuple[int, 
 
 
 def nearest_neighbor_summary(xy: np.ndarray, prefix: str) -> dict[str, float]:
-    """Summarize nearest-neighbor spacing for at least two finite XY points."""
     xy = _real_array(xy, 'coordinates')
     if xy.ndim != 2 or len(xy) < 2 or xy.shape[1] != 2:
         raise ValueError('Neighbor summaries require at least two XY points')
@@ -74,7 +71,6 @@ def _canonical_basis(delta: np.ndarray, anisotropy_floor: float) -> tuple[np.nda
     order = np.argsort(values)[::-1]
     values = np.maximum(values[order], 0.0)
     vectors = vectors[:, order]
-    # Fix eigenvector sign and handedness deterministically.
     major = vectors[:, 0]
     pivot = int(np.argmax(np.abs(major)))
     if major[pivot] < 0:
@@ -105,7 +101,6 @@ def calibrate_exact_duplicates(
     neighbors: int = 8,
     anisotropy_floor: float = 0.35,
 ) -> tuple[np.ndarray, dict[str, np.ndarray], dict[str, float | int]]:
-    """Return the unchanged deterministic calibration with per-cell metadata and audit data."""
     _real_array(xy, 'coordinates')
     _require_integer(neighbors, 'neighbors', 2)
     for name, value in (('alpha', alpha), ('anisotropy_floor', anisotropy_floor)):
@@ -160,7 +155,6 @@ def calibrate_exact_duplicates(
         basis, ratio = _canonical_basis(delta, anisotropy_floor)
         template = _regular_polygon(len(members), ratio, basis)
         offsets = alpha * spacing * template
-        # Preserve the original parent centroid.
         offsets -= offsets.mean(axis=0, keepdims=True)
         calibrated[members] = unique[group_id] + offsets
         centroid_error = np.linalg.norm(

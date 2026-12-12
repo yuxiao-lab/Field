@@ -16,7 +16,6 @@ _BUDGETS = {'mouse_epochs': (49, 85), 'fixed_50_100': (50, 100), 'internal_val':
 
 
 def six_arm_specs():
-    """Return the six initialization/selection policies and their training budgets."""
     return [dict(name=f'{mode}_{strategy}', initialization=mode, strategy=strategy,
                  fm_epochs=_BUDGETS[strategy][0], decoder_epochs=_BUDGETS[strategy][1],
                  endpoint_finetuning_epochs=50, validation_used=strategy == 'internal_val')
@@ -24,41 +23,35 @@ def six_arm_specs():
 
 
 def _integer(value, name):
-    """Require a positive epoch without truncating fractional or boolean values."""
     if isinstance(value, bool) or not isinstance(value, Integral) or value < 1:
         raise ValueError(f'{name} must be a positive integer')
     return int(value)
 
 
 def _finite(value, name):
-    """Require a finite real selection value."""
     if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
         raise ValueError(f'{name} must be finite and real')
     return float(value)
 
 
 def _mapping(value, name):
-    """Require a metadata mapping with an actionable error."""
     if not isinstance(value, Mapping):
         raise ValueError(f'{name} must be a mapping')
     return value
 
 
 def _signature(value):
-    """Require a recorded run signature rather than accepting missing provenance."""
     if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
         raise ValueError('Missing or invalid training signature')
     return value
 
 
 def _stamp(path):
-    """Identify files that must remain unchanged while selection is in progress."""
     stat = path.stat()
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
 def _read(path, identities, kind):
-    """Read a checkpoint or sidecar and retain its file identity."""
     if not path.is_file():
         raise FileNotFoundError(path)
     identities[path] = _stamp(path)
@@ -73,7 +66,6 @@ def _read(path, identities, kind):
 
 
 def _history(frame, epoch, name):
-    """Check that a training log contains a complete, ordered epoch sequence."""
     if 'epoch' not in frame or frame.empty:
         raise ValueError(f'{name} lacks epoch history')
     epochs = [_integer(value, f'{name} epoch') for value in frame.epoch]
@@ -82,7 +74,6 @@ def _history(frame, epoch, name):
 
 
 def _best_epoch(frame, column, min_delta=0.):
-    """Replay the trainer's strict improvement rule, including its tie behavior."""
     if column not in frame:
         raise ValueError(f'Missing validation objective: {column}')
     best, selected = float('inf'), None
@@ -94,7 +85,6 @@ def _best_epoch(frame, column, min_delta=0.):
 
 
 def _manifest(frame, validation):
-    """Check parent-pair train/val separation in the recorded FM population."""
     required = ('unit_id', 'pair_id', 'split')
     if any(key not in frame for key in required) or frame.empty:
         raise ValueError('FM snapshot lacks unit, pair or split metadata')
@@ -110,7 +100,6 @@ def _manifest(frame, validation):
 
 
 def _payload(payload, name, stage):
-    """Reject non-training and incomplete checkpoint payloads."""
     for flag in ('diagnostic_only', 'engineering_only', 'not_for_deployment'):
         if payload.get(flag):
             raise ValueError(f'{name} is a diagnostic checkpoint, not a six-arm training result')
@@ -124,7 +113,6 @@ def _payload(payload, name, stage):
 
 
 def _run_metadata(directory, protocol_name, history_name, epoch, validation, identities):
-    """Read the run configuration and history, requiring completion for val selection."""
     protocol = _read(directory / protocol_name, identities, 'json')
     config = _mapping(protocol.get('config'), 'training config')
     signature = _signature(protocol.get('signature'))
@@ -142,7 +130,6 @@ def _run_metadata(directory, protocol_name, history_name, epoch, validation, ide
 
 
 def select_training_checkpoints(fm_dir, decoder_dir, strategy):
-    """Verify fixed or completed internal-val checkpoints and return immutable identities."""
     if strategy not in STRATEGIES:
         raise ValueError(f'Unknown checkpoint policy: {strategy}')
     fm_dir, decoder_dir = Path(fm_dir), Path(decoder_dir)

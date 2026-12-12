@@ -19,7 +19,6 @@ def assert_exact_state(actual, expected):
     elif isinstance(expected, dict):
         assert actual.keys() == expected.keys()
         for name in expected:
-            # Runtime duration is the only nondeterministic history field.
             if name != 'seconds':
                 assert_exact_state(actual[name], expected[name])
     elif isinstance(expected, (list, tuple)):

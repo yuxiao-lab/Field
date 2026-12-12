@@ -8,7 +8,6 @@ from pathlib import Path
 
 
 def prediction_stage_parameters(source_stage, target_stage, model_dir):
-    """Map named mouse stages to the supplied pretrained model's prediction parameters."""
     model_dir = Path(model_dir).resolve()
     metadata = json.loads((model_dir / 'prediction_metadata.json').read_text())
     if metadata.get('schema_version') != 1:

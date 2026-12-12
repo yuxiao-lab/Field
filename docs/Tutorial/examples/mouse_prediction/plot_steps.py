@@ -87,7 +87,6 @@ def _selected_markers():
 
 
 def plot_step(step_id, output_dir, *, clean=False, tissues=None):
-    """Save one step as PNG and editable-text SVG and return both paths."""
     if step_id not in STEPS:
         raise ValueError(f'Unknown step: {step_id}')
     output_dir = Path(output_dir)
@@ -188,7 +187,6 @@ def plot_step(step_id, output_dir, *, clean=False, tissues=None):
 
 
 def _save(fig, step, output_dir, *, clean=False):
-    """Export the same figure as a PNG preview and editable-text SVG."""
     if clean:
         from field.visualization.development import _presentation
         _presentation(fig, False, False)
@@ -200,7 +198,6 @@ def _save(fig, step, output_dir, *, clean=False):
 
 
 def _plot_development(step, output_dir, *, clean=False, tissues=None):
-    """Replay original plates or call the packaged original plotting functions."""
     from field.visualization import (
         plot_spatial_velocity, plot_cell_trajectories, plot_cell_number_trajectories,
         plot_state_transitions, plot_gene_expression_trajectories,

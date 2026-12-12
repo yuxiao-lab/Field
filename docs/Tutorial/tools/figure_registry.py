@@ -5,7 +5,6 @@ from pathlib import Path
 
 
 def registered_figure(mime, payload):
-    """Return a verified display image while leaving its recorded source untouched."""
     root = Path(__file__).resolve().parents[1]
     manifest = root / 'assets/figure_updates/20261208/manifest.json'
     if not manifest.is_file():

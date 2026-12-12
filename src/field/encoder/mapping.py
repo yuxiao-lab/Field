@@ -1,7 +1,6 @@
 """Species-specific mapping preserves the audited mouse/human token semantics."""
 
 def _gene_map(names, ortholog_table, vocab):
-    """Map mouse symbols to confident human ortholog tokens, retaining the first source gene per token."""
     import numpy as np
     import pandas as pd
     table=pd.read_csv(ortholog_table,sep='\t',dtype=str)
@@ -24,7 +23,6 @@ def _gene_map(names, ortholog_table, vocab):
 
 
 def gene_mapping(names, *, model_dir, gtf_path, hgnc_path):
-    """Resolve human symbols and aliases to unambiguous tokens in the official ordered vocabulary."""
     from pathlib import Path
     import json
     import gzip

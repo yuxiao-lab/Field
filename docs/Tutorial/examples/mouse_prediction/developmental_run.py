@@ -12,18 +12,15 @@ from .expression_normalization import (
 
 
 def mouse_time(age):
-    """Map embryonic age to the mouse model's training time."""
     return ((np.asarray(age, dtype=float) - 9.5) / 7.) ** .6
 
 
 def mouse_time_derivative(age):
-    """Convert model-time velocity to velocity per embryonic day."""
     return .6 / 7. * ((float(age) - 9.5) / 7.) ** -.4
 
 
 def capture_rollout(model, states, context, features, dt, source_stage, target_stage,
                     output_path, *, taus, batch_size=4096, device='cpu', steps=200):
-    """Observe one unchanged Field rollout and save within-step snapshots."""
     import h5py
     import torch
     from field.inference.ode import rollout
@@ -68,7 +65,6 @@ def capture_rollout(model, states, context, features, dt, source_stage, target_s
                     frame = counter['frame']
                     fraction = float(np.clip(taus[frame]*steps-step, 0, 1))
                     alpha = float(dt/steps*fraction)
-                    # Out-of-place interpolation observes the Euler segment without changing it.
                     datasets['state'][frame, lo:hi] = base.add(torch.cat(
                         [velocity['ds_dt'], velocity['dq_dt']], 1), alpha=alpha).detach().cpu().numpy()
                     datasets['q'][frame, lo:hi] = q.add(output['dq_dt'].float(), alpha=alpha).detach().cpu().numpy()
@@ -102,7 +98,6 @@ def capture_rollout(model, states, context, features, dt, source_stage, target_s
 
 
 def native_velocity(xy, velocity, *, tau, source_radius, scale_ratio, dt, age):
-    """Differentiate the complete native-coordinate display transformation."""
     u = np.asarray(xy, dtype=float)
     u = u-u.mean(0)
     v = np.asarray(velocity, dtype=float)
@@ -122,7 +117,6 @@ def _json(path, value):
 
 def _decode_frame(path, *, config, age, tau, source, state, q, logw,
                   center, radius, norm, decoder, genes, mean, std):
-    """Write one growth-resampled full-expression frame using Field's decoder and CA."""
     import anndata as ad
     import h5py
     from scipy import sparse
@@ -162,7 +156,6 @@ def _decode_frame(path, *, config, age, tau, source, state, q, logw,
 
 
 def _read_frame(path, age, role, annotation_key, count_layer, genes):
-    """Read observed spatial labels and markers on the shared display scale."""
     import anndata as ad
     from scipy import sparse
     data = ad.read_h5ad(path, backed='r')
@@ -181,7 +174,6 @@ def _read_frame(path, age, role, annotation_key, count_layer, genes):
 
 
 def _parent_states(frame, n_source):
-    """Summarize clone-majority labels and clone-centroid coordinates per source parent."""
     table = pd.DataFrame({'parent':frame['parent'], 'label':frame['labels'],
                           'x':frame['xy'][:,0], 'y':frame['xy'][:,1]})
     labels = np.full(n_source, '', dtype='U80')
@@ -196,7 +188,6 @@ def _parent_states(frame, n_source):
 
 
 def _grid_arrows(xy, velocity, age, bounds, panel, spacing, min_cells=1):
-    """Average current source-state velocities inside a display grid."""
     mask = ((xy[:,0]>=bounds[0])&(xy[:,0]<=bounds[1])&
             (xy[:,1]>=bounds[2])&(xy[:,1]<=bounds[3]))
     points, vectors = xy[mask], velocity[mask]
@@ -213,7 +204,6 @@ def _grid_arrows(xy, velocity, age, bounds, panel, spacing, min_cells=1):
 
 
 def transition_display_tables(nodes, edges):
-    """Group display transitions into Dermomyotome, Muscle, Mesenchyme and Other."""
     order = ['Dermomyotome', 'Muscle', 'Mesenchyme', 'Other']
     nodes, edges = nodes.copy(), edges.copy()
     nodes['tissue'] = nodes['tissue'].where(nodes['tissue'].isin(order[:3]), 'Other')
@@ -230,7 +220,6 @@ def transition_display_tables(nodes, edges):
 
 def assemble_development(frames, velocity_states, *, genes, palette, source_age,
                          spatial_ages, transition_ages, origin_tissue='Dermomyotome'):
-    """Build the six plotting contracts from this run's frames and shared parent identities."""
     source=next(f for f in frames if f['role']=='observed_source')
     origin=source['xy'].mean(0);n_source=len(source['labels'])
     predicted=[f for f in frames if f['role']=='predicted']
@@ -261,7 +250,6 @@ def assemble_development(frames, velocity_states, *, genes, palette, source_age,
     common=np.isfinite(xy).all((0,2))
     cohort=np.flatnonzero(common&(source['labels']==origin_tissue))
     if not len(cohort):raise ValueError('No shared source parents remain in the chosen tissue')
-    # Choose a compact source-defined region without selecting on endpoint labels.
     center=np.median(xy[0,cohort],axis=0)
     order=np.argsort(np.linalg.norm(xy[0,cohort]-center,axis=1),kind='stable')
     roi=cohort[order[:min(120,len(order))]]
@@ -293,7 +281,6 @@ def assemble_development(frames, velocity_states, *, genes, palette, source_age,
     arrows=[];zoom={}
     for index,age in enumerate(spatial_ages[:2],1):
         saved=velocity_states[float(age)];points=saved['xy']-origin
-        # Preserve the compact viewport style, deriving its position from this run.
         rb=np.asarray(bounds[index]);mid=(rb[[0,2]]+rb[[1,3]])/2
         mid=points[np.argmin(np.linalg.norm(points-mid,axis=1))]
         side=max(18.,min(float(rb[1]-rb[0]),24.))
@@ -316,7 +303,6 @@ def assemble_development(frames, velocity_states, *, genes, palette, source_age,
 
 
 def save_development(development, output_dir):
-    """Save this run's plotting tables and arrays without embedding historical outputs."""
     root=Path(output_dir);root.mkdir(parents=True,exist_ok=True)
     records=[]
     for i,frame in enumerate(development['frames']):
@@ -334,7 +320,6 @@ def save_development(development, output_dir):
 
 
 def load_development(output_dir):
-    """Read plotting contracts generated by this tutorial run."""
     root=Path(output_dir);frames=[]
     for row in json.loads((root/'frames.json').read_text()):
         with np.load(root/row['file'],allow_pickle=False) as z:
@@ -348,7 +333,6 @@ def load_development(output_dir):
 
 
 def _verify_endpoint(config):
-    """Require a completed endpoint generated from the same tutorial inputs and settings."""
     import anndata as ad
     from field.common.io import sha256
 
@@ -384,7 +368,6 @@ def generate_development(config, output_dir, *, annotation_model_dir, palette,
                          source_age=11.5, target_age=12.5, observed_target=None,
                          annotation_key='annotation', count_layer='count',
                          ages=None, genes=('Ttn','Neb','Nrk','Myh8','Acta1','Tnnt1')):
-    """Generate continuous mouse predictions, frozen tissue annotations and plotting tables."""
     import anndata as ad
     import h5py
     import torch
@@ -517,7 +500,6 @@ def generate_development(config, output_dir, *, annotation_model_dir, palette,
 
 
 def plot_tissue_dynamics(development, output_path, *, tissues=('Dermomyotome','Muscle')):
-    """Draw tissue-specific spatial panels from this run's annotated populations."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import to_rgba
     from field.visualization._common import EXPORT_RC, output_path as validate_output, save_figure

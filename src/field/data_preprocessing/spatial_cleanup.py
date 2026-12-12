@@ -25,7 +25,6 @@ def spatial_component_mask(
     min_component_cells=5,
     min_component_fraction=0.01,
 ):
-    """Return a cell mask and component counts using the historical mouse spatial rule."""
     xy = np.asarray(coordinates, dtype=float)
     labels = np.asarray(groups)
     if xy.ndim != 2 or xy.shape[1] < 2 or labels.ndim != 1 or len(xy) != len(labels):
@@ -62,7 +61,6 @@ def spatial_component_mask(
         else:
             tree = cKDTree(xy[rows])
             distances, _ = tree.query(xy[rows], k=k)
-            # The kth neighbour includes the query cell itself.
             with np.errstate(over="ignore", invalid="ignore"):
                 radius = float(np.median(distances[:, -1])) * float(radius_factor)
             if not np.isfinite(distances).all() or not np.isfinite(radius):
@@ -99,7 +97,6 @@ def spatial_component_mask(
 def clean_spatial_components(
     adata, *, cluster_key="final_cluster", spatial_key="spatial", **kwargs
 ):
-    """Return a spatially cleaned AnnData copy and its per-component audit table."""
     if cluster_key not in adata.obs:
         raise KeyError(cluster_key)
     if spatial_key not in adata.obsm:

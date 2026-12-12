@@ -22,7 +22,6 @@ def score_group442(scores):
 
 
 def canonical_score_names(scores):
-    """Read legacy score labels without modifying stored results or accepting conflicts."""
     result = dict(scores)
     for old, new in (('MMD', 'MMDS'), ('SDD', 'SDDS'), ('TSR', 'TSRS')):
         if old in result:

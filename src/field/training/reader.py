@@ -24,7 +24,6 @@ def mmap_root(root):
 
 
 def read_mmap_section(root, section, keys):
-    """Read verified arrays, using NPZ for keys omitted by older mmap caches."""
     root = Path(root)
     source = root / 'data/cache/sections' / (section + '.npz')
     array_id, identity_record = identity(source)

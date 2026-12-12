@@ -13,7 +13,6 @@ ALIASES = {'MMDS': 'MMD', 'SDDS': 'SDD', 'TSRS': 'TSR'}
 
 
 def archived_prediction(value):
-    """Keep the full historical identity without exposing a machine-specific prefix."""
     _, marker, relative = str(value).partition('/SpatialT/')
     if not marker:
         raise ValueError('Unexpected benchmark prediction provenance')

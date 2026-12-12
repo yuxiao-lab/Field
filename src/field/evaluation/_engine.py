@@ -16,8 +16,6 @@ def choose(n, cap, rng):
         return np.arange(n, dtype=np.int64)
     if cap <= 5000:
         return np.sort(rng.choice(n, cap, replace=False))
-    # Retain the exact original 5k draw, then extend from one fixed permutation.
-    # Thus 5k is contained in 15k, and 15k is contained in 20k for each input.
     base = np.sort(rng.choice(n, 5000, replace=False))
     remaining = np.ones(n, dtype=bool)
     remaining[base] = False
@@ -26,11 +24,8 @@ def choose(n, cap, rng):
 
 
 def slice_x(node, rows):
-    """Read CSR directly: installed anndata/SciPy backed slicing is incompatible."""
     rows = np.asarray(rows, dtype=np.int64)
     if isinstance(node,h5py.Dataset):
-        # Sequential row blocks avoid a huge HDF5 fancy-selection operation.
-        # Preserve row order and exact stored float32 values.
         result = np.empty((len(rows),node.shape[1]),dtype=np.float32)
         for start in range(0,node.shape[0],1024):
             stop=min(start+1024,node.shape[0])
@@ -66,7 +61,6 @@ def des_score(mean, source_mean, up, down, available):
         pu = set(order[-min(len(up), len(order)):]) if len(up) else set()
         pdn = set(order[:min(len(down), len(order))]) if len(down) else set()
         return (len(pu & set(up)) + len(pdn & set(down))) / max(len(up)+len(down), 1)
-    # Chance correction is truth-only and must not change for missing genes.
     all_order = np.argsort(source_mean)
     def base(order):
         return ((len(set(order[-len(up):]) & set(up)) if len(up) else 0) +

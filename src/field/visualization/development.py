@@ -8,7 +8,6 @@ _STYLE = dict(EXPORT_RC, **{'font.family': 'sans-serif', 'font.sans-serif': ['Ar
 
 
 def _presentation(fig, show_notes, show_panel_labels):
-    """Hide optional explanatory notes and panel letters without changing plotted data."""
     if not isinstance(show_notes, bool) or not isinstance(show_panel_labels, bool):
         raise TypeError('show_notes and show_panel_labels must be booleans')
     notes = (
@@ -34,7 +33,6 @@ def _presentation(fig, show_notes, show_panel_labels):
 
 
 def _read_table(value, columns, keys):
-    """Read finite numeric summaries and reject ambiguous duplicate records."""
     data = pd.read_csv(value) if isinstance(value, (str, Path)) else value.copy()
     missing = set(columns) - set(data.columns)
     if missing or data.empty or data.duplicated(keys).any():
@@ -50,7 +48,6 @@ def _read_table(value, columns, keys):
 
 
 def _palette(palette, labels):
-    """Validate a complete annotation palette without changing its colours."""
     from matplotlib.colors import to_rgba
     result = dict(palette)
     missing = set(labels) - set(result)
@@ -61,7 +58,6 @@ def _palette(palette, labels):
 
 
 def plot_cell_number_trajectories(data, output_path, *, palette, groups=None, show_notes=True, show_panel_labels=True, dpi=200):
-    """Plot observed and predicted tissue counts using the original three-group layout."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
@@ -135,7 +131,6 @@ def plot_cell_number_trajectories(data, output_path, *, palette, groups=None, sh
 
 
 def plot_gene_expression_trajectories(data, output_path, *, scope='Dermomyotome_origin', genes=None, palette=None, ylim=None, show_notes=True, show_panel_labels=True, dpi=220):
-    """Plot saved expression means with the original six-gene layout and observation markers."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
@@ -222,7 +217,6 @@ def plot_gene_expression_trajectories(data, output_path, *, scope='Dermomyotome_
 
 
 def plot_state_transitions(nodes, edges, output_path, *, palette, origins=None, show_notes=True, show_panel_labels=True, dpi=220):
-    """Plot conserved source-parent annotation flows with the original alluvial layout."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle, PathPatch, Patch
@@ -310,7 +304,6 @@ def plot_state_transitions(nodes, edges, output_path, *, palette, origins=None, 
 
 
 def _spatial_scene(frames, trajectory, palette, limit=None):
-    """Validate spatial snapshots and retain the original source-centred display frame."""
     D = {k: np.asarray(v) for k,v in trajectory.items()}
     required = ['ages','xy_fixed','labels','roi_bounds','origin','roi_ids','zoom_line_ids']
     if any(k not in D for k in required): raise ValueError('Incomplete trajectory data')
@@ -338,7 +331,6 @@ def _spatial_scene(frames, trajectory, palette, limit=None):
 
 
 def plot_cell_trajectories(frames, trajectory, output_path, *, palette, show_notes=True, show_panel_labels=True, dpi=190):
-    """Render the original oblique space–time planes and tracked-region zooms."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
@@ -387,7 +379,6 @@ def plot_cell_trajectories(frames, trajectory, output_path, *, palette, show_not
            p=project(D['xy_fixed'][j,D['roi_ids']],j,True);c=[PAL[t] for t in D['labels'][j,D['roi_ids']]]
            highlighted=ax.scatter(*p.T,c=c,s=5,lw=.12,edgecolors=INNER_FG,zorder=5,rasterized=True)
            highlighted.set_clip_path(face)
-         # Only 12 common source-parent links to keep the time correspondence readable.
          for i in D['zoom_line_ids']:
           for j in range(len(D['ages'])-1):
            a=project(D['xy_fixed'][j,i:i+1],j,zoom)[0];b=project(D['xy_fixed'][j+1,i:i+1],j+1,zoom)[0]
@@ -435,7 +426,6 @@ def plot_cell_trajectories(frames, trajectory, output_path, *, palette, show_not
 
 
 def plot_spatial_velocity(frames, trajectory, velocity, output_path, *, palette, show_notes=True, show_panel_labels=True, dpi=190):
-    """Render the original observed/predicted velocity plate from stored arrow-grid values."""
     import matplotlib as mpl
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
@@ -477,7 +467,6 @@ def plot_spatial_velocity(frames, trajectory, velocity, output_path, *, palette,
         key=50.;scale=5.
         def field(ax,j,zoom=False):
          s=SS[j];b=D['roi_bounds'][j] if zoom else B;xy=s['fixed'];m=(xy[:,0]>=b[0])&(xy[:,0]<=b[1])&(xy[:,1]>=b[2])&(xy[:,1]<=b[3]);ids=np.flatnonzero(m);ids=ids[np.argsort(s['alpha'][ids],kind='stable')]
-         # Increase only predicted zoom markers; preserve whole-panel and input markers.
          size=(1.8 if j else .65) if zoom else (.95 if j else .55)
          ax.scatter(*xy[ids].T,c=colours(s,ids,.78),s=size,lw=0,rasterized=True,zorder=1)
          ax.set(xlim=b[:2],ylim=(b[3],b[2]),aspect='equal');ax.axis('off');p,v,n=grid(j,zoom)
@@ -499,7 +488,6 @@ def plot_spatial_velocity(frames, trajectory, velocity, output_path, *, palette,
          else:q=field(ax,col-1)
          title=['Input\nE11.5','Observed\nE12.5','Predicted\nE11.8','Predicted\nE12.1'][col]
          ax.set_title(title,fontsize=8,color=FG,pad=6)
-         # Verify every saved cell is inside the shared whole-section limits.
          xy=s['fixed'];assert ((xy[:,0]>=B[0])&(xy[:,0]<=B[1])&(xy[:,1]>=B[2])&(xy[:,1]<=B[3])).all()
         fig.add_artist(Line2D([.505,.505],[.55,.865],transform=fig.transFigure,color='#53616D',lw=.6,ls=(0,(2,3))))
         fig.text(.035,.515,'Cell types',fontsize=8)

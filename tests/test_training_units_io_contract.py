@@ -109,7 +109,6 @@ def test_content_hash_rejects_modified_csv(tmp_path):
 def test_npz_structure_and_exact_membership_checked_after_rehash(tmp_path, corruption):
     root = _export(tmp_path)
     manifest = validate_training_units(root)
-    # A label2 row is a valid whole member but must remain outside a single unit.
     selected = manifest.loc[manifest.unit_level.eq('single')].iloc[0] if corruption == 'rejected_cell' else manifest.iloc[0]
     path = Path(selected.membership_file)
     with np.load(path, allow_pickle=False) as archive:
@@ -315,7 +314,6 @@ def test_validator_rejects_grid_single_scope_mismatch_after_rehash(tmp_path):
 
 
 def _legacy_export(tmp_path):
-    # All rows are label1 so membership is the same under both selection policies.
     source, target = _sample('s'), _sample('t')
     for data in (source, target):
         data.obs['manual_training_label'] = 'label1'

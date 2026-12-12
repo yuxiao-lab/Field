@@ -4,7 +4,6 @@ import numpy as np
 
 
 def fit_stage_scale_ratios(rows):
-    """Fit the original median log RMS ratio from unique declared training pairs only."""
     groups = {}
     seen = set()
     for row in rows:

@@ -31,7 +31,6 @@ class PairBuilderResult:
     def sample_pairs(
         self, n_pairs: int, rng: np.random.Generator
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Sample original-cell indices from a dense or landmark coupling."""
         source_landmark, target_landmark = _sample_joint_indices(
             self.coupling, n_pairs, rng
         )
@@ -204,7 +203,6 @@ def _coupling_diagnostics(
     unbalanced_weight: float,
     entropy_reg: float,
 ) -> dict[str, Any]:
-    """Report interpretable single-plan terms without claiming the POT objective."""
     transport_mass = float(coupling_raw.sum(dtype=np.float64))
     probability = coupling_raw / max(transport_mass, 1e-300)
     positive = probability > 0
@@ -265,12 +263,10 @@ def _coupling_diagnostics(
 
 
 def _finite_scalar_or_none(value: Any) -> float | None:
-    """Keep optional solver scalars compatible with strict JSON metadata."""
     return float(value) if value is not None and np.isfinite(value) else None
 
 
 def _solver_convergence_diagnostics(log: dict, tolerance: float, max_iter: int) -> dict[str, Any]:
-    """Report POT's strict outer BCD stopping rule without inferring inner convergence."""
     errors = np.asarray(log.get("error", []), dtype=np.float64).reshape(-1)
     final_error = float(errors[-1]) if len(errors) else None
     valid = bool(len(errors) and np.isfinite(errors).all() and np.all(errors >= 0))
@@ -299,8 +295,6 @@ def _solver_convergence_diagnostics(log: dict, tolerance: float, max_iter: int) 
 
 
 class UFGWPairBuilder:
-    """Dense U-FGW correctness reference; large inputs are rejected explicitly."""
-
     method = "ufgw_dense_reference"
 
     def __init__(
@@ -373,7 +367,6 @@ class UFGWPairBuilder:
         target_mass: np.ndarray | None = None,
         **_metadata,
     ) -> PairBuilderResult:
-        """Solve the two-plan KL relaxation and retain convergence diagnostics."""
         q0 = np.asarray(source_gene_latent, dtype=np.float32)
         q1 = np.asarray(target_gene_latent, dtype=np.float32)
         s0 = np.asarray(source_xy, dtype=np.float32)
@@ -513,7 +506,6 @@ def _landmark_compress(
     random_state: int,
     projection_dim: int,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
-    """Compress cells into mass-preserving landmarks without dense cell distances."""
     n_landmarks = min(int(n_landmarks), len(gene_latent))
     if n_landmarks == len(gene_latent):
         assignment = np.arange(len(gene_latent), dtype=np.int32)
@@ -614,8 +606,6 @@ def _distribute_landmark_mass(
 
 
 class ScalableUFGWPairBuilder(UFGWPairBuilder):
-    """Exact on small units and mass-preserving landmark U-FGW on large units."""
-
     method = "ufgw_auto"
 
     def __init__(
@@ -643,7 +633,6 @@ class ScalableUFGWPairBuilder(UFGWPairBuilder):
         target_mass: np.ndarray | None = None,
         **metadata,
     ) -> PairBuilderResult:
-        """Use dense U-FGW or preserve every cell through mass-weighted landmarks."""
         n_source = len(source_gene_latent)
         n_target = len(target_gene_latent)
         if (

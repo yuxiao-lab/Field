@@ -4,14 +4,12 @@ from numbers import Integral, Real
 import numpy as np
 
 def _require_integer(value, name, minimum=None):
-    """Reject boolean or fractional settings before using them as counts or indices."""
     if (isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral)
             or (minimum is not None and value < minimum)):
         raise ValueError(f'{name} must be an integer' + (f' >= {minimum}' if minimum is not None else ''))
 
 
 def _real_array(value, name):
-    """Require real finite numeric input without coercing away invalid values."""
     value = np.asarray(value)
     if value.dtype.kind not in 'fiu':
         raise ValueError(f'{name} must contain finite real numeric values')
@@ -22,7 +20,6 @@ def _real_array(value, name):
 
 
 def stable_seed(seed: int, value: str) -> int:
-    """Derive the original deterministic pair-specific deployment seed."""
     _require_integer(seed, 'seed')
     seed = int(seed)
     if not isinstance(value, str):
@@ -31,7 +28,6 @@ def stable_seed(seed: int, value: str) -> int:
     return int((seed + int.from_bytes(digest, "little")) % (2**63 - 1))
 
 def rms_radius(coords: np.ndarray) -> float:
-    """Measure whole-cloud RMS radius using the original float64 reduction."""
     values = _real_array(coords, 'coordinates')
     if values.ndim != 2 or not len(values) or not values.shape[1]:
         raise ValueError('Coordinates must be a nonempty point matrix')
@@ -48,7 +44,6 @@ def scale_shape(
     target_radius: float,
     output_center: np.ndarray,
 ) -> np.ndarray:
-    """Scale the full predicted cloud before selecting the unchanged shared parent indices."""
     points = _real_array(all_coords, 'predicted coordinates')
     if points.ndim != 2 or not len(points) or not points.shape[1]:
         raise ValueError('Predicted coordinates must be a nonempty point matrix')
@@ -76,7 +71,6 @@ def scale_shape(
     return stored
 
 def population_sample(logw, pair_id, seed=42):
-    """Apply the original clipped growth weights and pair-seeded population sampling."""
     _require_integer(seed, 'seed')
     logw = _real_array(logw, 'log weights')
     if logw.ndim != 1 or not len(logw) or not np.isfinite(logw).all():

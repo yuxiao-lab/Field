@@ -12,7 +12,6 @@ from ._unit_levels import canonical_unit_level, matches_unit_level
 
 
 def require_training_ready(manifest_dir):
-    """Reject prepared views whose numerical filtering removed a required split."""
     marker = Path(manifest_dir) / 'COMPLETE.json'
     if marker.is_file():
         report = json.loads(marker.read_text())
@@ -21,14 +20,12 @@ def require_training_ready(manifest_dir):
 
 
 def _integer(value, name, minimum=0):
-    """Validate integer options without truncating fractional values."""
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or value < minimum:
         raise ValueError(f'{name} must be an integer >= {minimum}')
     return int(value)
 
 
 def _index_array(values, size, name):
-    """Validate nonempty one-dimensional integer indices before indexing."""
     values = np.asarray(values)
     if values.ndim != 1 or not len(values) or values.dtype.kind not in 'iu':
         raise ValueError(f'{name} must contain nonempty one-dimensional integer indices')
@@ -38,8 +35,6 @@ def _index_array(values, size, name):
 
 
 class CachedFlowDataset:
-    """Reconstruct UOT endpoints lazily; sample units uniformly per FM batch."""
-
     def __init__(
         self,
         uot_dir: str | Path,
@@ -248,7 +243,6 @@ class CachedFlowDataset:
         return source, target
 
     def source_gene_mean(self, unit_index: int) -> np.ndarray:
-        """Mean normalized 512-D source embedding over unique source cells."""
         unit_index = int(unit_index)
         if unit_index not in self._source_gene_means:
             unit = self.units[unit_index]
@@ -266,7 +260,6 @@ class CachedFlowDataset:
         return self._source_gene_means[unit_index]
 
     def source_slice_cluster_context(self, cache_file):
-        """Full-source 32-neighbor means, before OT/eligibility subsetting."""
         if cache_file not in self._source_slice_contexts:
             spatial = np.asarray(self._arrays(cache_file)["spatial"], np.float32)
             context = knn_mean_context(spatial, self._state(cache_file)[:, 2:], self.knn_context_k)
@@ -279,7 +272,6 @@ class CachedFlowDataset:
         shared_states: dict[str, torch.Tensor] | None = None,
         preload_pair_indices: bool = True,
     ) -> dict[str, torch.Tensor]:
-        """Cache normalized section states and source contexts on the requested GPU."""
         target_device = torch.device(device)
         if target_device.type != "cuda":
             raise ValueError("Device-resident FM cache currently requires CUDA")
@@ -351,8 +343,6 @@ class CachedFlowDataset:
         return self._device_states
 
     def unit_pair_count(self, unit_index: int) -> int:
-        """Return the number of cached UOT pairs for one training unit."""
-
         unit_index = _integer(unit_index, 'unit_index')
         if unit_index >= self.num_units:
             raise IndexError('Invalid UOT unit index')
@@ -366,8 +356,6 @@ class CachedFlowDataset:
         pair_positions: np.ndarray,
         rng=None,
     ) -> dict[str, torch.Tensor]:
-        """Materialize selected cached pairs from one UOT unit."""
-
         unit_index = _integer(unit_index, 'unit_index')
         if unit_index >= self.num_units:
             raise IndexError(f"Invalid UOT unit index: {unit_index}")
@@ -445,8 +433,6 @@ class CachedFlowDataset:
         unit_indices: np.ndarray,
         rng=None,
     ) -> dict[str, torch.Tensor | int]:
-        """Materialize every cached UOT pair for several units at once."""
-
         unit_indices = _index_array(unit_indices, self.num_units, 'unit_indices')
         pair_counts = [self.unit_pair_count(int(index)) for index in unit_indices]
         if len(set(pair_counts)) != 1:
@@ -546,7 +532,6 @@ class CachedFlowDataset:
         device: str | torch.device,
         rng=None,
     ) -> dict[str, torch.Tensor | int]:
-        """Materialize a complete cluster batch directly on the cached GPU."""
         target_device = torch.device(device)
         if self._device_cache_device != target_device or not self._device_states:
             raise RuntimeError(
@@ -563,8 +548,6 @@ class CachedFlowDataset:
         n_units = int(len(unit_indices))
         n_rows = n_units * pairs_per_unit
         random = np.random if rng is None else rng
-        # Preserve the original NumPy RNG protocol while moving the expensive
-        # endpoint gather, interpolation, and displacement construction to CUDA.
         flow_time = torch.from_numpy(
             random.random((n_rows, 1)).astype(np.float32)
         ).to(target_device)

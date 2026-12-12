@@ -17,7 +17,6 @@ def test_shared_loaders_preserve_endpoint_construction_and_training_loss(tmp_pat
     flow_payload = torch.load(flow_path, map_location='cpu', weights_only=False)
     decoder_payload = torch.load(decoder_path, map_location='cpu', weights_only=False)
 
-    # Reproduce the former endpoint constructor order, including the frozen copy.
     torch.manual_seed(90210)
     old_model = SharedStageFlowModel(**flow_payload['model_config'])
     old_model.load_state_dict(flow_payload['model_state_dict'], strict=True)

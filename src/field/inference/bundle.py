@@ -21,7 +21,6 @@ def _file_state(stat):
 
 
 def create_model_file(flow_checkpoint: str | Path, decoder_checkpoint: str | Path, output: str | Path) -> Path:
-    """Stream both checkpoints into an exclusive temporary ZIP64 bundle, then publish once."""
     sources = {'flow': Path(flow_checkpoint).expanduser().resolve(),
                'decoder': Path(decoder_checkpoint).expanduser().resolve()}
     for source in sources.values():
@@ -58,7 +57,6 @@ def create_model_file(flow_checkpoint: str | Path, decoder_checkpoint: str | Pat
 
 @dataclass(frozen=True)
 class FieldModel:
-    """A v2 bundle reference; extraction checks weight hashes before model loading."""
     path: Path
     manifest: dict
 
@@ -109,7 +107,6 @@ class FieldModel:
 
     @contextmanager
     def components(self, *, device: str = 'cpu'):
-        """Yield frozen flow/decoder components while temporary checkpoint paths remain valid."""
         from ..models.loading import ModelComponents
         with self._extracted() as weights:
             yield ModelComponents.from_checkpoints(weights['flow'], weights['decoder'], device=device)

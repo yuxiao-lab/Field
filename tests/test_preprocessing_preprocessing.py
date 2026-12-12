@@ -22,7 +22,6 @@ def test_qc_keeps_source_values_and_one_pass_order(tmp_path, as_sparse):
     q = ad.read_h5ad(output)
     assert q.obs_names.tolist() == ['a','b','d']
     assert q.var_names.tolist() == ['w','x']
-    # Cell b is retained even though only one of its genes survives the gene pass.
     expected = a[[0,1,3], :2]
     dense = lambda x: x.toarray() if sparse.issparse(x) else x
     np.testing.assert_array_equal(dense(q.X), dense(expected.X))

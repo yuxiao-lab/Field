@@ -18,7 +18,6 @@ _PATH_KEYS = {
 
 
 def _settings(model):
-    """Load the packaged parameters for an original scratch or transfer result."""
     values = json.loads(_CONFIG.read_text())
     if model not in values['models']:
         raise ValueError("model must be 'scratch' or 'transfer'")
@@ -26,7 +25,6 @@ def _settings(model):
 
 
 def _root(result_dir):
-    """Resolve a copied bundle or the installer's linked resource view."""
     result = Path(result_dir).expanduser().resolve()
     if not result.is_dir():
         raise FileNotFoundError(result)
@@ -40,7 +38,6 @@ def _root(result_dir):
 
 
 def _resolve(root, value):
-    """Resolve bundled inputs without changing immutable historical audit records."""
     filename, separator, fragment = str(value).partition('#')
     path = Path(filename).expanduser()
     mapping = _path_map(str(root))
@@ -58,7 +55,6 @@ def _resolve(root, value):
 
 @lru_cache(maxsize=8)
 def _path_map(root):
-    """The bundle maps original paths to copied files; source records remain exact."""
     path = Path(root) / 'path_map.json'
     if not path.is_file():
         return {}
@@ -82,7 +78,6 @@ def _resolve_table(root, frame):
 
 
 def load_run(result_dir, model='scratch', resource_dir=None):
-    """Return the packaged descriptors for the selected completed model."""
     _, settings = _settings(model)
     root = _root(result_dir)
     result = deepcopy(settings)
@@ -101,7 +96,6 @@ def load_run(result_dir, model='scratch', resource_dir=None):
 
 
 def read_pairs(result_dir):
-    """Read the saved 63-pair split and expose its actual processed input paths."""
     settings, _ = _settings('scratch')
     root = _root(result_dir)
     frame = pd.read_csv(root / settings['pair_manifest'], keep_default_na=False)
@@ -116,7 +110,6 @@ def read_pairs(result_dir):
 
 
 def load_training_resources(result_dir, model='scratch'):
-    """Return saved resource paths and locally packaged scientific parameters."""
     run = load_run(result_dir, model)
     return dict(run['paths'], group=run['group'], arm=run['arm'],
                 stage_order=run['stage_order'], stage_time_map=run['stage_time_map'],
@@ -124,7 +117,6 @@ def load_training_resources(result_dir, model='scratch'):
 
 
 def load_stage_config(result_dir, model='scratch', stage='fm'):
-    """Read a stage's fixed parameters from the configuration shipped with Field."""
     run = load_run(result_dir, model)
     if stage not in run['parameters']:
         raise ValueError("stage must be 'fm', 'decoder' or 'endpoint'")
@@ -135,7 +127,6 @@ def load_stage_config(result_dir, model='scratch', stage='fm'):
 
 
 def read_units(result_dir, model='scratch'):
-    """Read the accepted unit manifest from the completed transport stage."""
     resources = load_training_resources(result_dir, model)
     frame = pd.read_csv(Path(resources['flow_dir']) / 'eligible_unit_manifest.csv', keep_default_na=False)
     if not frame['unit_id'].is_unique or set(frame['split']) != {'train', 'val'}:
@@ -144,7 +135,6 @@ def read_units(result_dir, model='scratch'):
 
 
 def read_transport(result_dir, model='scratch'):
-    """Read saved OT draws and their exact section-cache references."""
     resources = load_training_resources(result_dir, model)
     root = _root(result_dir)
     frame = pd.read_csv(Path(resources['flow_dir']) / 'fm_input_manifest.csv', keep_default_na=False)
@@ -152,7 +142,6 @@ def read_transport(result_dir, model='scratch'):
 
 
 def read_history(result_dir, model='scratch', stage='fm'):
-    """Read the original saved FM, decoder or endpoint training history."""
     resources = load_training_resources(result_dir, model)
     if stage not in ('fm', 'decoder', 'endpoint'):
         raise ValueError("stage must be 'fm', 'decoder' or 'endpoint'")
@@ -160,7 +149,6 @@ def read_history(result_dir, model='scratch', stage='fm'):
 
 
 def read_scores(result_dir, model='scratch'):
-    """Read the selected original model's twelve saved test scores."""
     settings, model_settings = _settings(model)
     root = _root(result_dir)
     frame = pd.read_csv(root / settings['scores'])
@@ -172,7 +160,6 @@ def read_scores(result_dir, model='scratch'):
 
 
 def read_evaluation(result_dir, model, pair_id):
-    """Read one saved nine-metric evaluation without recomputing its reference."""
     run = load_run(result_dir, model)
     selected = [pair for pair in run['pairs'] if pair['pair_id'] == pair_id]
     if len(selected) != 1:
@@ -184,7 +171,6 @@ def read_evaluation(result_dir, model, pair_id):
 
 
 def execution_paths(reference_run, output_dir, model='scratch'):
-    """Separate new outputs from the explicitly selected completed reference run."""
     reference = _root(reference_run)
     output = Path(output_dir).expanduser().resolve()
     if reference == output or reference in output.parents or output in reference.parents:
@@ -200,7 +186,6 @@ def execution_paths(reference_run, output_dir, model='scratch'):
 
 
 def build_units_for_run(reference_run, output_dir, model='scratch'):
-    """Rebuild reviewed units and retain the completed run's explicit standalone-single exclusions."""
     from examples.input_workflow import build_units
     settings, _ = _settings(model)
     protocol = settings['reproduction']
@@ -227,7 +212,6 @@ def build_units_for_run(reference_run, output_dir, model='scratch'):
 
 
 def encoder_sections(reference_run, model='scratch'):
-    """Expose the exact frozen section encodings used by the completed run without refitting them."""
     run = load_run(reference_run, model)
     prepared = Path(run['paths']['prepared_root'])
     sections = json.loads((prepared / 'sections.json').read_text())
@@ -249,7 +233,6 @@ def encoder_sections(reference_run, model='scratch'):
 
 
 def transport_arguments(reference_run, model='scratch'):
-    """Bind current-solver settings for an explicitly requested OT recomputation."""
     from field.transport import TransportConfig
     settings, _ = _settings(model)
     run = load_run(reference_run, model)
@@ -262,7 +245,6 @@ def transport_arguments(reference_run, model='scratch'):
 
 
 def prepare_transport_for_run(reference_run, output_dir, units, model='scratch'):
-    """Reuse the completed mixed-protocol OT supervision after exact rebuilt-unit membership checks."""
     from field.common.io import sha256
     from field.transport import load_transport_cache
     settings, snapshot = _settings(model)
@@ -297,8 +279,6 @@ def prepare_transport_for_run(reference_run, output_dir, units, model='scratch')
     for item in original.iterdir():
         if item.is_file():
             shutil.copy2(item, output / item.name)
-    # Training APIs consume concrete paths. Rewrite only new output manifests;
-    # cache sidecars retain their original signed identity and payload hashes.
     for manifest in output.glob('*.csv'):
         frame = pd.read_csv(manifest, keep_default_na=False, dtype=str)
         _resolve_table(_root(reference_run), frame).to_csv(manifest, index=False)
@@ -315,7 +295,6 @@ def prepare_transport_for_run(reference_run, output_dir, units, model='scratch')
 
 
 def prepare_training_inputs(reference_run, output_dir, model='scratch'):
-    """Create portable decoder inputs and lossless mmap arrays in the new run."""
     from field.training.cache_io import convert_mmap
     paths = execution_paths(reference_run, output_dir, model)
     run = load_run(reference_run, model)
@@ -334,8 +313,6 @@ def prepare_training_inputs(reference_run, output_dir, model='scratch'):
             destination.symlink_to(source, target_is_directory=True)
     sections = json.loads((original / 'sections.json').read_text())
     shutil.copy2(original / 'sections.json', prepared / 'sections.json')
-    # Source identities include the installation path and timestamp. Recreate
-    # these derived views with the existing bitwise-verified Field converter.
     mmap_root = Path(output_dir).expanduser().resolve() / 'human_reference_mmap'
     for section in sections:
         source = prepared / 'data/cache/sections' / (section['section'] + '.npz')
@@ -349,7 +326,6 @@ def prepare_training_inputs(reference_run, output_dir, model='scratch'):
 
 
 def training_arguments(reference_run, output_dir, model='scratch', resource_dir=None):
-    """Return native Field configurations and explicit input paths for the original training protocol."""
     from field.training import FMTrainingConfig, DecoderTrainingConfig, EndpointFinetuningConfig
     settings, snapshot = _settings(model)
     run = load_run(reference_run, model)
@@ -377,7 +353,6 @@ def training_arguments(reference_run, output_dir, model='scratch', resource_dir=
 
 
 def prepare_endpoint_inputs(reference_run, output_dir, model='scratch'):
-    """Bind the new accepted OT population to the completed run's fixed expression resources."""
     from examples.input_workflow import bind_transport
     paths = execution_paths(reference_run, output_dir, model)
     return bind_transport(paths['prepared_root'], paths['flow_dir'],
@@ -385,7 +360,6 @@ def prepare_endpoint_inputs(reference_run, output_dir, model='scratch'):
 
 
 def prediction_config_for_run(reference_run, output_dir, selection, pair_id, model='scratch'):
-    """Reuse the fixed independent T1 inputs while binding every model and output to the new run."""
     from field import PredictionConfig
     paths = execution_paths(reference_run, output_dir, model)
     run = load_run(reference_run, model)
@@ -406,7 +380,6 @@ def prediction_config_for_run(reference_run, output_dir, selection, pair_id, mod
 
 
 def reference_for_pair(reference_run, pair_id, model='scratch'):
-    """Return the exact frozen evaluation reference and sampling key used by the completed test pair."""
     from field.evaluation import FrozenReferenceConfig
     run = load_run(reference_run, model)
     selected = [p for p in run['pairs'] if p['pair_id'] == pair_id]

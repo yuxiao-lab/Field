@@ -19,7 +19,6 @@ COLORS = ['#54779B', '#B58C64']
 
 
 def _save(fig, output):
-    """Write an editable SVG and its PNG preview from the same figure."""
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -31,7 +30,6 @@ def _save(fig, output):
 
 
 def _read(path):
-    """Read coordinates and annotations without loading the expression matrix."""
     data = ad.read_h5ad(path, backed='r')
     try:
         return data.obs.copy(), np.asarray(data.obsm['spatial'])[:, :2].copy(), data.n_vars
@@ -56,7 +54,6 @@ def _palette(labels):
 
 
 def plot_roi_qc(sections, pair, output):
-    """Show the raw section, selected ROI and independent one-pass QC for both endpoints."""
     lookup = sections.set_index('section')
     with mpl.rc_context(STYLE):
         fig, axes = plt.subplots(2, 3, figsize=(11, 6), layout='constrained')
@@ -75,7 +72,6 @@ def plot_roi_qc(sections, pair, output):
 
 
 def plot_icpc(pair, output):
-    """Show the current paired ICPC assignments and explicit reviewed labels."""
     panels = [_read(pair['T1_h5ad']), _read(pair['T2_h5ad'])]
     palette = _palette(np.concatenate([obs['final_cluster'].astype(str) for obs, _, _ in panels]))
     training = {'label1': COLORS[0], 'label2': COLORS[1]}
@@ -94,7 +90,6 @@ def plot_icpc(pair, output):
 
 
 def plot_units(units, pair, output):
-    """Highlight exact exported memberships for one available single, grid and whole unit."""
     table = units.loc[units['pair_id'].eq(pair['pair_id'])]
     chosen = []
     for kind, mask in [('Single', table['unit_level'].eq('single')),
@@ -124,7 +119,6 @@ def plot_units(units, pair, output):
 
 
 def _cache_ids(cache):
-    """Read physical cell identifiers from an embedding cache."""
     key = 'cell_id' if 'cell_id' in cache.files else 'obs_names'
     ids = cache[key].astype(str)
     if 'cell_id' in cache.files and 'obs_names' in cache.files:
@@ -134,7 +128,6 @@ def _cache_ids(cache):
 
 
 def _embedding_members(cache, names):
-    """Map requested physical cell IDs into a fresh embedding cache."""
     with np.load(cache, allow_pickle=False) as saved:
         ids = _cache_ids(saved)
         rows = ids.get_indexer(pd.Index(names).astype(str))
@@ -144,7 +137,6 @@ def _embedding_members(cache, names):
 
 
 def plot_embedding(encoded, pair, output):
-    """Fit one joint PCA to the new frozen embeddings of the selected paired cells."""
     table = encoded.set_index('sample_id')
     values = []
     for side, key in [('source', 'T1_h5ad'), ('target', 'T2_h5ad')]:
@@ -168,7 +160,6 @@ def plot_embedding(encoded, pair, output):
 
 
 def plot_transport(flow_dir, pair_id, output, n_links=32):
-    """Draw saved OT correspondences at their cache coordinates without recomputing transport."""
     table = pd.read_csv(Path(flow_dir) / 'fm_input_manifest.csv', keep_default_na=False)
     table = table.loc[table['pair_id'].eq(pair_id)]
     preferred = table.loc[table['unit_level'].eq('single')]
@@ -205,7 +196,6 @@ def plot_transport(flow_dir, pair_id, output, n_links=32):
 
 
 def plot_training(output_dir, selection, output):
-    """Plot this run's saved training and validation objectives and selected checkpoints."""
     root = Path(output_dir)
     fm = pd.read_csv(root / 'fm/metrics.csv')
     decoder = pd.read_csv(root / 'decoder/decoder_train_log.csv')

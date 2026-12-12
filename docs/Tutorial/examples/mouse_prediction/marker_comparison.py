@@ -10,7 +10,6 @@ from field.visualization.spatial import _coordinates, _marker_matrix
 
 def plot_marker_reference_style(observed, predicted, markers, output_dir,
                                 observed_label='Observed E12.5', predicted_label='Predicted E12.5'):
-    """Save paired expression maps with a shared scale and the original warm palette."""
     genes = list(markers)
     if not genes or len(set(genes)) != len(genes):
         raise ValueError('Provide a nonempty list of unique markers')

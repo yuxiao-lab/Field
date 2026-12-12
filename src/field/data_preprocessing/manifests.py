@@ -4,7 +4,6 @@ from pathlib import Path
 
 
 def _frame(value):
-    """Read a CSV or copy a DataFrame without changing the supplied table."""
     import pandas as pd
 
     if isinstance(value, (str, Path)):
@@ -13,7 +12,6 @@ def _frame(value):
 
 
 def _ids(values, name):
-    """Require nonmissing, nonempty, single-line IDs without surrounding whitespace."""
     if values.isna().any():
         raise ValueError(f"{name} contains missing IDs")
     values = values.astype(str)
@@ -25,7 +23,6 @@ def _ids(values, name):
 
 
 def _require_boolean(value, name):
-    """Reject truthy nonboolean values used as configuration flags."""
     import numpy as np
 
     if not isinstance(value, (bool, np.bool_)):
@@ -33,7 +30,6 @@ def _require_boolean(value, name):
 
 
 def validate_pair_manifest(manifest, *, available_slices=None, require_one_to_one=False):
-    """Validate curated pairs and optional within-transition one-to-one constraints."""
     _require_boolean(require_one_to_one, "require_one_to_one")
     frame = _frame(manifest)
     required = {"pair_id", "source_sample", "target_sample"}
@@ -70,7 +66,6 @@ def validate_pair_manifest(manifest, *, available_slices=None, require_one_to_on
 
 
 def inherit_unit_splits(units, pairs, *, parent_column="pair_id"):
-    """Attach fixed parent-pair splits and reject conflicting unit assignments."""
     parents = validate_pair_manifest(pairs)
     if "split" not in parents:
         raise ValueError("Parent pair manifest needs fixed split assignments")
@@ -90,7 +85,6 @@ def inherit_unit_splits(units, pairs, *, parent_column="pair_id"):
 
 
 def audit_slice_split_overlap(pairs):
-    """Report slices shared across pair splits, counting both endpoints."""
     import pandas as pd
 
     frame = validate_pair_manifest(pairs)
@@ -119,7 +113,6 @@ def apply_spatial_transform(
     copy=True,
     description="curated orientation",
 ):
-    """Apply a recorded 2D affine transform to a new key, preserving original data."""
     import numpy as np
 
     _require_boolean(copy, "copy")

@@ -9,8 +9,6 @@ from field.data_preprocessing import augment_grid_units, build_training_units
 
 
 class MetadataOnly:
-    """Minimal annotation input whose expression matrix must never be accessed."""
-
     def __init__(self, prefix='s'):
         self.obs = pd.DataFrame(
             {
@@ -146,8 +144,6 @@ def test_builder_enforces_its_explicit_manual_label_contract():
 def test_direct_grid_uses_eligibility_without_inferring_manual_labels():
     source, target = MetadataOnly('s'), MetadataOnly('t')
     expected = grid(source, target)
-    # Direct grids have no label_key API. Coexisting manual/auto annotations
-    # cannot override the already determined boolean eligibility column.
     source.obs['manual_training_label'] = 'label2'
     source.obs['auto_training_label'] = 'label1'
     actual = grid(source, target)
@@ -198,7 +194,6 @@ def dominant_bin_data(prefix):
 def test_complete_clusters_and_dominant_bin_ties_are_deterministic():
     source, target = dominant_bin_data('s'), dominant_bin_data('t')
     first = grid(source, target)
-    # Cluster a straddles two equally occupied bins; all of a goes to g00_00.
     a = first.source_cells.loc[first.source_cells.cluster.eq('a')]
     assert set(a.cell_grid_id) == {'g00_00', 'g01_01'}
     assert a.grid_id.tolist() == ['g00_00', 'g00_00']
@@ -368,8 +363,6 @@ def test_h5ad_paths_never_read_expression_datasets(tmp_path, monkeypatch):
             raise AssertionError(f'Unexpected expression dataset read: {name}')
         return original_getitem(dataset, *args, **kwargs)
 
-    # Installing this after writing catches disk reads by the actual loader,
-    # including expression layers that a backed AnnData loader may materialize.
     monkeypatch.setattr(h5py.Dataset, '__getitem__', reject_expression_reads)
     monkeypatch.chdir(tmp_path)
     result = build_training_units(
@@ -388,7 +381,6 @@ def test_h5ad_paths_never_read_expression_datasets(tmp_path, monkeypatch):
 
 
 def scoped_data(prefix):
-    """Interleave approved, composite-only and non-cluster ROI rows."""
     data = MetadataOnly(prefix)
     data.obs['final_cluster'] = ['c0', 'c2', 'c0', 'c2', 'c1', 'other']
     data.obs['manual_training_label'] = ['label1', 'label2', 'label1', 'label2', 'label1', 'label2']

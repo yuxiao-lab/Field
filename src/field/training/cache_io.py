@@ -51,7 +51,6 @@ def _file_state(path):
 
 
 def _load_verified_array(directory, name, audit):
-    """Open a read-only array and verify its recorded metadata and optional hash."""
     path = Path(directory) / (name + '.npy')
     expected = audit['arrays'].get(name)
     if not isinstance(expected, dict):
@@ -83,7 +82,6 @@ def _load_verified_array(directory, name, audit):
 
 
 def convert_mmap(source, base, kind):
-    """Convert NPZ arrays or CSR losslessly and verify before atomic publication."""
     if kind not in ('csr', 'arrays'):
         raise ValueError('kind must be csr or arrays')
     source, base = Path(source), Path(base)

@@ -19,7 +19,6 @@ def encoded_json(value):
 
 
 def publish(root, executed_path, status_path):
-    """Snapshot finished cells without relabelling counts or retaining unfinished outputs."""
     root = Path(root).resolve()
     executed_path, status_path = Path(executed_path).resolve(), Path(status_path).resolve()
     record_bytes, status_bytes = executed_path.read_bytes(), status_path.read_bytes()
@@ -77,7 +76,6 @@ def publish(root, executed_path, status_path):
         (candidate / 'executed.ipynb').write_bytes(notebook_bytes)
         (test_root / relative.parent / 'latest.json').write_bytes(encoded_json(manifest))
         verified = restore_liver_execution(test_root, current)
-    # Checkpoint files can be replaced while a long phase runs; retry instead of mixing snapshots.
     if executed_path.read_bytes() != record_bytes or status_path.read_bytes() != status_bytes:
         raise RuntimeError('The runner checkpoint changed during publication; retry the command')
     destination = root / relative

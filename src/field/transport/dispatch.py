@@ -28,7 +28,6 @@ _CACHE_IDENTITIES = {'membership', 'normalization', 'source_frame', 'target_fram
 
 
 def _integer(value, name, minimum, maximum):
-    """Validate an integer without silently truncating or wrapping it."""
     if (isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer))
             or not minimum <= value <= maximum):
         raise ValueError(f'{name} must be an integer in [{minimum}, {maximum}]')
@@ -43,7 +42,6 @@ class TransportConfig:
     ufgw_parameters: dict = field(default_factory=lambda: dict(UFGW_PARAMETERS))
 
     def __post_init__(self):
-        """Validate transport counts, seeds, and parameter override mappings."""
         _integer(self.n_pairs, 'n_pairs', 1, np.iinfo(np.intp).max)
         _integer(self.seed_base, 'seed_base', 0, np.iinfo(np.uint32).max)
         if not all(isinstance(value, Mapping) for value in (self.whole_parameters, self.ufgw_parameters)):
@@ -58,14 +56,12 @@ class UnitTransport:
 
 
 def unit_seed(unit_id, seed_base=42):
-    """Derive the reproducible unsigned 32-bit seed for a unit."""
     seed_base = _integer(seed_base, 'seed_base', 0, np.iinfo(np.uint32).max)
     return (seed_base + int(hashlib.sha1(str(unit_id).encode()).hexdigest()[:8], 16)) % 2**32
 
 
 
 def _dependency_versions():
-    """Identify numerical dependencies without importing their solver modules."""
     versions = {}
     for distribution in ('POT', 'numpy', 'scipy', 'scikit-learn', 'pynndescent'):
         try:
@@ -76,7 +72,6 @@ def _dependency_versions():
 
 
 def transport_protocol(unit_level, seed, config=None):
-    """Record complete active solver parameters and implementation identities."""
     config = config or TransportConfig()
     seed = _integer(seed, 'seed', 0, np.iinfo(np.uint32).max)
     whole = unit_level in ('whole', 'whole_slice')
@@ -99,7 +94,6 @@ def transport_protocol(unit_level, seed, config=None):
 
 
 def _real_array(values, name):
-    """Require finite real numeric arrays before entering numerical solvers."""
     values = np.asarray(values)
     if (not np.issubdtype(values.dtype, np.number)
             or np.issubdtype(values.dtype, np.complexfloating)
@@ -109,7 +103,6 @@ def _real_array(values, name):
 
 
 def _sampled_indices(values, n_cells, n_pairs, name):
-    """Validate sampled local indices before indexing or counting them."""
     values = np.asarray(values)
     if (values.shape != (n_pairs,) or not np.issubdtype(values.dtype, np.integer)
             or np.any(values < 0) or np.any(values >= n_cells)):
@@ -118,7 +111,6 @@ def _sampled_indices(values, n_cells, n_pairs, name):
 
 
 def _transport_mass(value):
-    """Require a finite positive scalar transport mass from the solver."""
     value = np.asarray(value)
     if (value.shape != () or not np.issubdtype(value.dtype, np.number)
             or np.issubdtype(value.dtype, np.complexfloating)
@@ -128,7 +120,6 @@ def _transport_mass(value):
 
 
 def _marginal(values, n_cells, mass, name, *, stored=False):
-    """Require finite nonnegative marginals with the declared total mass."""
     values = np.asarray(values)
     if (values.shape != (n_cells,) or not np.issubdtype(values.dtype, np.number)
             or np.issubdtype(values.dtype, np.complexfloating)
@@ -142,7 +133,6 @@ def _marginal(values, n_cells, mass, name, *, stored=False):
 def compute_unit_transport(q0, q1, s0, s1, *, unit_id, unit_level,
                            cluster_id='', split, source_member_index=None,
                            target_member_index=None, config=None):
-    """Build validated train/val pair caches with full-section member indices."""
     if split not in ('train', 'val'):
         raise ValueError('Only train/val units may enter transport supervision')
     is_grid = (isinstance(unit_level, str) and unit_level.startswith('grid')
@@ -213,13 +203,11 @@ def compute_unit_transport(q0, q1, s0, s1, *, unit_id, unit_level,
 
 
 def _temporary_path(directory, suffix):
-    """Reserve a temporary cache path beside its final destination."""
     with tempfile.NamedTemporaryFile(dir=directory, suffix=suffix, delete=False) as stream:
         return Path(stream.name)
 
 
 def _publish_cache(staged, *, overwrite):
-    """Publish staged cache files and roll back earlier publications on failure."""
     backups, published = {}, []
     try:
         if overwrite:
@@ -248,7 +236,6 @@ def _publish_cache(staged, *, overwrite):
 
 
 def save_transport_cache(path, result, *, input_identity, overwrite=False):
-    """Stage checksummed arrays and metadata before publishing a recoverable cache pair."""
     if not isinstance(input_identity, Mapping) or not _CACHE_IDENTITIES.issubset(input_identity):
         missing = _CACHE_IDENTITIES - set(input_identity) if isinstance(input_identity, Mapping) else _CACHE_IDENTITIES
         raise ValueError(f'Missing cache identities: {sorted(missing)}')
@@ -260,7 +247,6 @@ def save_transport_cache(path, result, *, input_identity, overwrite=False):
     if not overwrite and (path.exists() or metadata.exists() or path.is_symlink() or metadata.is_symlink()):
         raise FileExistsError(path)
     signature = cache_signature(dict(inputs=input_identity, protocol=result.protocol))
-    # Validate JSON before creating or replacing any files.
     record = dict(input_signature=signature, input_identity=input_identity,
                   transport_protocol=result.protocol, diagnostics=result.diagnostics)
     json.dumps(record, allow_nan=False)
@@ -281,7 +267,6 @@ def save_transport_cache(path, result, *, input_identity, overwrite=False):
 
 
 def load_transport_cache(path, *, input_identity, protocol):
-    """Load a cache only when its inputs, sidecar protocol, and payload checksum agree."""
     path = Path(path)
     metadata = json.loads(path.with_suffix('.json').read_text())
     expected = cache_signature(dict(inputs=input_identity, protocol=protocol))
@@ -297,7 +282,6 @@ def load_transport_cache(path, *, input_identity, protocol):
 
 
 def _check_cached_convergence(diagnostics, protocol):
-    """Reject failed solver records before cache publication or training reuse."""
     whole = protocol.get('solver') == 'whole_slice_sparse_uot'
     key = 'sinkhorn_converged' if whole else 'solver_converged'
     strict = protocol.get('version') == PROTOCOL_VERSION

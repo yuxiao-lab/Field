@@ -37,7 +37,6 @@ def frozen_models(monkeypatch):
             assert not torch.is_grad_enabled()
             assert layer == -1 and with_context is False
             self.calls.append((input_ids.cpu().clone(), attention_mask.cpu().clone()))
-            # The output distinguishes ranked sequences as well as rows.
             positions = torch.arange(input_ids.shape[1], device=input_ids.device) + 1
             values = (input_ids * positions).sum(1).float()
             return values[:, None].expand(-1, 512)
@@ -108,7 +107,7 @@ def test_mouse_sparse_tokens_match_logical_dense_counts_without_mutation(storage
 
 def test_mouse_truncation_stable_ties_permuted_genes_and_empty_row():
     values = np.arange(1, 1701, dtype=np.float32)
-    values[-2:] = 2000  # Equal maxima must retain source-column order.
+    values[-2:] = 2000
     counts = np.vstack([values, np.zeros_like(values)])
     tokens = np.arange(30, 1730)
     expected_gene_tokens = tokens[np.argsort(-values, kind='stable')[:1497]]
@@ -119,7 +118,6 @@ def test_mouse_truncation_stable_ties_permuted_genes_and_empty_row():
         assert mask.sum(1).tolist() == [1499, 2]
         assert ids[1, :3].tolist() == [6, 0, 4]
         assert np.count_nonzero(ids[1, 3:].numpy()) == 0
-    # Untied expression is invariant to moving genes and their token IDs together.
     untied = np.arange(1, 1701, dtype=np.float32)[None, :]
     permutation = np.random.default_rng(72).permutation(1700)
     expected = _tokenize(untied, tokens, 1500)
@@ -301,7 +299,6 @@ def test_new_cache_integrity_rejects_changed_content(
     assert isinstance(metadata.get('source_content_sha256'), str)
     assert len(metadata['source_content_sha256']) == 64
     if change == 'raw_count':
-        # Even an unmapped gene belongs to the selected raw-count resource.
         data.layers['count'][0, 2] += 1
         data.write_h5ad(source_path)
     elif change == 'gene_name':
@@ -340,7 +337,6 @@ def test_cache_identity_uses_only_selected_count_layer(
         validate_source_embedding(backed, output)
     finally:
         backed.file.close()
-    # Changes to the selected expression resource must invalidate this cache.
     selected = data.X if count_layer is None else data.layers[count_layer]
     selected[0, 0] += 1
     data.write_h5ad(source_path)
@@ -455,7 +451,6 @@ def test_new_cache_requires_matching_npz_and_metadata_schema(
             arrays['embedding_schema_version'] = np.array(1., dtype=np.float64)
         np.savez(output, **arrays)
         metadata = json.loads(metadata_path.read_text())
-        # Preserve the content hash, so failure specifically proves schema validation.
         metadata['cache_sha256'] = hashlib.sha256(output.read_bytes()).hexdigest()
         metadata_path.write_text(json.dumps(metadata))
     backed = ad.read_h5ad(source_path, backed='r')
@@ -475,8 +470,6 @@ def test_path_embedding_reads_only_selected_h5ad_count_matrix(
     data.layers['unrelated'] = data.X.copy()
     source_path = tmp_path / 'selective_io.h5ad'
     data.write_h5ad(source_path)
-    # Unselected data are intentionally unreadable through AnnData's element
-    # decoder. They must have no effect on the selected expression resource.
     ignored = ['layers/unrelated', 'X' if count_layer == 'count' else 'layers/count']
     with h5py.File(source_path, 'r+') as handle:
         for path in ignored:

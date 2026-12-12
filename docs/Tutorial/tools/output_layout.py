@@ -27,7 +27,6 @@ def _source(output):
 
 
 def layout_audit(outputs):
-    """List matched display rules without changing the recorded output sequence."""
     _, manifest = _settings()
     rules = {rule['source_sha256']:rule for rule in manifest['rules']}
     matched = []
@@ -40,7 +39,6 @@ def layout_audit(outputs):
 
 
 def layout_outputs(outputs):
-    """Return presentation-only figure replacements while leaving source archives intact."""
     root, _ = _settings()
     rules = {rule['output_index']:rule for rule in layout_audit(outputs)}
     result = []

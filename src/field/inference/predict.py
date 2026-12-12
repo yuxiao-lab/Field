@@ -34,7 +34,6 @@ class PredictionConfig:
     source_stage_id: int
     target_stage_id: int
     scale_ratio: float
-    # The ratio must come from a declared training-only scale fit.
     scale_provenance: str
     source_frame: str | None = None
     decoder_genes: str | None = None
@@ -86,7 +85,6 @@ class PredictionConfig:
                     'decoder_mean', 'decoder_std', 'parent_flow_checkpoint'):
             if values.get(key) is not None:
                 values[key] = str(resolve_path(values[key], path.parent))
-        # Unknown fields (including target H5AD) are rejected by the constructor.
         return cls(**values)
 
 
@@ -122,7 +120,6 @@ def _decoder_panel(payload, config):
 
 
 def _time_features(payload, config):
-    """Use the checkpoint's time features and reject incompatible spatial or context settings."""
     architecture = payload['model_config']
     width = architecture['time_feature_dim']
     if width < 3 or (width - 3) % 4:
@@ -146,7 +143,6 @@ def _time_features(payload, config):
 
 
 def _validate_cache_provenance(observed, config):
-    """Verify versioned embedding provenance while retaining explicit legacy-cache compatibility."""
     metadata_path = Path(config.source_cache).with_suffix('.metadata.json')
     metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
     if not isinstance(metadata, dict):
@@ -166,7 +162,6 @@ def _validate_cache_provenance(observed, config):
 
 
 def predict(config: PredictionConfig | str | Path):
-    """Write a source-only forecast with shared resampling indices and the full decoder gene panel."""
     import anndata as ad
     import pandas as pd
     import h5py
@@ -234,7 +229,6 @@ def predict(config: PredictionConfig | str | Path):
         raise ValueError('Non-finite flow output')
     parent, weights, growth_ratio = population_sample(logw, c.pair_id, c.seed)
     if c.geometry_policy == 'source_frame_affine':
-        # Preserve the ROI offset within its recorded whole-section frame.
         with np.errstate(over='ignore', invalid='ignore'):
             xy = (states[parent, :2] * (radius * c.scale_ratio) + center).astype(np.float32)
         if not np.isfinite(xy).all():
@@ -267,7 +261,6 @@ def predict(config: PredictionConfig | str | Path):
         source_h5ad_sha256=sha256(c.source_h5ad), source_cache_sha256=sha256(c.source_cache),
         rollout='evolving_full_state_and_gene_state', flow_precision='float32',
         decoder_precision='bfloat16' if device.type == 'cuda' else 'float32')
-    # AnnData cannot serialize None in nested mappings across all supported versions.
     provenance['configuration'] = {
         k: v.item() if isinstance(v, np.generic) else str(v) if isinstance(v, (Path, torch.device)) else v
         for k, v in provenance['configuration'].items() if v is not None

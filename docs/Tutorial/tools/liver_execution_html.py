@@ -6,7 +6,6 @@ from sync_tutorial import liver_cell_metadata, restore_liver_execution
 
 
 def attach_liver_execution(root, tokens, source_text):
-    """Attach stored outputs after validating the ordered liver code blocks."""
     codes = re.findall(r'```python\n(.*?)\n```', source_text, re.S)
     fences = [token for token in tokens if token.type == 'fence'
               and token.info.strip().split(maxsplit=1)[:1] == ['python']]
@@ -26,5 +25,4 @@ def attach_liver_execution(root, tokens, source_text):
 
 
 def render_liver_outputs(outputs, execution_count, *, display_number=None):
-    """Render stored liver outputs using the shared notebook presentation."""
     return render_notebook_outputs(outputs, execution_count, display_number=display_number)

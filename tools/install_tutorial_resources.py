@@ -103,7 +103,6 @@ def main() -> int:
         target = repo / safe_relative(item['path'])
         if not source.is_file() or source.stat().st_size != item['bytes']:
             raise FileNotFoundError(f'Missing or incomplete bundle file: {name}/{item["path"]}')
-        # Refuse symlinked parent directories that could route writes outside this checkout.
         if not target.parent.resolve().is_relative_to(repo):
             raise ValueError(f'Target parent escapes repository: {item["path"]}')
         if target.exists() or target.is_symlink():
@@ -127,7 +126,6 @@ def main() -> int:
                 shutil.copy2(source, temporary)
                 if digest(Path(temporary)) != item['sha256']:
                     raise ValueError(f'Bundle checksum mismatch: {item["path"]}')
-                # A pre-existing file is never silently replaced.
                 if target.exists() or target.is_symlink():
                     raise FileExistsError(f'Resource appeared during installation: {item["path"]}')
                 os.replace(temporary, target)

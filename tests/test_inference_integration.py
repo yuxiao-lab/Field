@@ -26,7 +26,6 @@ def tiny_prediction(tmp_path):
         growth_dropout=0., cluster_context_dim=4, cluster_context_hidden_dim=8,
         cluster_context_dropout=0.)
     flow = SharedStageFlowModel(**config)
-    # Nonzero population growth tests shared resampling indices.
     with torch.no_grad():
         flow.growth_head.bias.fill_(1.)
     f = tmp_path/'flow.pt'
@@ -63,7 +62,6 @@ def test_complete_prediction_indices_and_expression(tiny_prediction):
     with torch.inference_mode():
         expected = decoder.eval()(torch.from_numpy(result.obsm['nicheformer_predicted']))[0].numpy()
     expected=np.maximum(expected + np.arange(7,dtype=np.float32)/10,0)
-    # Dense CPU matmul can differ slightly with batch shape; weights/semantics are identical.
     np.testing.assert_allclose(result.X,expected,rtol=1e-6,atol=1e-6)
     assert result.uns['forecast_provenance']['target_T2_used']==False
     assert path.with_suffix('.complete.json').exists()

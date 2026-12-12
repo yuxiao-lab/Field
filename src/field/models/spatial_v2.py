@@ -27,8 +27,6 @@ def _mlp(input_dim: int, widths: tuple[int, ...], dropout: float) -> nn.Sequenti
 
 
 class DecoupledSpatialFlowModel(nn.Module):
-    """Use separate spatial flow and optionally separate growth trunks."""
-
     def __init__(
         self,
         spatial_dim: int,

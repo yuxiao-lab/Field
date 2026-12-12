@@ -41,7 +41,6 @@ def xy(path, key='spatial'):
 
 
 def physical_xy(method, path, anchor):
-    """Recover benchmark coordinates from the frozen source-only frame."""
     value = xy(path, 'X_spatial_aligned' if method == 'stVCR' else 'spatial')
     if method == 'stVCR':
         frame = read_json(Path(path).parent / 'native_coordinate_frame.json')
@@ -57,7 +56,6 @@ def physical_xy(method, path, anchor):
 
 
 def marker_columns(path):
-    """Read the two requested gene columns from the current dense Field output."""
     with h5py.File(path) as handle:
         genes = [v.decode() if isinstance(v, bytes) else str(v) for v in handle['var/_index'][:]]
         columns = [genes.index(gene) for gene in GENES]
@@ -73,7 +71,6 @@ def marker_columns(path):
 
 
 def prepare():
-    """Cache all plotted points and record their exact prediction and score sources."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
     from examples.human_embryo import workflow
     if not FULL_CACHE.is_dir():
@@ -176,7 +173,6 @@ def load(kind):
 
 
 def expression_scores(records):
-    """Apply the original full-point shared-grid S_spatial and expression W1 definitions."""
     extent = max(float(np.abs(d['xy_centered_native']).max()) for d in records.values())
     step = 2 * extent / 48
     edges = np.linspace(-32 * step, 32 * step, 65)
@@ -304,7 +300,6 @@ def draw_gene(fig, rect, gene, records, scores, headings=True):
 
 
 def save(fig, stem):
-    """Check text bounds and preserve all numeric labels as editable SVG text."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     outside = []

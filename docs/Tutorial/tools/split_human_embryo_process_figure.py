@@ -11,7 +11,6 @@ ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
 
 
 def split_panels(root):
-    """Keep the original axes and OT links in two independent SVG viewports."""
     folder = Path(root) / 'examples/human_embryo/process/figures'
     original = ET.parse(folder / '03_encoding_transport.svg').getroot()
     specifications = [

@@ -12,8 +12,6 @@ from .scoring import KEYS as METRIC_KEYS
 
 @dataclass(frozen=True)
 class EvaluationReference:
-    """Reuse one T1/T2-only reference across predictions for the same biological pair."""
-
     pair_key: str
     genes: Any
     source_x: Any
@@ -37,7 +35,6 @@ class EvaluationReference:
 
 
 def _validate_integer(name: str, value: Any, *, minimum: int) -> None:
-    """Reject fractional and boolean counts before they affect sampling or scores."""
     from numbers import Integral
 
     if isinstance(value, bool) or not isinstance(value, Integral) or value < minimum:
@@ -45,7 +42,6 @@ def _validate_integer(name: str, value: Any, *, minimum: int) -> None:
 
 
 def _validate_reference(reference: EvaluationReference) -> None:
-    """Check reference shapes, numeric values and index identities without refitting."""
     import numpy as np
 
     if not isinstance(reference, EvaluationReference):
@@ -193,7 +189,6 @@ def _block(adata: Any, handle: Any, rows: Any) -> Any:
 
 
 def _qc(adata: Any, handle: Any, min_genes: int, min_cells: int) -> tuple[Any, Any]:
-    """Cells-first X>0 QC, identical to the selected strict protocol."""
     import numpy as np
 
     if len(set(map(str, adata.var_names))) != adata.n_vars:
@@ -273,7 +268,6 @@ def build_evaluation_reference(
     min_genes: int = 60,
     min_cells: int = 60,
 ) -> EvaluationReference:
-    """Build a new T1/T2-only reference, distinct from historical frozen artifacts."""
     import numpy as np
     from scipy.spatial.distance import cdist
     from . import _metrics as metrics

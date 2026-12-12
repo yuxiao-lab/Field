@@ -21,7 +21,6 @@ from ._unit_io import _digest_ids, _validate_training_units, validate_training_u
 
 @contextmanager
 def _open_data(value):
-    """Load path inputs as annotations and coordinates without reading expression layers."""
     if isinstance(value, (str, Path)):
         import h5py
         from anndata._io.specs import read_elem
@@ -40,7 +39,6 @@ def _open_data(value):
 
 @dataclass
 class TrainingUnitResult:
-    """Hold exact paired memberships, candidate aliases and their original cell maps."""
     units: pd.DataFrame
     candidate_units: pd.DataFrame
     aliases: pd.DataFrame
@@ -51,7 +49,6 @@ class TrainingUnitResult:
     metadata: dict
 
     def write(self, output_dir):
-        """Atomically export verified manifests and memberships into a new directory."""
         output = Path(output_dir).expanduser().resolve()
         if output.exists():
             raise FileExistsError(output)
@@ -88,7 +85,6 @@ class TrainingUnitResult:
                 dict(self.metadata, status='complete', artifact_hashes=hashes),
                 indent=2, allow_nan=False) + '\n')
             _validate_training_units(temporary, manifest_root=output)
-            # A populated output is the final commit; clean temporary files on failure.
             if output.exists():
                 raise FileExistsError(output)
             temporary.rename(output)
@@ -105,7 +101,6 @@ def build_training_units(source, target, *, pair_id, grid_sizes=(6, 5, 4, 3, 2),
                          label_key='manual_training_label',
                          min_cells_per_grid=10, min_cells_per_unit=10,
                          similarity_threshold=0.60):
-    """Build whole, single and grid units, retaining only distinct paired cell memberships."""
     if not isinstance(pair_id, str) or not pair_id.strip() or any(c in pair_id for c in '\n\r'):
         raise ValueError('Provide a nonempty pair_id without newlines.')
     if not isinstance(include_single, bool) or not isinstance(include_whole, bool):
@@ -166,7 +161,6 @@ def build_training_units(source, target, *, pair_id, grid_sizes=(6, 5, 4, 3, 2),
             for row in result.units.itertuples(index=False):
                 labels = row.cluster_id.split(';')
                 add(f'grid{size}', labels, row.source_macro_id)
-                # Ensure the shared cluster selection matches the grid algorithm.
                 if candidates and candidates[-1]['unit_id'] == f'{pair_id}::grid{size}::{row.source_macro_id}':
                     if candidates[-1]['n_T1'] != row.n_T1 or candidates[-1]['n_T2'] != row.n_T2:
                         raise ValueError('Grid and unit membership counts disagree.')

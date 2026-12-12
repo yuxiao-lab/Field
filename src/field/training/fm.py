@@ -64,7 +64,6 @@ class FMTrainingConfig:
     resume: bool = True
 
     def __post_init__(self):
-        """Reject invalid training settings before allocating models or changing outputs."""
         for name in ('epochs', 'batch_size', 'hidden_dim', 'depth', 'flow_time_dim',
                      'stage_emb_dim', 'cluster_context_hidden_dim', 'knn_context_k',
                      'spatial_gene_dim', 'early_stop_patience', 'early_stop_min_epochs'):
@@ -114,7 +113,6 @@ class FMTrainingConfig:
 
 
 def _input_identity(frame, frames_dir, section_loader=None):
-    """Bind actual transport, section and frame contents used by a training view."""
     files = set()
     caches = sorted(set(frame.source_cache_file.astype(str)) | set(frame.target_cache_file.astype(str)))
     for value in frame.pair_file.astype(str):
@@ -147,7 +145,6 @@ def _input_identity(frame, frames_dir, section_loader=None):
 
 
 def initialize_flow(model_config, cfg, pretrained_checkpoint=None):
-    """Preserve original shared-growth/context-control initialization order."""
     if cfg.separate_growth_trunk:
         reference = SharedStageFlowModel(**{**model_config,'separate_growth_trunk':False})
         after_shared = torch.random.get_rng_state()
@@ -195,7 +192,6 @@ def initialize_flow(model_config, cfg, pretrained_checkpoint=None):
 def train_fm(manifest_dir, output_dir, config=None, *, stage_order=None,
              stage_time_map=None, normalization_path=None, frames_dir=None,
              section_loader=None, pretrained_checkpoint=None):
-    """Train complete transport units with fixed inputs and resumable epoch-boundary state."""
     cfg = config or FMTrainingConfig()
     if cfg.epochs < 1 or cfg.batch_size < 1:
         raise ValueError('epochs/batch_size must be positive')

@@ -12,7 +12,6 @@ from .preparation import _validate_counts
 
 
 def canonical_counts(counts):
-    """Return an independent, sorted CSR matrix with duplicate counts summed and zeros removed."""
     _validate_counts(counts)
     result = sparse.csr_matrix(counts, dtype=np.float64, copy=True)
     result.sum_duplicates()
@@ -23,7 +22,6 @@ def canonical_counts(counts):
 
 @contextmanager
 def input_data(source, count_layer, spatial_key):
-    """Read only the requested count matrix, annotations and coordinates from an input."""
     import anndata as ad
     import h5py
     from anndata._io.specs import read_elem
@@ -50,7 +48,6 @@ def input_data(source, count_layer, spatial_key):
 
 
 def source_content_digest(data, count_layer, spatial_key, block_size=1024):
-    """Hash ordered IDs, genes, float32 XY and raw counts independently of storage or batch size."""
     counts = data.X if count_layer is None else data.layers[count_layer]
     if counts.shape != (len(data.obs_names), len(data.var_names)):
         raise ValueError('Raw-count matrix dimensions disagree with cell and gene IDs')

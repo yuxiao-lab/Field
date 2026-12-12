@@ -10,7 +10,6 @@ from output_presentation import present_notebook
 
 
 def check_visual_notebooks(root):
-    """Check replay cells, source summaries and bundled figure paths."""
     from sync_tutorial import VISUAL_EXAMPLES, visual_notebook
 
     checked = []

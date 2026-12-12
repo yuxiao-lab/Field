@@ -33,8 +33,6 @@ def _planned_pairs(plan, key):
 
 
 class PreparedEndpointStore:
-    """Expose paired CP10K rows and share verified means beside canonical prepared roots."""
-
     def __init__(self, root, plan, decoder_checkpoint, reader_class=SectionReader, cache_dir=None):
         self.root, self.plan = Path(root), plan
         plan_path = self.root / 'PLAN.json'
@@ -111,7 +109,6 @@ class PreparedEndpointStore:
         self.table = pd.DataFrame(self.records)
 
     def rows(self, key, indices):
-        """Read selected population positions with the original expression rounding."""
         rec = self.maps[str(key)]
         selection = _index_array(indices, len(rec['indices']), 'Endpoint row selection')
         ids = rec['indices'][selection]
@@ -125,7 +122,6 @@ class PreparedEndpointStore:
         return values.astype(np.float32)
 
     def slice_mean(self, key):
-        """Cache means by panel, ordered population and audited expression resources."""
         key = str(key)
         if key in self.stats:
             return self.stats[key]
@@ -185,7 +181,6 @@ class PreparedEndpointStore:
         return result
 
     def slice_stats(self, t1, t2):
-        """Return ordered source/target means and the shared measured-gene mask."""
         source, target = self.maps[str(t1)], self.maps[str(t2)]
         if (source['pair_id'] != target['pair_id'] or source['split'] != target['split']
                 or source['side'] != 'source' or target['side'] != 'target'):
@@ -196,7 +191,6 @@ class PreparedEndpointStore:
         return self.slice_mean(t1), self.slice_mean(t2), mask, len(target['indices'])
 
     def coordinates(self, key):
-        """Return finite target coordinates in the stored population order."""
         rec = self.maps[str(key)]
         spatial = read_mmap_section(self.root, rec['section'], ['spatial'])['spatial']
         if spatial.shape != (len(self.reader.get(rec['section'])['library_size']), 2):
@@ -210,7 +204,6 @@ class PreparedEndpointStore:
         return self.maps[str(key)]['indices']
 
     def resource_identity(self):
-        """Bind endpoint row order, pair resources and decoder panel statistics."""
         digest = hashlib.sha256()
         digest.update(self.table.to_json(orient='records').encode())
         digest.update(json.dumps(self.genes, separators=(',', ':')).encode())

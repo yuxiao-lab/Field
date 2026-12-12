@@ -28,14 +28,12 @@ def _network(input_dim, n_classes):
 
 @dataclass
 class AnnotationResult:
-    """Store row-aligned tissue labels, probabilities and frozen-model provenance."""
     obs: object
     probabilities: object
     labels: tuple
     metadata: dict
 
     def apply(self, adata, *, prefix='annotation', copy=True, overwrite=False):
-        """Apply validated row-aligned annotations while preserving expression, coordinates and existing results."""
         import anndata as ad
         import numpy as np
         import pandas as pd
@@ -100,11 +98,8 @@ class AnnotationResult:
 
 
 class TissueClassifier:
-    """Use frozen train16 expression or spatiotemporal tissue-classification resources."""
-
     @classmethod
     def load(cls, model_dir, *, arm='spatiotemporal', device='cpu'):
-        """Load and validate portable or original frozen train16 classification resources."""
         import numpy as np
         import torch
         from ..models.loading import _state
@@ -208,7 +203,6 @@ class TissueClassifier:
         return model
 
     def _features(self, raw, lookup, expression_scale):
-        """Frozen feature calculation; raw is only the current row batch."""
         import numpy as np
         from scipy import sparse
 
@@ -259,7 +253,6 @@ class TissueClassifier:
 
     def predict(self, data, *, age, expression_scale='log1p', layer=None,
                 spatial_key='spatial', batch_size=512, coordinate_center=None):
-        """Annotate one slice at its numeric embryonic age with explicit expression scale and coordinate context."""
         import anndata as ad
         import numpy as np
         import pandas as pd
@@ -367,7 +360,6 @@ class TissueClassifier:
 def annotate_tissues(data, *, model_dir, age, arm='spatiotemporal', device='cpu',
                      expression_scale='log1p', layer=None, spatial_key='spatial',
                      batch_size=512, coordinate_center=None):
-    """Annotate one slice with frozen tissue-classification resources without modifying its input."""
     model = TissueClassifier.load(model_dir, arm=arm, device=device)
     return model.predict(data, age=age, expression_scale=expression_scale,
                          layer=layer, spatial_key=spatial_key, batch_size=batch_size,

@@ -233,7 +233,6 @@ def build_html(root: Path) -> dict:
         return '<div class="nav-section"><span class="nav-heading">Contents</span>' + ''.join(entries) + '</div>'
 
     built = []
-    # Publish the index after its linked lesson pages exist.
     sources.sort(key=lambda path: path.name == 'README.md')
     for source in sources:
         filename = source.with_suffix('.html').name

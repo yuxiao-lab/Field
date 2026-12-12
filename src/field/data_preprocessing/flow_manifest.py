@@ -30,7 +30,6 @@ def prepare_flow_manifest(units, pairs, sections, output_dir, *, normalization_p
                           normalization_metadata, frame_policy='mouse_float32',
                           frames_dir=None, transport_config=None,
                           numerical_failure_policy='skip'):
-    """Prepare valid train/val transport caches and audit excluded numerical failures."""
     from ..transport import TransportConfig, compute_unit_transport, save_transport_cache
     from ..transport.dispatch import transport_protocol, unit_seed
     from ..transport.log_ufgw import NumericalConvergenceError
@@ -67,7 +66,6 @@ def prepare_flow_manifest(units, pairs, sections, output_dir, *, normalization_p
         raise ValueError('Section sample IDs must be nonempty, unique and single-line')
     section_rows = section_table.set_index('sample_id')
     missing = (set(parent.source_sample) | set(parent.target_sample)) - set(section_rows.index)
-    # Test-only sections need not be embedded to build train/val supervision.
     active_parents = parent.loc[parent.split.isin(['train', 'val'])]
     needed = set(active_parents.source_sample) | set(active_parents.target_sample)
     if missing & needed:
@@ -86,7 +84,6 @@ def prepare_flow_manifest(units, pairs, sections, output_dir, *, normalization_p
     norm_hash = sha256(normalization_path)
     config = TransportConfig(**transport_config) if isinstance(transport_config, dict) else transport_config
     config = config or TransportConfig()
-    # Resolve all paths and identities before writing any result files.
     caches, cache_hashes, encoder_hashes, frame_records, frame_hashes = {}, {}, {}, {}, {}
     for sample in sorted(needed):
         row = section_rows.loc[sample]
@@ -177,7 +174,6 @@ def prepare_flow_manifest(units, pairs, sections, output_dir, *, normalization_p
                     input_identity=identity,
                     protocol=transport_protocol(str(unit.unit_level), unit_seed(str(unit.unit_id), config.seed_base), config)))
                 continue
-            # Retain names as well as full-cache indices for every sampled pair.
             result.arrays['source_obs_names'] = src['ids'][result.arrays['source_obs_index']]
             result.arrays['target_obs_names'] = dst['ids'][result.arrays['target_obs_index']]
             relative = Path('pairs') / f'unit_{len(records):06d}.npz'

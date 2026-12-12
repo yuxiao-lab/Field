@@ -24,7 +24,6 @@ def manifest_path(root, example):
 
 
 def restore_publication(root, example, cells):
-    """Restore a checked publication view; return None if no snapshot is supplied."""
     root = Path(root).resolve()
     receipt = manifest_path(root, example)
     if not receipt.is_file():

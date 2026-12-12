@@ -40,7 +40,6 @@ class IterativeSLATConfig:
     slat_k_cutoff: int = 10
     final_projection_k_cutoff: int = 20
     final_projection_lgcn_layer: int = 4
-    # Per-side minimum for optional final-other projection, independent of iteration stop.
     min_final_projection_cells: int = 200
     quality_cutoff: float = 0.1
     quality_quantile: Optional[float] = None
@@ -48,7 +47,6 @@ class IterativeSLATConfig:
     distance_quantile_on_all_cells: bool = False
     min_genes_qc: Optional[int] = None
     min_cells_qc: Optional[int] = None
-    # Step1 support controls stopping; max_iter is an optional safety cap.
     max_iter: Optional[int] = None
     min_remaining_cells_stop: Optional[int] = None
     min_remaining_cells_per_sample_stop: Optional[int] = None
@@ -77,7 +75,6 @@ def get_count_matrix(adata):
 
 def _nonzero_count(matrix, axis: int) -> np.ndarray:
     if sparse.issparse(matrix) and not getattr(matrix, "has_canonical_format", True):
-        # Sparse comparisons can merge duplicate entries in place.
         matrix = matrix.copy()
     return np.asarray((matrix != 0).sum(axis=axis)).ravel()
 
@@ -86,7 +83,6 @@ def apply_pre_iteration_qc(
     out_root: str,
     cfg: IterativeSLATConfig,
 ) -> Tuple[Dict[str, ad.AnnData], Dict[str, pd.DataFrame], pd.DataFrame]:
-    """Apply optional cell/gene QC once before the first iteration."""
     if cfg.min_genes_qc is None and cfg.min_cells_qc is None:
         return adatas, {sample: pd.DataFrame() for sample in adatas}, pd.DataFrame()
 
@@ -174,7 +170,6 @@ def ensure_spatial_numeric(adata, spatial_key="spatial"):
     return adata
 
 def clear_slat_memory():
-    """Release Python objects and common GPU memory pools between SLAT pairs."""
     gc.collect()
     try:
         import torch
@@ -195,7 +190,6 @@ def _sample_cache_filename(sample: str, iteration: int, suffix: str) -> str:
     return f"iter{iteration:02d}.{_plot_slug(sample)}.{suffix}.h5ad"
 
 def _validate_sample_cache_names(samples: Sequence[str]) -> None:
-    """Reject unsafe sample paths and names that would share a cache filename."""
     seen = {}
     for sample in samples:
         if (
@@ -218,7 +212,6 @@ def _validate_sample_cache_names(samples: Sequence[str]) -> None:
         seen[slug] = sample
 
 def save_clustered_adatas(adatas: Dict[str, ad.AnnData], out_dir: str, iteration: int) -> Dict[str, str]:
-    """Persist co-clustered per-sample AnnData objects for memory-safe SLAT reloads."""
     _validate_sample_cache_names(adatas)
     cache_dir = os.path.join(out_dir, "clustered_adatas")
     os.makedirs(cache_dir, exist_ok=True)
@@ -232,7 +225,6 @@ def save_clustered_adatas(adatas: Dict[str, ad.AnnData], out_dir: str, iteration
     return paths
 
 def _clustered_cache_paths(adatas: Dict[str, ad.AnnData], out_dir: str, iteration: int) -> Dict[str, str]:
-    """Return existing co-cluster cache paths, writing them if needed."""
     _validate_sample_cache_names(adatas)
     paths = {}
     missing = {}
@@ -362,8 +354,6 @@ def run_bbknn_coclustering(adatas: Dict[str, ad.AnnData], out_dir: str, cfg: Ite
                 _save_spatial_plot(y, key, os.path.join(plot_dir, f"iter{iteration:02d}.{sample}.spatial_{_plot_slug(key)}.pdf"), title=f"iter{iteration:02d} {sample} spatial {key}")
                 _save_umap_plot(y, key, os.path.join(plot_dir, f"iter{iteration:02d}.{sample}.umap_{_plot_slug(key)}.pdf"), title=f"iter{iteration:02d} {sample} UMAP {key}")
         result[sample] = y
-    # Always save the per-sample AnnData objects immediately after co-clustering.
-    # These files are used as the clean reload source for each downstream SLAT pair.
     save_clustered_adatas(result, out_dir, iteration)
     del merged, co_table, umap_table
     clear_slat_memory()
@@ -448,7 +438,6 @@ def run_slat_projection(ref_adata, query_adata, ref_name, query_name, out_dir, c
     return df
 
 def run_all_pairwise_slat(adatas: Dict[str, ad.AnnData], out_dir: str, cfg: IterativeSLATConfig, iteration: int) -> Dict[str, ad.AnnData]:
-    """Run ordered SLAT pairs from immutable clustered caches and accumulate projections on disk."""
     _validate_sample_cache_names(adatas)
     os.makedirs(out_dir, exist_ok=True)
     input_paths = _clustered_cache_paths(adatas, out_dir, iteration)
@@ -458,7 +447,6 @@ def run_all_pairwise_slat(adatas: Dict[str, ad.AnnData], out_dir: str, cfg: Iter
     updated_paths = {}
     for sample, input_path in input_paths.items():
         updated_path = os.path.join(updated_dir, _sample_cache_filename(sample, iteration, "with_pairwise_SLAT_projection"))
-        # Start from the clean co-clustered object for this iteration.
         x = sc.read_h5ad(input_path)
         x.write_h5ad(updated_path)
         updated_paths[sample] = updated_path
@@ -492,8 +480,6 @@ def run_all_pairwise_slat(adatas: Dict[str, ad.AnnData], out_dir: str, cfg: Iter
             ].astype(str).values
             target.write_h5ad(updated_paths[query_name])
         finally:
-            # One SLAT pair is complete: remove large local objects and clear CUDA/CuPy caches
-            # before re-reading fresh AnnData objects for the next pair.
             del ref, query, target, idx, df
             clear_slat_memory()
 
@@ -505,7 +491,6 @@ def run_all_pairwise_slat(adatas: Dict[str, ad.AnnData], out_dir: str, cfg: Iter
     updated = {sample: sc.read_h5ad(path) for sample, path in updated_paths.items()}
     if cfg.save_intermediate:
         for sample, x in updated.items():
-            # Explicitly persist the final accumulated projections.
             x.write_h5ad(updated_paths[sample])
     return updated
 
@@ -621,7 +606,6 @@ def write_final_annotation(
     return df
 
 def summarize_step1_match_ratio(summary: pd.DataFrame) -> Dict[str, float]:
-    """Summarize Step1 support as summed matching cells divided by summed input cells."""
     required = {"n_step1_projection_matches_query_cocluster", "n_total_this_round"}
     missing = required.difference(summary.columns)
     if missing:
@@ -637,7 +621,6 @@ def summarize_step1_match_ratio(summary: pd.DataFrame) -> Dict[str, float]:
 
 
 def run_iterative_pipeline(sample_files: Dict[str, str], out_root: str, cfg: Optional[IterativeSLATConfig] = None) -> Dict[str, object]:
-    """Run iterative BBKNN and SLAT until aggregated Step1 support falls below the cutoff."""
     cfg = cfg or IterativeSLATConfig()
     if len(sample_files) not in (2, 3):
         raise ValueError(f"This pipeline is configured for 2 or 3 samples, got {len(sample_files)}")
@@ -741,12 +724,9 @@ def run_iterative_pipeline(sample_files: Dict[str, str], out_root: str, cfg: Opt
                 "Stop iteration."
             )
             if cfg.accept_low_step1_round_stable_cells:
-                # Opt in to retaining stable cells from this low-support round.
                 stable_by_iter.append((it, stable))
                 remaining = remaining_next
             else:
-                # Treat this low-support round as unreliable: do not accept its stable calls.
-                # Keep the BBKNN reclustering annotations from this final round for other cells.
                 remaining = {}
                 for sample_name, clustered_adata in clustered.items():
                     y = clustered_adata.copy()
@@ -809,7 +789,6 @@ def _iterative_leiden_keys_from_result(result: Dict[str, object]) -> List[str]:
 
 
 def _sample_stage_sort_key(sample: str):
-    # In human identifiers E1/E2 denotes embryo, not embryonic age.
     cs = re.search(r"CS(\d+(?:\.\d+)?)(?:[-_](\d+(?:\.\d+)?))?", str(sample), re.IGNORECASE)
     if cs:
         low = float(cs.group(1))
@@ -830,7 +809,6 @@ def _run_final_other_slat_projection(
     out_root: Path,
     cfg: IterativeSLATConfig,
 ) -> Optional[Path]:
-    """Project latest-sample labels onto earliest-sample other cells using final-only SLAT settings."""
     if Cal_Spatial_Net is None:
         raise ImportError("scSLAT is unavailable in this environment")
     if early_sample not in sample_files or late_sample not in sample_files:
@@ -876,13 +854,11 @@ def _run_final_other_slat_projection(
     pair_dir = out_dir / pair_name
     pair_dir.mkdir(parents=True, exist_ok=True)
 
-    # Only this final projection uses the separate k cutoff and LGCN depth.
     Cal_Spatial_Net(ref, k_cutoff=cfg.final_projection_k_cutoff, model="KNN")
     Cal_Spatial_Net(query, k_cutoff=cfg.final_projection_k_cutoff, model="KNN")
     try:
         edges, features = load_anndatas([ref, query], feature=cfg.feature_key, check_order=False)
     except ValueError as error:
-        # Only known LOESS numerical failures are nonfatal in this optional step.
         message = str(error).lower()
         if any(text in message for text in ("reciprocal condition number", "near singularities", "singularities in the fit")):
             return skip_projection("hvg_loess_numerical_failure", error)
@@ -931,8 +907,6 @@ def _dominant_other_projection_map(
     sample_files: Dict[str, str],
     cfg: IterativeSLATConfig,
 ) -> Tuple[Optional[str], Optional[str], Dict[str, str]]:
-    """Map earliest-sample other cells to the final labels of their latest-sample matches."""
-    # T2_to_T1 names reference -> query: T1 cells inherit matched T2 labels.
     if len(samples) < 2:
         return None, None, {}
 
@@ -1004,9 +978,6 @@ def _dominant_other_projection_map(
     )
     best = proj.drop_duplicates("query_cell", keep="first")
 
-    # Keep the original SLAT_qc behavior: every T1 other cell inherits the
-    # final_cluster label of its best matched T2 cell. The tables below are only
-    # summaries of that cell-level projection; they do not change final_cluster.
     iterative_keys = _iterative_leiden_keys_from_result(result)
     early_cluster_key = f"iter_final_{iterative_keys[0]}" if iterative_keys else None
     if early_cluster_key and early_cluster_key in early_obs.columns:
@@ -1147,7 +1118,6 @@ FILTER_COLS = [
 
 
 def collect_final_obs_from_result(result: Dict[str, object], samples: Sequence[str]) -> Dict[str, pd.DataFrame]:
-    """Collect final per-cell annotations from run_iterative_pipeline() output."""
     by_sample = {sample: [] for sample in samples}
 
     for iteration, stable_dict in result["stable_by_iter"]:
@@ -1188,7 +1158,6 @@ def collect_final_obs_from_result(result: Dict[str, object], samples: Sequence[s
 
 
 def cleanup_nonfinal_h5ads(out_root: Path, keep_paths: Sequence[Path]) -> None:
-    """Delete intermediate h5ad files after final outputs are written."""
     keep = {p.resolve() for p in keep_paths}
     removed = 0
     for path in sorted(out_root.rglob("*.h5ad")):
@@ -1204,7 +1173,6 @@ def cleanup_nonfinal_h5ads(out_root: Path, keep_paths: Sequence[Path]) -> None:
     print(f"[cleanup-h5ad] kept {len(keep)} final h5ad files; removed {removed} intermediate h5ad files")
 
 def write_final_sample_h5ads(result: Dict[str, object], out_root: str, sample_files: Dict[str, str]) -> pd.DataFrame:
-    """Write final per-sample h5ad files with SLAT iterative annotations joined to original data."""
     out_root = Path(out_root)
     final_dir = out_root / "final"
     final_dir.mkdir(parents=True, exist_ok=True)
@@ -1245,7 +1213,6 @@ def write_final_sample_h5ads(result: Dict[str, object], out_root: str, sample_fi
             raise RuntimeError(f"{sample}: {len(missing)} original cells missing final annotation")
         x.obs = x.obs.join(add, how="left")
 
-        # final_label2 expands other cells with a last-round cluster to other_cX.
         if "final_label" not in x.obs.columns:
             raise KeyError(f"{sample}: final_label not found after joining final annotation")
         x.obs["final_label2"] = x.obs["final_label"].astype(str)
@@ -1257,8 +1224,6 @@ def write_final_sample_h5ads(result: Dict[str, object], out_root: str, sample_fi
             x.obs.loc[valid_other_cluster, "final_label2"] = "other_c" + final_other_cluster.loc[valid_other_cluster]
         x.obs["final_label2"] = x.obs["final_label2"].astype("category")
 
-        # final_cluster keeps stable labels and projects earliest-sample other cells
-        # to matched latest-sample stable or other_cX labels; others use final_label2.
         if sample == early_final_cluster_sample and early_projection_final_cluster:
             final_cluster = x.obs["final_label"].astype(str).copy()
             obs_name_series = pd.Series(x.obs_names.astype(str), index=x.obs.index)
@@ -1322,7 +1287,6 @@ def run_pipeline_with_step1_stop(
     accept_low_step1_round_stable_cells: bool = False,
     **config_overrides,
 ) -> Dict[str, object]:
-    """Run iterative SLAT with configurable Step1 stopping and optional final annotated H5AD outputs."""
     cfg_kwargs = dict(
         co_key=co_key,
         feature_key=feature_key,

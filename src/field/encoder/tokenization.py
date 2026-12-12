@@ -1,7 +1,6 @@
 """Preserve distinct mouse raw-count and official human technology-normalized token rankings."""
 
 def _tokenize(counts,tokens,max_length):
-    """Rank positive mouse counts stably in source-column order after sparse canonicalization."""
     import numpy as np
     import torch
     from ._integrity import canonical_counts
@@ -24,12 +23,9 @@ from sklearn.utils import sparsefuncs
 from functools import lru_cache
 
 def sf_normalize(X):
-    """Normalize the input matrix to a scale of 10000."""
     X = X.copy()
     counts = np.array(X.sum(axis=1))
-    # avoid zero devision error
     counts += counts == 0.
-    # normalize to 10000. counts
     scaling_factor = 10000. / counts
 
     if issparse(X):
@@ -40,12 +36,11 @@ def sf_normalize(X):
     return X
 
 def _sub_tokenize_data(x: np.array, max_seq_len: int = -1, aux_tokens: int = 30):
-    """Tokenize the input gene vector"""
     scores_final = np.empty((x.shape[0], max_seq_len if max_seq_len > 0 else x.shape[1]))
     for i, cell in enumerate(x):
         nonzero_mask = np.nonzero(cell)[0]
         sorted_indices = nonzero_mask[np.argsort(-cell[nonzero_mask])][:max_seq_len] 
-        sorted_indices = sorted_indices + aux_tokens # we reserve some tokens for padding etc (just in case)
+        sorted_indices = sorted_indices + aux_tokens
         if max_seq_len:
             scores = np.zeros(max_seq_len, dtype=np.int32)
         else:
@@ -59,14 +54,11 @@ def _sub_tokenize_data(x: np.array, max_seq_len: int = -1, aux_tokens: int = 30)
 
 @lru_cache(maxsize=1)
 def _human_ranker():
-    # The official implementation is Numba compiled. Keep its sorting/tie
-    # behavior rather than silently replacing it with NumPy's Python path.
     import numba
     return numba.jit(nopython=True, nogil=True)(_sub_tokenize_data)
 
 
 def tokenize_human(counts, technology_mean, max_length=1500):
-    """Official human [5, 0, 4] context and CP10K/technology-mean ranking."""
     import torch
     if max_length != 1500:
         raise ValueError('The audited human tokenizer requires max_length=1500')
@@ -77,7 +69,6 @@ def tokenize_human(counts, technology_mean, max_length=1500):
     if mean.shape != (20310,) or not np.isfinite(mean).all() or (mean < 0).any():
         raise ValueError('Invalid technology mean')
     safe = mean + (mean == 0)
-    # Canonical human counts are float32, as in the original preparation.
     normalized = sf_normalize(values.astype(np.float32, copy=False)) / safe[None, :]
     ranked = _human_ranker()(normalized, 1497, 30).astype(np.int64)
     ids = np.column_stack([np.tile([5, 0, 4], (len(values), 1)), ranked])

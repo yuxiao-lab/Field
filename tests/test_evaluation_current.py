@@ -60,7 +60,6 @@ def test_small_h5ad_frozen_evaluation_and_sampling_identity(tmp_path):
               target_nb=nb, gamma=gamma, anchor_seed=42)
     truth, nfs = tmp_path / 'truth', tmp_path / 'nfs'
     truth.mkdir(); nfs.mkdir()
-    # Fixture calibration is explicit and fixed, never fitted on the prediction.
     f = score_fixture()
     (truth / 'reference.json').write_text(json.dumps(dict(pair_key='toy', floor=f['floor'], ceiling=f['ceiling'])))
     (nfs / 'reference.json').write_text(json.dumps(dict(pair_key='toy', floor={'NFS': f['floor']['neighborhood_mmd']}, ceiling={'NFS': f['ceiling']['neighborhood_mmd']})))

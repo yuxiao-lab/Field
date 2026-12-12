@@ -11,8 +11,6 @@ from .reference import EvaluationReference, _validate_integer, _validate_referen
 
 @dataclass(frozen=True)
 class FrozenReferenceConfig:
-    """Identify frozen artifacts and the complete populations used for cell counts."""
-
     pair_key: str
     truth_directory: str
     nfs_directory: str
@@ -22,14 +20,12 @@ class FrozenReferenceConfig:
     nfs_reference_sha256: str
     sampling_key: str
     population_definition: str
-    # Prediction sampling cap does not resize the stored truth arrays.
     cell_cap: int = 15000
     min_genes: int = 60
     min_cells: int = 60
 
 
 def load_frozen_reference(config):
-    """Load hash-checked truth artifacts with explicit full counts and manifest-relative paths."""
     if isinstance(config, (str, Path)):
         path = Path(config).expanduser().resolve()
         values = json.loads(path.read_text())

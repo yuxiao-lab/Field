@@ -8,7 +8,6 @@ from pathlib import Path
 
 
 def validate_source_embedding(source_adata, source_cache: str | Path) -> tuple[Path, Path]:
-    """Validate cell-aligned embeddings and recorded source provenance when supplied."""
     import numpy as np
 
     source_name = getattr(source_adata, "filename", None)
