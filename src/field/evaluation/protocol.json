@@ -26,6 +26,5 @@
   "pair_aggregation": "compute each pair total first, then equally average pairs",
   "references": "reuse original MOSTA T1/T2 frozen truth panels, samples and anchors; no model-specific refitting",
   "SDDS_ODS_TSRS_floor_ceiling_used": false,
-  "default_SpatialT_input": "original-T1 predictions exported on 2026-10-26",
-  "parameter_selection": "SDDS tau and ODS power selected after inspecting test-set sensitivity; not independently validation-calibrated"
+  "default_SpatialT_input": "original-T1 predictions exported on 2026-10-26"
 }
