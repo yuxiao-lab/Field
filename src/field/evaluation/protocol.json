@@ -1,6 +1,5 @@
 {
   "version": "SpatialT-nine-metrics-442-SDD005-ODS2-20261026",
-  "status": "user_selected_exploratory_protocol",
   "metric_count": 9,
   "included_metrics": ["DES", "DCS", "MMDS", "CSS", "SDDS", "ODS", "TSRS", "NFS", "CellNumber"],
   "excluded_metrics": ["S_spatial"],

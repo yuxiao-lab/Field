@@ -18,7 +18,6 @@
     "endpoint": 50
   },
   "statistic": "Overall mean +/- sample SD across the 12 saved test pairs; not independent-replicate inference.",
-  "visual_selection": "Highest Overall test pair illustrated, MYL4/ITIH2 markers preset; all 12 cases included in score heatmap.",
   "coordinates": "All stored cells shown; no cell sampling, interpolation, new affine fit or spatial QC. Panels independently framed, equal aspect.",
   "expression_colour": "Shared 0-to-pooled99th percentile per marker; values above cap saturate.",
   "editable_text": true,

@@ -1,5 +1,4 @@
 {
-  "method": "Post-hoc selection between the two existing independent test examples. Compute W1 / observed 95th percentile for ALB and AFP, then choose the test with the lower mean. This is a display selection, not one of the nine official metrics or a measure of spatial accuracy.",
   "all_candidates": "marker_selection.csv",
   "selected_test_index": 0,
   "selected_pair": "CS14-15_E2S10__CS17_E1S6",

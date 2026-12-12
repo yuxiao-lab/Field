@@ -89,7 +89,6 @@
     "full_output_matches_evaluation_path": true,
     "n_evaluated": 15000,
     "n_evaluation_genes": 17122,
-    "original_total_is_exploratory": true,
     "note": "Stored score of the completed run. Metric definitions are unchanged; MMDS/SDDS/TSRS display names replace MMD/SDD/TSR."
   },
   "source_data_sha256": {

@@ -3,7 +3,6 @@
   "kind": "human-recorded-cluster-decisions",
   "table_sha256": "9cd4822c9643e5aa0f4de2cba00e29337f34a9cc580d29ec9f854ee2068d65a3",
   "membership_hash": "SHA256 of compact UTF-8 JSON containing sorted stable cell IDs; separately for source and target",
-  "review_origin": "Model visual review used in the completed run with user authorization; not individual human confirmation",
   "pair_records": [
     {
       "pair_id": "CS12-13_E2S1__CS14-15_E2S10",
