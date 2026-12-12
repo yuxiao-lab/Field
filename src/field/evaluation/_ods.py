@@ -1,4 +1,3 @@
-"""Exploratory bounded ODS mappings, independent of floor/ceiling."""
 import math
 
 
