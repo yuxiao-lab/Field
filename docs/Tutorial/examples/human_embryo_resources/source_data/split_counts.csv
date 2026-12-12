@@ -1,3 +1,0 @@
-strategy,train_pairs,val_pairs,test_pairs,train_units,val_units
-fixed epochs,51,0,12,2995,0
-internal validation,42,9,12,2562,433

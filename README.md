@@ -29,7 +29,7 @@ The package, Python import, and command-line interface are all named `field`.
 - [Liver development](https://yuxiao-lab.github.io/Field/Tutorial/LIVER_QUICKSTART.html): preprocessing, training, prediction, and evaluation.
 - [Human embryo](https://yuxiao-lab.github.io/Field/Tutorial/HUMAN_EMBRYO_PREPROCESSING.html): preprocessing, encoding, transport, training, prediction, and evaluation.
 
-Notebooks and Python examples are available in [docs/Tutorial](docs/Tutorial).
+Browse the [static tutorials](docs/Tutorial) or download the [matching notebooks and Python examples](https://github.com/yuxiao-lab/Field/archive/c03d8c03c6c25ab5d70fe18e42194719c97aaf67.zip) with the full Field source.
 
 ## Usage
 

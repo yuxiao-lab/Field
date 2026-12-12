@@ -1,2 +1,0 @@
-arm,pair_index,pair_id,DES,DCS,MMDS,CSS,SDDS,ODS,TSRS,NFS,CNS,Overall,n_prediction,n_target,metrics_path
-original_scratch_inner42,1,CS12-13_E2S6__CS17_E1S5,0.8526440780875426,0.7420617286248089,0.923957043627561,0.6749535639488171,0.5803873247075232,0.7124208391852109,0.7373004881024438,0.8870835675135537,0.7660565601731284,76.42921754143717,81789,62655,archived-input://field-runs/human63_field_units_v2_20261204/17_independent_test_completed_20261204/groups/original_scratch_inner42/evaluation/CS12-13_E2S6__CS17_E1S5/metrics.json

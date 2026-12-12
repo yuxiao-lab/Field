@@ -1,5 +1,7 @@
 # Installation
 
+[Download the full Field source and notebooks](https://github.com/yuxiao-lab/Field/archive/c03d8c03c6c25ab5d70fe18e42194719c97aaf67.zip). Extract the ZIP file and rename the extracted folder `Field` before running the commands below.
+
 ```bash
 cd Field
 ```
@@ -89,7 +91,7 @@ cd docs/Tutorial
 
 Download the raw datasets separately and save them in the locations listed in the [resource guide](https://github.com/yuxiao-lab/Field/blob/main/resources/README.md).
 
-Open the notebooks in the Field/docs/Tutorial folder. Default settings are in its configs folder.
+Open the notebooks in the extracted Field/docs/Tutorial folder. Its configs folder contains the default settings.
 
 ## 6. Dependency versions
 

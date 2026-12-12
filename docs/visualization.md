@@ -16,6 +16,6 @@ Spatial frames contain `age`, `role`, an N×2 `xy` array, `labels`, and optional
 
 State nodes contain `origin`, `age`, `tissue`, `n`, `cohort_n`; edges contain `origin`, `age_from`, `age_to`, `type_from`, `type_to`, `n`. Edge marginals must match node counts. Annotation flows and source-parent links are model summaries, not measured lineage.
 
-[Mouse embryo tutorial](Tutorial/TUTORIAL.md) · [Runnable notebook](Tutorial/Field_tutorial.ipynb)
+[Mouse embryo tutorial](Tutorial/TUTORIAL.md) · [Runnable notebook](https://github.com/yuxiao-lab/Field/blob/c03d8c03c6c25ab5d70fe18e42194719c97aaf67/docs/Tutorial/Field_tutorial.ipynb)
 
 Use `show_notes=False, show_panel_labels=False` for uncluttered display exports. `groups=[['Dermomyotome']]` selects its count curve; `origins=['Dermomyotome']` selects its source-parent cohort. Original defaults are preserved.

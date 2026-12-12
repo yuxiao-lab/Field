@@ -12,6 +12,8 @@ Raw public input sections must be downloaded independently from their original p
 
 ## Install model resources
 
+To run the examples, [download the matching Field source and notebooks](https://github.com/yuxiao-lab/Field/archive/c03d8c03c6c25ab5d70fe18e42194719c97aaf67.zip). Extract the archive and name the extracted folder `Field`. Use that folder for the steps below.
+
 Create and activate the runtime environment described in the [installation tutorial](../docs/Tutorial/INSTALL.md). Download the three files into the parent directory of the Field checkout:
 
 ```text
@@ -75,7 +77,7 @@ The mouse, liver and human tutorials start from original sections. Human preproc
 
 Human input labels are `obs['celltype']` with `layers['counts']`. Mouse labels are `obs['annotation']` with `layers['count']`. Both use `obsm['spatial']`.
 
-Human tutorial figures, score tables and compact plotting arrays remain in `docs/Tutorial/examples/human_embryo/` and do not require the historical run for viewing. Small settings are versioned in this repository. Numerical model resources remain bundled together with their matching weights. Nicheformer files retain their supplied license and documentation.
+View the [human embryo tutorial](../docs/Tutorial/HUMAN_EMBRYO_PREPROCESSING.md) online. The [archived examples](https://github.com/yuxiao-lab/Field/tree/c03d8c03c6c25ab5d70fe18e42194719c97aaf67/docs/Tutorial/examples/human_embryo) include the score tables and compact plotting arrays. Small settings are versioned in this repository. Numerical model resources remain bundled together with their matching weights. Nicheformer files retain their supplied license and documentation.
 
 The fixed liver example includes approved `resources/liver/label_decisions.csv` decisions and a matching fingerprint manifest. The tutorial applies this table directly when its pair and cluster fingerprints match the generated ICPC review packets. New data or changed clusters require new model-assisted or manual review decisions.
 
